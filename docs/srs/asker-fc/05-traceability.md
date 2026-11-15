@@ -1,12 +1,15 @@
 # Traceability dan Pemeriksaan — Asker FC
 
-- Versi: 2.9 · Tanggal: 14 November 2026
-- Status: revisi akses profil, penghapusan peran Kapten dan penghargaan tahunan selesai sampai spesifikasi Mockup SRS v2.8; referensi gambar statis menyertai revisi. Parameter tahunan belum disahkan; bukan implementasi aplikasi.
-- Upstream: [rencana v2.16](./00-implementation-plan.md), [Planning v2.8](./01-product-planning.md), [PRD v2.8](./02-prd.md), [Details v2.8](./03-product-details.md), [Mockup SRS v2.8](./04-mockup-srs.md). Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Versi: 2.10 · Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Upstream: [Planning v2.10](./01-product-planning.md), [PRD v2.10](./02-prd.md), [Details v2.10](./03-product-details.md), [Mockup SRS v2.10](./04-mockup-srs.md). Revisi akses member diotorisasi pengguna 15 November 2026.
 - Dasar otorisasi: instruksi pengguna 11 November 2026 “proses implementation plan tersebut” setelah review v2.7. Tidak menjalankan implementasi aplikasi, pengiriman pesan atau deployment.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Matriks kebutuhan
 
@@ -17,8 +20,8 @@ ID lama dipertahankan. FEAT-15/FEAT-16 dipromosikan ke MVP; FEAT-28 kini MVP pen
 | GOAL-01 / PAIN-01 | FEAT-01 / MVP | US-01 | AC-01–AC-04, AC-87–AC-88 | FLOW-01 / STATE-01 | SCR-01,SCR-02,SCR-03,SCR-12,SCR-24 | SCR-24 mobile | Teks tersusun; gambar direktori mewakili profil |
 | GOAL-05 / PAIN-05 | FEAT-02 / MVP | US-02 | AC-05–AC-07 | FLOW-02 / STATE-01 | SCR-13,SCR-21,SCR-22 | SCR-13 desktop | Izin scoped dan delegasi eksplisit |
 | GOAL-02 / PAIN-02 | FEAT-03 / MVP | US-03 | AC-08–AC-11 | FLOW-03 / STATE-02,STATE-03 | SCR-04,SCR-05,SCR-13,SCR-14 | SCR-04,SCR-05 mobile;SCR-13,SCR-14 desktop | Sesi rutin/liga dan publikasi |
-| GOAL-01 / PAIN-01 | FEAT-04 / MVP | US-04 | AC-12–AC-15, AC-50 | FLOW-04,FLOW-13 / STATE-04,STATE-05,STATE-06 | SCR-05,SCR-06,SCR-07,SCR-15,SCR-23 | SCR-05,SCR-23 mobile | RSVP satu klik dan roster tetap beda mode |
-| GOAL-02 / PAIN-02 | FEAT-05 / MVP | US-05 | AC-16–AC-18 | FLOW-05,FLOW-14 / STATE-07 | SCR-07,SCR-16,SCR-32 | SCR-13 desktop menautkan; pembagian teks | Mode acak/skill, penguncian |
+| GOAL-01 / PAIN-01 | FEAT-04 / MVP | US-04 | AC-12–AC-15, AC-50 | FLOW-04,FLOW-13,FLOW-32 / STATE-04 | SCR-05,SCR-06,SCR-07,SCR-15,SCR-23 | SCR-05,SCR-23 mobile | RSVP individu mandiri/dibantu; ID member tetap |
+| GOAL-02 / PAIN-02 | FEAT-05 / MVP | US-05 | AC-16–AC-18 | FLOW-05,FLOW-14 / STATE-07 | SCR-07,SCR-16,SCR-32 | SCR-13 desktop menautkan; pembagian teks | Pengacakan berbasis skill, tanpa penempatan manual |
 | GOAL-02 / PAIN-02 | FEAT-06 / MVP | US-06 | AC-19–AC-21 | FLOW-06 / STATE-08,STATE-09 | SCR-08,SCR-17 | SCR-23 mobile kalender sesi; jadwal laga teks | Benturan dan hasil final terlindungi |
 | GOAL-03 / PAIN-03 | FEAT-07 / MVP | US-07 | AC-22–AC-25 | FLOW-07 / STATE-09 | SCR-09,SCR-10,SCR-18,SCR-22 | SCR-11 mobile ringkasan hasil | Finalisasi dan koreksi |
 | GOAL-03 / PAIN-03 | FEAT-08 / MVP | US-08 | AC-26–AC-27 | FLOW-08 / hasil final STATE-09 | SCR-11 | SCR-11 mobile | Klasemen liga; rutin hanya hasil |
@@ -39,7 +42,7 @@ ID lama dipertahankan. FEAT-15/FEAT-16 dipromosikan ke MVP; FEAT-28 kini MVP pen
 | GOAL-05 / PAIN-05 | FEAT-23 / MVP | US-23 | AC-62–AC-67 | FLOW-18,FLOW-11 / STATE-15,STATE-16,STATE-10 | SCR-28,SCR-20,SCR-31 | SCR-28 mobile;SCR-31 desktop | Tagihan periode, pemasukan sekali, pengeluaran |
 | GOAL-03 / PAIN-03 | FEAT-24 / MVP | US-24 | AC-68–AC-70 | FLOW-19 / STATE-17 | SCR-29,SCR-35 | SCR-29 mobile | Kontak/sponsor, aset asli menunggu |
 | GOAL-01 / PAIN-01 | FEAT-25 / MVP | US-25 | AC-71–AC-73 | FLOW-20 / preferensi UI | Semua; khusus SCR-12, SCR-33 | 12 referensi aktif hitam–gold (11 v3 + SCR-24 v6); tema terang dispesifikasikan | Tema tidak mengubah status bisnis |
-| GOAL-01 / PAIN-01 | FEAT-26 / MVP | US-26 | AC-74–AC-76 | FLOW-21,FLOW-04 / STATE-05,STATE-06 | SCR-05,SCR-06,SCR-07,SCR-15,SCR-21 | SCR-05 mobile;roster/tamu teks | Akun tamu terbatas satu kegiatan |
+| GOAL-01 / PAIN-01 | FEAT-26 / historis nonaktif v2.9 | US-26 | AC-74–AC-76 | FLOW-21,FLOW-04 / STATE-05,STATE-06 | SCR-05,SCR-06,SCR-07,SCR-15,SCR-21 | SCR-05 mobile;roster/tamu teks | Akun tamu terbatas satu kegiatan |
 | GOAL-04 / PAIN-04 | FEAT-27 / Opsional nonaktif | US-27 | AC-77 | Belum diaktifkan | SCR-36 kondisional | Tidak dijadwalkan | Katalog/pesan usulan; tanpa stok/checkout |
 | GOAL-04 / PAIN-04 | FEAT-28 / MVP | US-28 | AC-78 | FLOW-24 / STATE-18 | SCR-12,SCR-24,SCR-18 | SCR-24 v6; lainnya teks | Sembilan kategori dengan sumber dan kelengkapan; analitik tambahan tetap roadmap |
 | GOAL-04 / PAIN-04 | FEAT-10 / MVP | US-29 | AC-91–AC-98, AC-131, AC-133 | FLOW-22 / STATE-18,STATE-21 | SCR-10,SCR-12,SCR-14,SCR-16,SCR-24 | SCR-24 v6; input/config teks | Poin mentah 50, input Gol/Assist, Q/maksimum/relatif dan overall event |
@@ -298,7 +301,7 @@ Otorisasi: pengguna menghapus peran Kapten dan meminta kelanjutan hingga Mockup 
 | Seri, tidak ada peserta layak, finalisasi serentak | Aturan seri tersimpan; tanpa penerima; satu versi aktif |
 | Koreksi mengubah penerima setelah terbit | Versi lama berlabel, revisi diaudit, badge aktif diganti saat publikasi ulang |
 
-Inventaris terkini: 30 fitur, 39 story, 166 AC, 31 flow, 26 state dan 40 layar. Pemeriksaan dokumen/gambar tidak sama dengan pengujian aplikasi atau API. Basis poin, nama penghargaan, kelayakan, seri, zona, tanggal penutupan, visibilitas serta hadiah tambahan masih menahan aktivasi tahunan. Tidak ada hasil uji produksi yang diklaim.
+Inventaris pada v2.8: 30 fitur, 39 story, 166 AC, 31 flow, 26 state dan 40 layar; inventaris aktif v2.10 tercantum pada bagian 13. Pemeriksaan dokumen/gambar tidak sama dengan pengujian aplikasi atau API. Basis poin, nama penghargaan, kelayakan, seri, zona, tanggal penutupan, visibilitas serta hadiah tambahan masih menahan aktivasi tahunan. Tidak ada hasil uji produksi yang diklaim.
 
 ### Pemeriksaan aktual v2.8 — 14 November 2026
 
@@ -311,3 +314,62 @@ Inventaris terkini: 30 fitur, 39 story, 166 AC, 31 flow, 26 state dan 40 layar. 
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 13. Revisi akses member — v2.10
+
+Otorisasi: pengguna meminta penyederhanaan akses kemudian menyatakan “Saya menyetujui rencana terbaru. Lanjutkan seluruh dokumen dan gambar sesuai scope yang disepakati.”, 15 November 2026. Rencana v2.18 dan lima dokumen v2.10 mencakup alur Admin membuat profil, akun username/password atau Google, klaim dan persetujuan Admin. ID lama dipertahankan; revisi ini menggantikan syarat akun/email pada administrasi member, tanpa menghidupkan kembali mode antartim yang dinonaktifkan v2.9.
+
+| Kebutuhan | Fitur/story/AC | Flow/state | Layar/visual |
+|---|---|---|---|
+| Login/register tanpa profil ganda | FEAT-01; US-01; AC-01–04 | FLOW-01; STATE-01 | SCR-01/02/03; papan member panel 1/2 |
+| Klaim, privasi, status dan pengajuan ulang | FEAT-01; US-40; AC-167–172 | FLOW-33; STATE-27/28 | SCR-41; papan member panel 3/4 |
+| Profil oleh Admin dan delegasi | FEAT-02; US-41; AC-173/178 | FLOW-32; STATE-27/29 | SCR-21; papan Admin panel 1 |
+| Verifikasi, konflik dan keputusan atomik | FEAT-02; US-41; AC-174/175 | FLOW-33; STATE-27/28 | SCR-42; papan Admin panel 2 |
+| Administrasi sebelum akun terhubung | FEAT-01/02/04; US-41; AC-176/177 | FLOW-32; STATE-29 dan state operasional lama | SCR-15/19/20/21/31; teks |
+| Reset, Google dan penautan ulang | FEAT-01/02; US-42; AC-179–181 | FLOW-34; STATE-01/27 | SCR-03/12/21; teks |
+| Timeout, pencabutan dan race condition | FEAT-01/02; US-42; AC-182 | FLOW-33/34; STATE-01/27/28 | SCR-03/41/42; teks |
+
+### Skenario penerimaan yang wajib diuji saat implementasi
+
+| Skenario | Hasil yang disyaratkan |
+|---|---|
+| Username tanpa email; Google pertama/batal | Akun login tanpa profil baru; klaim tetap wajib; batal tidak membuat peserta |
+| Login dari tautan klaim/kegiatan | Tujuan internal tersimpan; tidak membuka data pribadi atau mengeksekusi RSVP otomatis |
+| Kode invalid/expired/dicabut dan nama sama | Pesan netral; tanpa pencarian kontak massal/penggabungan nama |
+| Retry submit; akun mengajukan target kedua | Pengajuan sama dipulihkan; maksimal satu Menunggu per akun |
+| Dua akun klaim satu profil; dua Admin setuju bersamaan | Satu tautan; keputusan lain tidak menimpa; klaim pesaing ditutup dengan histori |
+| Batal bersamaan setuju; izin dicabut | Keputusan pertama konsisten; otorisasi terbaru berlaku; tidak ada simpan parsial |
+| Admin setujui diri; Admin event tanpa delegasi | Ditolak; memerlukan petugas berwenang lain |
+| Menunggu/ditolak membuka iuran, poin, voting, RSVP | Akses pribadi/tindakan member ditolak; status dan konten publik tetap boleh |
+| Pendaftaran dibantu petugas | Persetujuan/usia/kebijakan/kuota diperiksa; ID member sebagai peserta; tim otomatis |
+| Administrasi sebelum klaim lalu Setuju | Histori/ID/saldo/tagihan sama; tidak ada kredit, suara atau peserta ganda |
+| Keanggotaan Nonaktif vs akun Nonaktif | Anggota Nonaktif dapat membaca histori jika akun aktif terhubung; akun Nonaktif tidak login/disetujui |
+| Reset tanpa email dan tambah Google | Bukti kendali diperiksa; token sekali pakai; sesi lama dicabut; tanpa merge email otomatis |
+| Lepas tautan lalu klaim akun pengganti | Akses lama tercabut; histori/suara tetap pada profil; perlu persetujuan baru |
+| Timeout lalu Cek status; token dipakai ulang | Hasil semula dipulihkan; tidak ada putusan/reset kedua |
+
+### Pemeriksaan deliverable
+
+Enam dokumen diperbarui dengan versi/tanggal dan keputusan berlaku; definisi akun, status, AC awal, FLOW-01 dan layar autentikasi diubah langsung. Referensi historis tetap diberi konteks versi. Inventaris aktif 30 fitur, 42 story, 182 AC, 34 flow, 29 state, 42 layar. [Papan member](./mockups/member-claim-v2.10.png) dan [papan Admin](./mockups/member-admin-v2.10.png) memvisualisasikan enam panel dengan data sintetis; state lain dijelaskan di Mockup bagian 13. Pemeriksaan struktur/link/ID dan inspeksi raster dicatat pada hasil final di bawah; tidak mengklaim uji aplikasi/API, transaksi bersamaan atau aksesibilitas runtime.
+
+Terbuka sebelum produksi: pemilik antrean/delegasi, panduan verifikasi identitas dan pemulihan, masa berlaku/rate limit kode, kanal penyerahan reset yang diverifikasi. Parameter loyalitas/tahunan terdahulu tetap belum disahkan. Tidak ada pesan eksternal yang dikirim dan tidak ada implementasi aplikasi pada revisi ini.
+
+
+### Pemeriksaan final v2.10 — 15 November 2026
+
+Pemeriksaan dokumen dan inspeksi dua PNG selesai. Acuan cakupan: 30 ID fitur, 42 story, 182 AC, 34 ID flow, 29 ID state dan 42 layar, termasuk ID historis yang tidak digunakan ulang. FEAT-26/FLOW-21/STATE-05/06 tetap nonaktif sesuai keputusan pembagian tim v2.9.
+
+
+| Pemeriksaan aktual | Hasil |
+|---|---|
+| Enam dokumen, versi/upstream dan scope | Plan v2.18; Planning/PRD/Details/Mockup/Traceability v2.10. Keputusan terbaru tetap profil oleh Admin, klaim dan persetujuan; tim otomatis berbasis skill |
+| Definisi AC PRD | 182 definisi unik, AC-01–182 lengkap tanpa duplikat; 16 AC baru menghubungkan US-40–42 ke FLOW-32–34/SCR-41–42 |
+| Kelengkapan ID | FEAT-01–30, US-01–42, FLOW-01–34, STATE-01–29, SCR-01–42 tersedia; ID historis diberi konteks, bukan fitur diaktifkan kembali |
+| Tautan lokal dan anchor | Seluruh target dokumen/gambar dan anchor internal pada enam dokumen ditemukan; referensi SVG tanpa berkas telah diganti PNG |
+| Format/diagnostik | UTF-8 terbaca tanpa karakter pengganti; `git diff --check` bersih; diagnostik editor tidak menemukan error |
+| Papan member | PNG 1774×887; empat panel lengkap: username/Google, register singkat dengan persetujuan belum dicentang/CTA nonaktif, profil minimum dan Menunggu; tanpa data privat sebelum approval |
+| Papan Admin | PNG 1199×1312; dua panel lengkap: status keanggotaan/hubungan akun terpisah, kode/masa berlaku, antrean, dasar verifikasi dan Setujui/Tolak; tidak ada penempatan tim manual |
+| Metode produksi | Built-in imagegen, dua permintaan berhasil; PNG asli disalin ke proyek tanpa resize. Prompt aktual, hash, dimensi dan inspeksi pada manifest akses member |
+
+Batas hasil: mockup sintetis memakai wordmark dan proporsi panel indikatif; bukan screenshot aplikasi, kesesuaian viewport pixel-perfect, audit kontras raster atau bukti uji responsif/keamanan/konkurensi. Rumus statistik, program loyalitas dan penghargaan tidak diubah. Keputusan sebelum produksi tetap seperti daftar sebelumnya; dokumen serta gambar dalam scope tidak tertunda.

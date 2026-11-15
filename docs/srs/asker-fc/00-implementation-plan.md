@@ -1,15 +1,17 @@
 # Implementation Plan Proyek — Asker Football Club
 
-- Versi: 2.17
-- Tanggal: 14 November 2026
-- Status: revisi profil, penghapusan Kapten dan penghargaan tahunan diselaraskan sampai Mockup SRS v2.8; 40 layar berspesifikasi, 14 PNG baseline dan referensi gambar statis. Parameter tahunan dan validasi produksi tetap terbuka.
+- Versi: 2.18
+- Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
 - Bahasa: Indonesia; user story mengikuti format Inggris pada referensi skill.
 - Tujuan file: rencana penyusunan paket SRS dan gambaran pembangunan produk; bukan otorisasi implementasi aplikasi.
-- Upstream: jawaban pengguna butir 1–8 pada percakapan ini (tanpa nomor versi), ide awal, lampiran Untitled-1.txt, dan skill srs-documentation beserta referensi intake-and-plan. Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Upstream: jawaban pengguna butir 1–8 pada percakapan ini (tanpa nomor versi), ide awal, lampiran Untitled-1.txt, dan skill srs-documentation beserta referensi intake-and-plan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
 - Prioritas sumber: jawaban terbaru pengguna mengungguli lampiran awal yang masih menyebut “pengelola ruang”.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Ringkasan dan dasar keputusan
 
@@ -126,7 +128,7 @@ Status “perlu keputusan” tidak mengubah stack inti. Persetujuan rencana mene
 | UI component library | Konsistensi dan aksesibilitas | Belum dipilih | perlu keputusan | Terbuka | Tidak menghambat dokumen; pilih sebelum implementasi UI |
 | JavaScript animation library | Interaksi dasar | — | tidak diperlukan | Rekomendasi | Transisi CSS secukupnya |
 | Micro frontend | Aplikasi satu tim kecil | — | tidak diperlukan | Rekomendasi | Satu frontend |
-| Autentikasi | Email dan Google | Rekomendasi ASP.NET Core Identity + Google OAuth | perlu keputusan | Permintaan rekomendasi pengguna | Email/password terverifikasi, reset password, konfigurasi OAuth dan layanan email |
+| Autentikasi | Username/password atau Google; klaim profil disetujui Admin | Rekomendasi ASP.NET Core Identity + Google OAuth | perlu keputusan untuk library; alur produk ditetapkan | Persetujuan revisi akses member 15 November 2026 | Akun terpisah dari profil; email pemulihan opsional, bantuan reset terverifikasi, konfigurasi Google; tidak mengubah stack inti |
 | Penyimpanan berkas | Bukti transfer privat; foto profil, foto tim/galeri dan logo sponsor dengan akses publikasi terpisah | Penyimpanan persisten, provider belum dipilih | perlu keputusan | Perluasan halaman pengguna | Pisahkan berkas privat dan media terpublikasi; batas ukuran/jenis, retensi dan backup harus dirinci |
 | Peta/lokasi | Menampilkan lokasi lapangan dan petunjuk arah | Provider peta belum dipilih | perlu keputusan | Halaman Jadwal & Daftar | Koordinat/alamat wajib dapat dibaca meski peta gagal; biaya/ketentuan provider belum diverifikasi |
 | Pengingat WhatsApp | Pengiriman otomatis jadwal | Provider belum dipilih; rekomendasi pekerjaan terjadwal persisten di backend | perlu keputusan | Fitur pembeda pengguna v1.6 | Biaya/ketentuan, persetujuan penerima, status provider, retry dan pencegahan duplikasi perlu diverifikasi |
@@ -139,7 +141,7 @@ Desain multi-komunitas awal: identitas komunitas pada data dan batas akses domai
 
 ### MVP
 
-1. Akun, profil anggota, penugasan peran, serta login email dan Google. Penyatuan akun harus diverifikasi, bukan semata-mata mencocokkan email.
+1. Profil anggota dibuat Admin; akun username/password atau Google mengajukan klaim dan menunggu persetujuan Admin. Penautan metode login memerlukan bukti kendali akun, bukan kecocokan email. Administrasi dapat berjalan berdasarkan ID member sebelum akun terhubung; izin member mandiri membutuhkan tautan yang disetujui.
 2. Kegiatan liga dan fun football rutin; konfigurasi kapasitas, waktu, lapangan, serta buka/tutup pendaftaran.
 3. Pendaftaran individu melalui RSVP; peserta dibagi otomatis ke tim berdasarkan skill.
 4. Pengacakan tim berbasis skill dengan kapasitas terjaga, pratinjau metrik keseimbangan dan penguncian. Tidak ada mode acak murni atau pemindahan pemain manual; data skill belum lengkap menahan pembagian.
@@ -165,7 +167,7 @@ Instruksi terbaru pengguna menetapkan keempat fitur berikut dalam scope MVP dan 
 | Fitur | Perincian yang wajib direncanakan | Bukti penerimaan yang harus tersedia pada SRS |
 |---|---|---|
 | Pembagian tim acak atau seimbang berdasarkan skill | Pengelola memilih mode; tetapkan skala skill, pemberi nilai, akses nilai dan ukuran keseimbangan. Bila nilai belum lengkap, tampilkan kekurangan dan pilihan melengkapi atau beralih ke acak secara eksplisit. Pembagian tidak menjanjikan optimasi sempurna; perubahan manual dan pengacakan ulang tercatat | Semua peserta terdaftar dialokasikan sekali tanpa melampaui kapasitas; mode acak dan skill dapat diuji dengan data contoh; kualitas mode skill diperiksa menurut ukuran yang disepakati; roster terkunci terlindungi |
-| Voting MVP dan Pemain Terbaik Bulan Ini | Pisahkan pemilihan per pertandingan dan per bulan; tetapkan kandidat/pemilih yang memenuhi syarat, voting diri sendiri, batas waktu/zona, perubahan suara, privasi suara, hasil seri, pembatalan dan publikasi hasil. Rekomendasi satu suara aktif per akun per pemilihan, dengan pencegahan duplikasi saat permintaan bersamaan | Pemilih berhak dapat memberikan suara pada periode terbuka; suara ganda/tidak berhak/terlambat ditolak; hasil dihitung dari suara sah; seri dan tanpa suara ditampilkan sesuai aturan; apresiasi bulanan tidak otomatis berasal dari jumlah gol atau jumlah MVP laga |
+| Voting MVP dan Pemain Terbaik Bulan Ini | Pisahkan pemilihan per pertandingan dan per bulan; tetapkan kandidat/pemilih yang memenuhi syarat, voting diri sendiri, batas waktu/zona, perubahan suara, privasi suara, hasil seri, pembatalan dan publikasi hasil. Rekomendasi satu suara aktif per ID member per pemilihan melalui akun terhubung, dengan pencegahan duplikasi saat permintaan bersamaan | Pemilih berhak dapat memberikan suara pada periode terbuka; suara ganda/tidak berhak/terlambat ditolak; hasil dihitung dari suara sah; seri dan tanpa suara ditampilkan sesuai aturan; apresiasi bulanan tidak otomatis berasal dari jumlah gol atau jumlah MVP laga |
 | Pengingat jadwal lewat WhatsApp | Pengiriman otomatis terjadwal kepada peserta yang memenuhi kebijakan penerima; tetapkan waktu pengingat, zona waktu, persetujuan/berhenti menerima, provider dan biaya. Simpan pekerjaan secara persisten, cegah pengiriman ganda, batasi retry dan sediakan pemantauan kegagalan. Revisi/pembatalan sesi memperbarui atau membatalkan pekerjaan terkait | Sesi yang layak menghasilkan pengingat sesuai waktu; sesi batal atau penerima yang berhenti menerima tidak dikirimi; restart/retry tidak menggandakan pengingat; kegagalan provider terlihat dan dapat ditangani petugas. Pengujian memakai penerima uji sebelum pengiriman nyata |
 | Mode gelap dan mobile-first | Pilihan tema tersimpan; default awal hitam–gold gelap, Sesuai perangkat tersedia sebagai pilihan. Tetapkan hitam dan gold dominan sesuai logo; tema gelap menjadi default, tema terang memakai permukaan netral, header hitam dan gold, kontras teks/kontrol, fokus dan target sentuh; status tidak hanya dibedakan lewat warna | RSVP, pembayaran, voting dan pembagian tim dapat dipakai pada HP; pemeriksaan pada lebar 360/390/430 px dan desktop tanpa luapan halaman; tema tetap setelah muat ulang dan komponen/state utama terbaca dalam mode gelap |
 
@@ -178,7 +180,7 @@ Ketentuan berikut merupakan rekomendasi untuk menghilangkan ambiguitas scope, bu
 | Area | Dasar perencanaan MVP |
 |---|---|
 | Fun football rutin | Satu kegiatan untuk setiap sesi/tanggal, dapat dibuat dengan menyalin konfigurasi kegiatan sebelumnya; tanpa mesin pengulangan kalender. Laga persahabatan dapat dicatat tanpa klasemen liga |
-| Pendaftaran antartim | Admin/pengelola yang ditugaskan memilih peserta berakun dan masing-masing mengonfirmasi; tim dapat mewakili komunitas lain dalam kegiatan Asker FC. Alur tamu perlu dirinci; pemain tanpa akun tidak otomatis diizinkan dan Admin/pengelola tidak membuat identitas pribadi tanpa persetujuan |
+| Pendaftaran antartim — historis nonaktif sejak v2.9 | Admin/pengelola yang ditugaskan memilih peserta berakun dan masing-masing mengonfirmasi; tim dapat mewakili komunitas lain dalam kegiatan Asker FC. Alur tamu perlu dirinci; pemain tanpa akun tidak otomatis diizinkan dan Admin/pengelola tidak membuat identitas pribadi tanpa persetujuan |
 | Keunikan peserta | Satu anggota hanya masuk satu roster dalam kegiatan yang sama. Kapasitas diperiksa kembali ketika pendaftaran dikonfirmasi, termasuk permintaan bersamaan |
 | Kuota dan pembatalan | Pendaftaran ditolak saat penuh dengan alasan jelas; waiting list otomatis di luar MVP. Pengunduran diri sebelum roster terkunci membebaskan kuota; setelah terkunci diproses pengelola dengan jejak perubahan |
 | Pembagian tim | Dilakukan sebelum roster terkunci; pengacakan ulang ditinjau sebelum disimpan. Perubahan setelah jadwal terbit harus memperlihatkan dampaknya dan tidak menghapus hasil yang sudah dicatat |
@@ -921,3 +923,30 @@ Instruksi pengguna melanjutkan hingga Mockup SRS telah diproses: Planning, PRD, 
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 15. Revisi akses member — v2.18 / paket v2.10
+
+**Otorisasi 15 November 2026:** pengguna menyatakan “Saya menyetujui rencana terbaru. Lanjutkan seluruh dokumen dan gambar sesuai scope yang disepakati.” Ini melanjutkan analisis profil dibuat Admin → register username/password atau Google → klaim → konfirmasi Admin. Tidak ada gate per dokumen. Skill srs-documentation digunakan untuk revisi paket yang ada; imagegen untuk gambar referensi.
+
+**Scope:** profil dan akun terpisah; satu profil per akun dan satu akun per profil; tautan/kode klaim; antrean persetujuan/penolakan; status dan privasi sebelum persetujuan; administrasi sebelum akun terhubung; pemulihan, tambahan metode login dan koreksi salah taut yang diaudit. Riwayat bermain, iuran, statistik, poin serta penghargaan tetap pada ID member. Pendaftaran dibantu petugas tetap individu dan memerlukan bukti persetujuan/usia; tim dibentuk sistem berdasarkan skill. Tidak membuka penempatan tim manual atau mode antartim.
+
+**Baseline perincian:** email pemulihan opsional agar register username tetap singkat; reset melalui Admin setelah pemeriksaan jika email tidak tersedia. Kontak pemulihan bukan bukti tunggal kepemilikan. Admin dengan delegasi member membuat profil/meninjau klaim; pencabutan tautan dan pemulihan akun petugas khusus superadmin. Permohonan milik petugas diperiksa petugas berhak lain. Akun aktif dengan keanggotaan nonaktif dapat membaca riwayat pribadi setelah terhubung, tetapi tidak menjalankan tindakan anggota aktif. Aturan ini merupakan rancangan operasional dalam scope, bukan hasil uji lapangan.
+
+| Deliverable | Perubahan | Progres |
+|---|---|---|
+| Product Planning v2.10 | Nilai onboarding, FEAT-01/02/04, risiko antrean, metrik pilot | Selesai |
+| PRD v2.10 | Revisi AC akun, US-40–42 dan AC-167–182 | Selesai |
+| Details v2.10 | FLOW-01 direvisi; FLOW-32–34, STATE-27–29, validasi dan penanganan konflik | Selesai |
+| Mockup SRS v2.10 | SCR-01/02/03/21 direvisi; SCR-41 klaim dan SCR-42 verifikasi; dampak layar operasional | Selesai |
+| Gambar | Dua PNG baru: papan empat panel member (target panel 390×844) dan papan dua panel Admin (target panel 1440×900); data sintetis hitam–gold | Selesai |
+| Traceability v2.10 | Pemetaan ID, audit tautan, konsistensi versi dan inspeksi gambar | Selesai |
+
+Gambar merupakan subset representatif enam tampilan: Masuk, Buat akun, Konfirmasi klaim, Menunggu, Administrasi member, Verifikasi klaim. Variasi gagal/ditolak/pemulihan dijelaskan dalam teks. Simpan raster asli, dimensi aktual dan prompt; gambar gabungan bukan bukti viewport responsif. Referensi SVG pada draft yang belum memiliki berkas diganti dengan PNG nyata. Gambar lama dipertahankan dengan batas relevansi eksplisit. Riset kompetitor lama tidak diperbarui atau diklaim diverifikasi ulang dalam revisi alur ini.
+
+**Urutan pembangunan setelah dokumentasi:** pisahkan identitas member/akun → administrasi/delegasi → login/pemulihan → klaim/putusan → hubungkan fitur operasional ke ID member → uji akses, konkurensi dan pilot. Stack React, TypeScript, ASP.NET Core Web API, PostgreSQL dan Docker tetap. Estimasi lama harus ditinjau sebelum menjadi komitmen pembangunan.
+
+**Sebelum produksi:** tetapkan petugas antrean/pengganti, panduan verifikasi dan pemulihan, masa berlaku/rate limit kode, kanal penyerahan reset, retensi dan konfigurasi Google/email. Parameter program loyalitas/tahunan tetap terbuka seperti sebelumnya. Untuk data lama, tautan kepemilikan yang terbukti dipertahankan dengan audit; kasus ambigu masuk review, tidak digabung berdasarkan nama/email. Kebijakan migrasi rinci ditentukan saat implementasi setelah data nyata diinventarisasi.
+
+
+**Hasil penyerahan:** enam dokumen telah diselaraskan. Dua PNG asli [alur member](./mockups/member-claim-v2.10.png) dan [administrasi/verifikasi](./mockups/member-admin-v2.10.png) tersedia dan diperiksa visual; [prompt dan manifest](./mockups/member-access-prompts-v2.10.json) memuat dimensi aktual serta batas gambar. Tidak memakai referensi SVG yang belum tersedia. Inventaris 30 ID fitur, 42 story, 182 AC, 34 flow, 29 state dan 42 layar termasuk ID historis. Audit tautan/anchor/ID, `git diff --check` dan diagnostik editor selesai tanpa temuan tersisa pada paket. Rincian bukti di [Traceability bagian 13](./05-traceability.md#13-revisi-akses-member--v210). Tidak menjalankan pengujian aplikasi, mengirim pesan, mengimplementasikan atau melakukan deployment.

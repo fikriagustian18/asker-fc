@@ -1,12 +1,14 @@
 # Product Requirements Document — Asker FC
 
-- Versi: 2.9 · Tanggal: 14 November 2026
-- Status: revisi akses profil, penghapusan peran Kapten dan penghargaan tahunan selesai sampai spesifikasi Mockup SRS v2.8; referensi gambar statis menyertai revisi. Parameter tahunan belum disahkan; bukan implementasi aplikasi.
-- Upstream: [Product Planning v2.8](./01-product-planning.md), [Implementation Plan v2.16](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Versi: 2.10 · Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Upstream: [Product Planning v2.10](./01-product-planning.md), [Implementation Plan v2.18](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
 - Asumsi relevan: satu komunitas, peserta 18+, 100–500 anggota, koneksi internet, proses saat ini belum divalidasi lapangan.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Produk, masalah dan nilai
 
@@ -33,11 +35,11 @@ Superadmin membuat/menyalin draft lalu menunjuk pengelola. Admin dapat mengonfig
 
 ## 3. Goals dan success metrics
 
-Definisi mengikuti Planning v2.5 dan tidak diubah di PRD. KPI mengukur kelancaran operasional untuk mendukung pengalaman Kick & Kumpul. Observasi pilot memeriksa apakah anggota dapat menemukan jadwal, menyelesaikan pendaftaran dan proses bayar/statusnya; umpan balik kualitatif memeriksa rasa dilibatkan dan kebersamaan tim. Kehadiran atau skor tidak otomatis menjadi bukti kebersamaan. Baseline seluruh KPI **belum diukur**; target **usulan**. Denominator nol berarti tidak berlaku.
+Definisi mengikuti Planning v2.10 dan tidak diubah di PRD. KPI mengukur kelancaran operasional untuk mendukung pengalaman Kick & Kumpul. Observasi pilot memeriksa apakah anggota dapat menemukan jadwal, menyelesaikan pendaftaran dan proses bayar/statusnya; umpan balik kualitatif memeriksa rasa dilibatkan dan kebersamaan tim. Kehadiran atau skor tidak otomatis menjadi bukti kebersamaan. Baseline seluruh KPI **belum diukur**; target **usulan**. Denominator nol berarti tidak berlaku.
 
 | Goal/KPI | Definisi operasional | Target usulan dan periode | Cara ukur |
 |---|---|---|---|
-| GOAL-01 / KPI-01 | Peserta terdaftar yang menyelesaikan sendiri pendaftaran/konfirmasi ÷ seluruh peserta terdaftar ×100%; berbasis orang pada kedua mode | ≥80% per kegiatan selama empat kegiatan pilot | Pelaku konfirmasi dan peserta unik |
+| GOAL-01 / KPI-01 | Peserta terdaftar yang menyelesaikan sendiri pendaftaran/konfirmasi ÷ seluruh peserta terdaftar ×100%; berbasis ID member; pendaftaran dibantu masuk denominator, bukan numerator | ≥80% per kegiatan selama empat kegiatan pilot | Pelaku konfirmasi dan peserta unik |
 | GOAL-02 / KPI-02 | Menit kerja aktif pengelola dari penutupan peserta sampai publikasi jadwal pertama; jeda nonkerja dikecualikan | Median turun ≥30% terhadap simulasi manual setara, empat kegiatan pilot | Catatan waktu pengelola |
 | GOAL-03 / KPI-03 | Laga selesai aktual dengan hasil final ≤15 menit dari selesai aktual ÷ seluruh laga selesai aktual ×100%; hasil belum final tetap denominator | ≥90% per kegiatan pilot | Waktu selesai aktual dan finalisasi |
 | GOAL-04 / KPI-04 | Peserta terdaftar dengan hadir/tidak hadir eksplisit ÷ peserta terdaftar saat penutupan presensi ×100% | ≥95% pada akhir tiap kegiatan pilot | Rekap presensi |
@@ -46,7 +48,7 @@ Definisi mengikuti Planning v2.5 dan tidak diubah di PRD. KPI mengukur kelancara
 ## 4. Skenario utama
 
 1. **Sesi individu:** pengelola menyiapkan kegiatan → anggota mendaftar → kuota dikonfirmasi → tim dibagi dan dikunci → jadwal dipublikasikan → presensi dicatat → hasil dikirim dan difinalkan → anggota melihat klasemen/statistik.
-2. **Liga antartim:** pengelola mengajukan tim → anggota mengonfirmasi undangan → roster memenuhi batas dan diajukan → pengelola menerima tim → jadwal liga disusun → pertandingan berjalan.
+2. **Member belum memiliki akun:** Admin membuat profil → mencatat persetujuan/usia → petugas membantu daftar individu → tim dibentuk sistem → member register dan mengklaim profil → Admin menyetujui → histori yang sama dapat dibaca member.
 3. **Koreksi hasil:** pengelola membuka hasil final yang salah → mencatat alasan dan hasil revisi → memeriksa dampak → menyimpan koreksi → peringkat dan statistik diperbarui dengan riwayat tetap terlihat.
 4. **Kegiatan berbayar:** pemilik tagihan melihat tagihan → mengunggah bukti → pengelola menerima/menolak → pengirim melihat keputusan. Status bayar tidak disamakan dengan status peserta.
 5. **Sesi rutin:** pengelola menyalin konfigurasi kegiatan lama → memilih tanggal baru → mengosongkan peserta/hasil lama → menjalankan laga persahabatan tanpa klasemen liga.
@@ -57,12 +59,12 @@ Setiap US mengacu fitur Planning. Setiap AC memuat kondisi, aksi dan hasil yang 
 
 ### FEAT-01 — Akun dan anggota
 
-**US-01 → FEAT-01:** As a member, I want to sign in with email or Google and maintain my profile so that I can participate with one verified identity.
+**US-01 → FEAT-01:** As a member, I want to register with a username and password or sign in with Google so that I can claim my existing club profile without re-entering member data.
 
-- **AC-01 → US-01:** Given email belum terdaftar dan pengguna menyatakan usia ≥18, when formulir valid dikirim dan email diverifikasi, then akun dapat mengakses kegiatan yang diizinkan dan persetujuan kebijakan tercatat.
-- **AC-02 → US-01:** Given pengguna memilih Google, when verifikasi penyedia berhasil dan profil wajib dilengkapi, then pengguna dapat masuk; bila ada identitas lama yang perlu ditautkan, then pengguna harus membuktikan kendali akun lama sebelum penyatuan.
-- **AC-03 → US-01:** Given usia tidak memenuhi syarat, email belum diverifikasi atau akun dinonaktifkan, when pengguna mencoba mendaftar kegiatan, then akses ditolak dengan alasan yang sesuai tanpa membuat peserta.
-- **AC-04 → US-01:** Given pengguna lupa sandi, when permintaan pemulihan diajukan, then tampil pesan yang sama untuk email terdaftar/tidak terdaftar; tautan pemulihan valid hanya sekali dan tautan kedaluwarsa menawarkan permintaan ulang.
+- **AC-01 → US-01:** Given username tersedia dan pengguna menyatakan usia ≥18 serta menyetujui kebijakan, when form username/password valid dikirim, then satu akun Aktif dibuat tanpa profil member baru; pengguna dapat menuju klaim, email pemulihan opsional dan belum terverifikasi tidak menghalangi klaim.
+- **AC-02 → US-01:** Given pengguna memilih Google, when identitas penyedia valid dan persetujuan usia/kebijakan lengkap, then akun baru dibuat sekali atau akun yang sudah terhubung digunakan; username/password tambahan tidak diwajibkan dan kepemilikan profil tetap menunggu persetujuan klaim. Pembatalan Google tidak membuat peserta atau tautan profil.
+- **AC-03 → US-01:** Given usia tidak memenuhi syarat, akun Nonaktif, keanggotaan Nonaktif atau klaim belum disetujui, when tindakan anggota aktif dicoba, then ditolak dengan alasan yang sesuai tanpa mengubah peserta/data; login saja tidak mengesahkan kepemilikan. Akun Aktif terhubung dengan keanggotaan Nonaktif boleh membaca riwayat pribadinya.
+- **AC-04 → US-01:** Given pengguna lupa password, when pemulihan diminta, then pesan publik tidak mengungkap keberadaan akun; email terverifikasi dapat menerima tautan sekali pakai, sementara tanpa email tersedia bantuan Admin terverifikasi. Email pemulihan tidak mengesahkan klaim; token kedaluwarsa/terpakai tidak dapat mengganti password.
 
 ### FEAT-02 — Hak akses dan penugasan
 
@@ -81,21 +83,21 @@ Setiap US mengacu fitur Planning. Setiap AC memuat kondisi, aksi dan hasil yang 
 - **AC-10 → US-03:** Given kegiatan lama dipilih untuk disalin, when salinan dibuat, then hanya konfigurasi disalin menjadi draft; peserta, bukti bayar, skor dan presensi tidak ikut.
 - **AC-11 → US-03:** Given kegiatan dipublikasikan, when pengelola membatalkannya dengan alasan, then status pembatalan dan alasan terlihat bagi peserta, pendaftaran baru ditutup, dan catatan yang sudah ada dipertahankan.
 
-### FEAT-04 — Pendaftaran dan roster antartim
+### FEAT-04 — Pendaftaran individu dan bantuan petugas
 
-**US-04 → FEAT-04:** As a member or assigned administrator, I want to confirm participation with a valid roster so that my event slot is unambiguous.
+**US-04 → FEAT-04:** As a member or assigned administrator, I want to confirm individual participation with recorded consent so that each member has one clear event slot.
 
-- **AC-12 → US-04:** Given mode individu terbuka dan kuota tersedia, when anggota aktif mengonfirmasi, then satu pendaftaran terdaftar dibuat; permintaan ganda mengembalikan pendaftaran yang sama, bukan tambahan kuota.
+- **AC-12 → US-04:** Given pendaftaran individu terbuka dan kuota tersedia, when anggota aktif dengan akun terhubung mengonfirmasi, then satu pendaftaran terdaftar dibuat; permintaan ganda mengembalikan pendaftaran yang sama, bukan tambahan kuota.
 - **AC-13 → US-04:** Given anggota sudah RSVP dan daftar ditutup, when pembagian dimulai, then hanya peserta sah masuk kumpulan pengacakan berbasis skill; tidak ada undangan atau pengajuan roster oleh Admin.
 - **AC-14 → US-04:** Given kuota penuh, periode tertutup, anggota sudah masuk roster kegiatan, atau roster tidak memenuhi syarat, when pendaftaran/konfirmasi dicoba termasuk secara bersamaan, then pelanggaran ditolak tanpa melebihi kuota atau menduplikasi peserta.
 - **AC-15 → US-04:** Given roster belum terkunci, when anggota membatalkan dengan konfirmasi, then status menjadi dibatalkan dan kuota dilepas; jika roster sudah terkunci, then pengunduran diarahkan ke pengelola dan tidak mengubah hasil lama.
 
 ### FEAT-05 — Pembagian dan penguncian tim
 
-**US-05 → FEAT-05:** As an organizer, I want to preview and adjust automatically allocated teams so that confirmed individuals have a usable roster.
+**US-05 → FEAT-05:** As an organizer, I want to preview and regenerate skill-balanced teams so that confirmed individuals have a usable roster without manual player placement.
 
-- **AC-16 → US-05:** Given peserta individu terkonfirmasi dan konfigurasi kapasitas layak, when pembagian diminta, then setiap peserta muncul tepat satu kali dan selisih jumlah pemain antartim maksimal satu, pada mode acak. Mode skill menggunakan penilaian sah, memperlihatkan dasar keseimbangan serta kekurangannya, dan tidak menjanjikan keseimbangan sempurna.
-- **AC-17 → US-05:** Given pratinjau atau edit roster belum terkunci, when pengelola memindahkan pemain atau mengacak ulang, then pemeriksaan duplikasi/kapasitas dijalankan; pembatalan pratinjau mempertahankan versi tersimpan.
+- **AC-16 → US-05:** Given peserta individu sah dan seluruh skill serta kapasitas valid, when pembagian diminta, then setiap ID member muncul tepat sekali, selisih jumlah pemain maksimal satu dan ukuran keseimbangan skill diperiksa; kekurangan data menahan pembagian tanpa fallback acak murni.
+- **AC-17 → US-05:** Given pratinjau belum terkunci, when pengelola mengacak ulang, then kapasitas/keunikan/keseimbangan diperiksa; Batal mempertahankan versi tersimpan dan pemindahan pemain manual ditolak.
 - **AC-18 → US-05:** Given roster memenuhi batas, when pengelola menguncinya, then anggota tidak dapat mengubah roster; koreksi oleh pengelola memerlukan alasan dan pemeriksaan dampak pada jadwal/partisipasi.
 
 ### FEAT-06 — Jadwal
@@ -195,9 +197,9 @@ Target numerik di bawah adalah **usulan perancangan**, perlu diuji pada lingkung
 
 ## 9. Asumsi, batas dan keputusan terbuka
 
-- Satu komunitas penyelenggara, peserta anggota/tamu berakun 18+, satu mode daftar per kegiatan; koneksi dibutuhkan. Mode acak atau seimbang berdasarkan skill menjaga kapasitas dan pratinjau roster.
+- Satu komunitas penyelenggara, peserta 18+ dengan profil member tetap. Profil tanpa akun dapat diadministrasikan petugas berwenang dengan persetujuan tercatat; akses mandiri membutuhkan akun Aktif terhubung. Pendaftaran individu dilanjutkan pembagian otomatis berbasis skill; koneksi dibutuhkan.
 - Jenis liga satu putaran; kegiatan rutin adalah sesi terpisah dengan laga persahabatan, bukan pengulangan kalender otomatis.
-- Tidak ada pemain tamu tanpa akun, waiting list otomatis, sinkronisasi offline, refund otomatis, streaming sendiri, marketplace atau pembukuan penuh. Halaman publik/foto masuk MVP dengan izin publikasi; video berupa tautan/preview.
+- Alur tim tamu lama tidak aktif sesuai v2.9; profil member tanpa akun diperbolehkan sesuai revisi v2.10. Tidak ada waiting list otomatis, sinkronisasi offline, refund otomatis, streaming sendiri, marketplace atau pembukuan penuh. Halaman publik/foto masuk MVP dengan izin publikasi; video berupa tautan/preview.
 - Multi-komunitas operasional, format tambahan, kanal notifikasi selain pengingat jadwal WhatsApp, gateway/penerbitan tagihan otomatis, analitik di luar penilaian sederhana dan peserta anak merupakan roadmap. Toko opsional tidak aktif otomatis.
 - Kebijakan walkover, pengunduran tim, penentuan juara ketika seri, tenggat bayar, retensi dan kontak laporan harus jelas sebelum kegiatan relevan dipublikasikan/produksi. Details menyediakan default usulan yang ditandai.
 - Negara operasional Indonesia masih asumsi. Kebijakan 18+ membatasi scope, bukan bukti kepatuhan hukum.
@@ -226,14 +228,14 @@ Pemetaan fase ini mengikuti Planning v2.5; US-19–US-26 adalah MVP, US-27 opsio
 
 - **AC-48 → US-20:** Given sesi terbit yang boleh dibaca tersedia, when kalender/agenda difilter, then tanggal, zona, lokasi, kuota dan status sesuai sesi; kalender desktop dan agenda HP membuka detail sesi yang sama.
 - **AC-49 → US-20:** Given lokasi memiliki alamat dan pin, when detail dibuka, then alamat dan aksi petunjuk arah tersedia; kegagalan peta tidak menghilangkan alamat atau menghalangi RSVP.
-- **AC-50 → US-20:** Given anggota aktif memenuhi syarat pada sesi individu terbuka, when Gabung Main dipilih, then RSVP dan status dikonfirmasi dalam satu aksi tanpa formulir panjang tambahan; pengunjung masuk dahulu lalu kembali ke sesi yang sama; kuota/duplikasi tetap diperiksa.
+- **AC-50 → US-20:** Given anggota aktif dengan akun terhubung memenuhi syarat pada sesi individu terbuka, when Gabung Main dipilih, then RSVP dan status dikonfirmasi dalam satu aksi tanpa formulir panjang tambahan; pengunjung masuk dan menyelesaikan klaim bila perlu lalu kembali ke sesi yang sama tanpa RSVP otomatis; kuota/duplikasi tetap diperiksa.
 
 ### FEAT-21 — Dua voting apresiasi
 
 **US-21 → FEAT-21:** As an eligible member, I want to vote for match MVP and Player of the Month so that we can appreciate fellow players.
 
 - **AC-51 → US-21:** Given petugas berhak menetapkan pemilihan, when kandidat, pemilih, waktu buka/tutup, zona dan aturan seri valid, then pemilihan per laga atau per bulan dibuka dengan konteks dan aturan yang terlihat; keduanya tidak mencampur suara.
-- **AC-52 → US-21:** Given pemilih dan kandidat memenuhi aturan pada periode terbuka, when pilihan dikonfirmasi, then tepat satu suara aktif tercatat per akun per pemilihan; klik ganda atau permintaan bersamaan tidak menambah suara.
+- **AC-52 → US-21:** Given pemilih dan kandidat memenuhi aturan pada periode terbuka, when pilihan dikonfirmasi, then tepat satu suara aktif tercatat per ID member per pemilihan melalui akun terhubung; pergantian akun tidak memberi suara tambahan; klik ganda atau permintaan bersamaan tidak menambah suara.
 - **AC-53 → US-21:** Given pemilih tidak berhak, kandidat tidak sah, memilih diri dilarang, atau tenggat lewat, when suara dikirim, then ditolak dengan alasan dan hasil tidak berubah.
 - **AC-54 → US-21:** Given pemilihan ditutup, when hasil diterbitkan, then hitungan suara sah dan pemenang mengikuti aturan; seri dan tanpa suara diberi status eksplisit, bukan pemenang rekaan.
 - **AC-55 → US-21:** Given hasil bulanan dibuka, when periode dipilih, then nama periode, hasil dan riwayat revisi terlihat; pemenang tidak otomatis dihitung dari gol atau akumulasi MVP pertandingan.
@@ -276,7 +278,7 @@ Pemetaan fase ini mengikuti Planning v2.5; US-19–US-26 adalah MVP, US-27 opsio
 - **AC-72 → US-25:** Given kedua tema dan lebar 360/390/430 px atau desktop, when anggota menjalankan RSVP, voting, unggah bukti atau pengelola membagi tim, then kontrol/state terbaca dan dapat dipakai tanpa luapan horizontal halaman atau drag wajib.
 - **AC-73 → US-25:** Given gaya terbaru diterapkan, when layar ditinjau, then hitam dan gold dominan sesuai logo, tema gelap default, tema terang netral dengan header hitam dan gold, judul tebal dan copy akrab/humoris konsisten; pesan pembayaran/error menyebut status dan tindakan jelas, foto contoh tidak diklaim asli.
 
-### FEAT-26 — Peserta antar-komunitas
+### FEAT-26 — Peserta antar-komunitas (historis nonaktif sejak v2.9)
 
 **US-26 → FEAT-26:** As an assigned administrator, I want to register a visiting team's consenting players for an Asker FC event so that they can play together without joining a separate tenant.
 
@@ -306,7 +308,7 @@ Pemetaan fase ini mengikuti Planning v2.5; US-19–US-26 adalah MVP, US-27 opsio
 - **AC-84 → US-15:** Given pengiriman gagal atau hasil belum diketahui, when petugas meninjau status, then alasan/status tersedia, retry hanya dilakukan sesuai batas dan setelah memeriksa kiriman yang mungkin berhasil; kegagalan tidak membatalkan RSVP.
 - **AC-85 → US-15:** Given layanan pulih atau status pengiriman diterima berulang, when pekerjaan dilanjutkan, then tidak membuat pengingat tambahan untuk konteks yang sama; status diproses tanpa mundur dari bukti yang lebih baru.
 - **AC-86 → US-15:** Given anggota menolak atau mencabut persetujuan pengingat, when preferensi disimpan, then pengingat berikutnya dihentikan dan jadwal tetap dapat dilihat di situs; publik tidak dapat membaca nomor peserta.
-- **AC-87 → US-01:** Given pemilik profil mengisi foto, nama panggilan, bio dan preferensi yang diizinkan, when disimpan, then hanya field tersebut diperbarui; posisi resmi dan nomor roster hanya dapat diubah Admin/pengelola berwenang, dengan nomor diperiksa dalam tim terkait dan histori event final tetap.
+- **AC-87 → US-01:** Given pemilik dengan akun Aktif terhubung mengisi foto, nama panggilan, bio dan preferensi yang diizinkan, when disimpan, then hanya field tersebut diperbarui; posisi resmi dan nomor roster hanya dapat diubah Admin/pengelola berwenang, dengan nomor diperiksa dalam tim terkait dan histori event final tetap.
 - **AC-88 → US-01:** Given profil belum lengkap atau foto tidak diizinkan, when direktori dibuka, then hanya informasi yang boleh dilihat dan placeholder berlabel tampil; email/nomor WhatsApp pribadi tidak ikut.
 - **AC-89 → US-10:** Given daftar top skor dibuka, when periode dipilih, then urutan memakai gol sah dari hasil final tanpa gol bunuh diri dan cakupan data/seri terlihat.
 - **AC-90 → US-10:** Given apresiasi pemain ditampilkan pada direktori/profil, when periode atau laga dipilih, then hasil voting yang sudah diterbitkan ditautkan dengan konteksnya; belum ada pemenang tidak ditampilkan sebagai nol prestasi yang pasti.
@@ -446,7 +448,7 @@ Ketentuan berikut melengkapi FEAT-01/02 dan menambahkan FEAT-30. Batas field mer
 
 As a member, I want to customize allowed personal fields so that my profile reflects me while official records remain controlled.
 
-- **AC-154 → US-37:** Given Member masuk, when mengubah foto, nama panggilan, bio atau preferensi miliknya, then hanya field dalam daftar izin diperbarui; edit milik anggota lain atau field resmi ditolak di API tanpa perubahan parsial.
+- **AC-154 → US-37:** Given Member masuk dengan klaim disetujui dan profil terhubung, when mengubah foto, nama panggilan, bio atau preferensi miliknya, then hanya field dalam daftar izin diperbarui; edit milik anggota lain atau field resmi ditolak di API tanpa perubahan parsial.
 - **AC-155 → US-37:** Given Admin/pengelola memiliki penugasan yang sesuai, when memelihara profil klub atau data resmi pemain, then cakupan diperiksa dan perubahan diaudit; pengelola event tanpa delegasi komunitas tidak dapat mengedit profil klub atau peran anggota.
 - **AC-156 → US-37:** Given peran Kapten dan UI Roster Admin dihapus, when request undang/ajukan roster atau penempatan pemain manual dicoba, then ditolak; susunan tim berasal dari sistem setelah RSVP anggota.
 - **AC-157 → US-37:** Given pengguna termasuk Admin mengirim nilai rating, overall, achievement atau poin secara langsung, when request diproses, then ditolak; koreksi hanya melalui fakta sumber, verifikasi dan hitung ulang sistem berversi.
@@ -470,8 +472,48 @@ As an authorized administrator, I want to publish system-calculated annual resul
 - **AC-165 → US-39:** Given koreksi sumber disahkan setelah publikasi, when dihitung ulang, then revisi dengan alasan, versi dan penerima sebelum/sesudah disimpan; publikasi ulang mengganti badge aktif tanpa menghapus histori.
 - **AC-166 → US-39:** Given poin seri, when hasil diproses, then aturan yang ditetapkan sebelum periode berlaku; baseline usulan juara bersama, tanpa pemecah seri ad hoc atau pemilihan manual.
 
-Inventaris terkini: 30 fitur, 39 user story dan 166 AC. ID sebelumnya dipertahankan; AC-87 serta alur roster/tagihan diperbarui sesuai kewenangan baru.
+Inventaris v2.8: 30 fitur, 39 user story dan 166 AC; inventaris aktif v2.10 terdapat pada bagian 17. ID sebelumnya dipertahankan; AC-87 serta alur roster/tagihan diperbarui sesuai kewenangan baru.
 
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 17. Akses member — profil oleh Admin dan klaim terverifikasi (v2.10)
+
+Sumber: Planning v2.10 bagian 18 dan persetujuan pengguna 15 November 2026. FEAT-01/02/04 melayani GOAL-01/05 dan PAIN-01/05. Metrik onboarding mengikuti definisi kohort tujuh hari, median waktu keputusan dan umur antrean pada Planning bagian 18; baseline belum diukur, target belum ditetapkan. Persetujuan klaim tidak dihitung sebagai RSVP mandiri pada KPI-01.
+
+### US-40 → FEAT-01 — Klaim profil dan status
+
+As a member, I want to claim the profile prepared by an administrator and track its approval so that I can access my own existing records.
+
+- **AC-167 → US-40:** Given akun Aktif belum terhubung dan kode/tautan valid, when profil tujuan dibuka, then hanya nama tampilan, ID member dan avatar berizin tampil; kode invalid/kedaluwarsa/dicabut atau profil sudah terhubung memberi pesan netral tanpa kontak, tagihan atau daftar anggota.
+- **AC-168 → US-40:** Given profil tujuan belum terhubung dan akun tidak memiliki klaim Menunggu, when Ini profil saya dipilih, then satu klaim Menunggu tercatat dengan akun, profil dan waktu; pengajuan ulang aksi yang sama mengembalikan klaim semula dan belum membuka akses pribadi.
+- **AC-169 → US-40:** Given klaim Menunggu atau Ditolak, when pemohon membuka status atau mencoba data/tindakan member, then hanya status sendiri, alasan yang boleh dibaca, kontak Admin dan informasi publik tersedia; iuran, poin, statistik privat, edit profil, RSVP dan voting tidak tersedia.
+- **AC-170 → US-40:** Given klaim Menunggu milik pemohon, when pembatalan dikonfirmasi, then klaim Dibatalkan tanpa mengubah profil; jika persetujuan sudah lebih dahulu tersimpan, tampilkan keputusan terbaru dan jangan melepas tautan secara otomatis.
+- **AC-171 → US-40:** Given klaim disetujui, when akun memuat status terbaru, then profil dan histori lama terbuka sesuai izin dengan ID member tetap; tidak ada peserta, tagihan, suara, kredit poin atau penghargaan baru akibat penautan. Tujuan internal dipulihkan tanpa menjalankan RSVP otomatis.
+- **AC-172 → US-40:** Given klaim Ditolak/Dibatalkan, when pemohon mengajukan lagi dengan kode valid setelah koreksi, then tercatat pengajuan baru berjejak tanpa menghapus keputusan lama; maksimal satu klaim Menunggu per akun dan tidak ada penggabungan otomatis karena nama/email sama.
+
+### US-41 → FEAT-02/04 — Profil terkelola dan verifikasi
+
+As an authorized administrator, I want to prepare member profiles, review ownership claims and record permitted administration before account linking so that club records remain complete and belong to the right member.
+
+- **AC-173 → US-41:** Given petugas memiliki delegasi administrasi member, when profil minimum valid dibuat, then ID member tetap diterbitkan tanpa akun/password, status keanggotaan dan hubungan akun terpisah, kandidat duplikat dapat ditinjau tanpa merge otomatis; tautan/kode dapat dibuat, dicabut dan dibagikan manual.
+- **AC-174 → US-41:** Given klaim Menunggu, petugas berhak bukan pemohon dan bukti kepemilikan telah diperiksa, when Setujui dan hubungkan dikonfirmasi dengan catatan verifikasi, then akun dan profil ditautkan bersama keputusan Disetujui, pelaku/waktu/audit; akun Nonaktif atau salah satu sudah terhubung menolak keputusan tanpa efek parsial.
+- **AC-175 → US-41:** Given beberapa klaim menarget profil yang sama atau keputusan dilakukan bersamaan, when persetujuan disimpan, then hanya satu akun terhubung, klaim pesaing Menunggu menjadi Ditolak dengan alasan netral, dan versi usang tidak menimpa hasil. Penolakan manual wajib alasan untuk pemohon; catatan internal tetap privat.
+- **AC-176 → US-41:** Given profil member belum terhubung, when petugas yang sesuai mencatat presensi, tagihan, pembayaran atau hasil, then sumber tetap memakai ID member dan aturan validasi/izin biasa; klaim berikutnya tidak menghitung ulang sebagai kontribusi baru. Poin mengikuti kelayakan keanggotaan saat event dan program aktif, bukan kepemilikan akun saat kredit.
+- **AC-177 → US-41:** Given anggota layak sudah menyetujui partisipasi dan usia/kebijakan tercatat, when petugas kegiatan mendaftarkan profil tanpa akun, then satu peserta individu dibuat dengan pelaku serta sumber/waktu persetujuan, tunduk kuota/tenggat dan pemeriksaan skill yang sama; tim tetap dibentuk sistem. Tanpa persetujuan ditolak, Admin tidak memberikan suara voting atas nama member.
+- **AC-178 → US-41:** Given pengguna tanpa delegasi member, when membuat profil, melihat antrean privat atau memutus klaim, then akses ditolak; petugas berwenang juga tidak dapat memutus klaimnya sendiri; pemberian peran tetap khusus superadmin dan Admin event tidak otomatis memperoleh delegasi komunitas.
+
+### US-42 → FEAT-01/02 — Pemulihan dan koreksi hubungan akun
+
+As an account owner, I want verified recovery and controlled account relinking so that I can regain access without losing my member history.
+
+- **AC-179 → US-42:** Given pemilik tidak memiliki email pemulihan terverifikasi, when petugas member memeriksa kepemilikan melalui prosedur terpisah dan menerbitkan tautan reset, then tautan berumur terbatas/sekali pakai diserahkan melalui kanal yang telah diverifikasi; password ditetapkan pemilik, bukan dibaca Admin. Pemulihan akun petugas hanya oleh superadmin lain; reset berhasil mencabut sesi/token reset lama tanpa mengubah keanggotaan/klaim.
+- **AC-180 → US-42:** Given pemilik sudah masuk dan mengautentikasi ulang akun, when menambahkan Google, email pemulihan atau username/password untuk akun Google-only, then kendali metode baru diverifikasi dan ditambahkan pada akun yang sama; kecocokan nama/email tidak menggabungkan akun, metode Google yang sudah dipakai akun lain ditolak, dan metode terakhir tidak dapat dilepas tanpa pengganti terverifikasi.
+- **AC-181 → US-42:** Given salah taut/pergantian akun telah diverifikasi, when superadmin mengonfirmasi pelepasan dengan alasan dan dampak, then akses member serta delegasi yang berasal dari hubungan lama dicabut pada permintaan berikutnya, sesi terkait dicabut, ID/histori tetap, dan akun pengganti wajib mengajukan klaim yang ditinjau ulang. Suara/poin tidak dapat diduplikasi; superadmin aktif terakhir tidak boleh terputus tanpa pengganti.
+- **AC-182 → US-42:** Given timeout, sesi habis, kode dicabut, izin berubah atau operasi bersamaan pada klaim/reset/penautan, when pengguna mencoba melanjutkan, then izin/status terbaru diperiksa dan hasil semula dipulihkan sebelum retry; tidak ada keputusan, tautan, reset atau perubahan akses sebagian/ganda.
+
+NFR-02 mencakup kode klaim/token reset dan catatan verifikasi; nilai rahasia tidak dicatat pada audit umum. NFR-07 mencakup pembuatan profil, penerbitan/pencabutan kode, pengajuan/putusan, bantuan administrasi, pemulihan dan pelepasan tautan. NFR-08 mencakup semua aksi tersebut. Tidak ada persetujuan klaim massal, pencarian publik berdasarkan kontak, impor/merge massal atau kanal notifikasi baru dalam revisi ini.
+
+Sebelum produksi: pemilik antrean, prosedur verifikasi dan pemulihan, masa berlaku/rate limit kode serta kanal penyerahan reset ditetapkan; parameter domain lama tetap mengikuti keputusan yang belum ditutup. Batas teknis numerik pada Details adalah usulan konfigurasi, bukan keputusan operasional final. Inventaris aktif: 30 fitur, 42 user story, 182 AC; ID historis tidak digunakan ulang.

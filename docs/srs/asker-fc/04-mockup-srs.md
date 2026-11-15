@@ -1,12 +1,15 @@
 # Mockup SRS — Asker FC
 
-- Versi: 2.9 · Tanggal: 14 November 2026
-- Status: revisi akses profil, penghapusan peran Kapten dan penghargaan tahunan selesai sampai spesifikasi Mockup SRS v2.8; referensi gambar statis menyertai revisi. Parameter tahunan belum disahkan; bukan implementasi aplikasi.
-- Upstream: [Product Details v2.8](./03-product-details.md), [PRD v2.8](./02-prd.md), [rencana v2.16](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna 11 November 2026. Tidak membuat aplikasi atau menambah jatah gambar. Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Versi: 2.10 · Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Upstream: [Details v2.10](./03-product-details.md), [PRD v2.10](./02-prd.md). Revisi akses member diotorisasi pengguna 15 November 2026.
 - Seluruh angka/nama pada contoh sintetis. Gambar referensi bukan prototipe atau bukti uji aksesibilitas; teks spesifikasi mengatur perilaku. Default domain usulan mengikuti Details, belum aturan klub yang disahkan.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Sistem visual dan layout bersama
 
@@ -40,7 +43,7 @@ Alur utama: **buka link → lihat jadwal → RSVP → terima pengingat → main 
 
 Viewport referensi 390×844 mobile dan 1440×900 desktop; raster asli generator disimpan tanpa resize. Semua layar berfungsi pada 360/390/430 px dan desktop. Breakpoint usulan 768 px: sidebar menjadi drawer, form satu kolom, tabel menjadi kartu atau area scroll berlabel. Tidak ada fungsi pengelola yang hilang di HP. Target sentuh usulan ≥44×44 px; ruang bawah konten mencegah nav/CTA sticky menutup isi. Konten panjang membungkus; modal hampir penuh di HP, Escape/Batal menutup dan mengembalikan fokus ke pemicu. Form kotor meminta konfirmasi buang perubahan; memilih batal pada dialog mempertahankan input.
 
-Aksesibilitas: skip link, heading berurutan, label permanen, nama ikon, fokus terlihat, urutan keyboard sesuai hierarki dan pesan diumumkan tanpa warna saja. Fokus ke judul setelah navigasi dan ke error pertama saat validasi; dialog menahan fokus selama terbuka. Semua pemindahan roster tersedia lewat pemilih/tombol tanpa drag wajib. Status bisnis terpisah dari loading/error UI. Cakupan publikasi diterapkan juga pada media/tautan, bukan hanya menyembunyikan menu.
+Aksesibilitas: skip link, heading berurutan, label permanen, nama ikon, fokus terlihat, urutan keyboard sesuai hierarki dan pesan diumumkan tanpa warna saja. Fokus ke judul setelah navigasi dan ke error pertama saat validasi; dialog menahan fokus selama terbuka. Pembagian tim tersedia lewat tombol pengacakan/pratinjau tanpa drag atau penempatan pemain manual. Status bisnis terpisah dari loading/error UI. Cakupan publikasi diterapkan juga pada media/tautan, bukan hanya menyembunyikan menu.
 ## 2. State dan interaksi bersama
 
 | State | Masuk | Respons dan keluar |
@@ -59,16 +62,16 @@ Pesan validasi dan batas input mengikuti bagian 5 Product Details. Kembali/Batal
 
 ## 3. Inventaris final layar
 
-Inventaris final revisi: 35 layar MVP dan satu layar toko kondisional, total 36. Semua mempunyai spesifikasi teks; hanya 12 gambar terpilih (8 mobile, 4 desktop). ID lama tetap, fungsi baru memakai ID tambahan.
+Inventaris dasar berikut memuat SCR-01–36; inventaris aktif v2.10 berjumlah 42 layar termasuk satu toko kondisional. SCR-37–40 tercantum setelah tabel dan SCR-41/42 pada bagian 13. Semua mempunyai spesifikasi teks; referensi gambar historis dijelaskan per revisi dan visual akses member baru ada pada bagian 13. ID lama tetap, fungsi baru memakai ID tambahan.
 
 | ID | Tujuan/aktor | Fitur / flow / AC | Masuk → keluar | Viewport dan state representatif | Gambar |
 |---|---|---|---|---|---|
 | SCR-01 Masuk | Calon anggota/anggota | FEAT-01 / FLOW-01 / AC-01–04 | Tautan internal atau SCR-04 saat belum masuk → SCR-02, SCR-03, SCR-04 atau tujuan internal semula | Responsif; 390×844; form kosong | Sesuai manifest aktif v7; bila tidak tercantum, spesifikasi teks |
-| SCR-02 Daftar dan lengkapi profil | Calon anggota | FEAT-01 / FLOW-01 / AC-01–03 | SCR-01 atau penyelesaian Google → SCR-03/SCR-04 atau kembali SCR-01 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
-| SCR-03 Verifikasi email dan pemulihan sandi | Pemilik akun | FEAT-01 / FLOW-01 / AC-01,04 | SCR-01/02 atau tautan email → SCR-01 atau tujuan masuk semula | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
+| SCR-02 Buat akun | Calon anggota | FEAT-01 / FLOW-01 / AC-01–03 | SCR-01 atau penyelesaian Google → SCR-41; SCR-03 opsional; kembali SCR-01 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
+| SCR-03 Pemulihan akun dan email opsional | Pemilik akun | FEAT-01 / FLOW-01 / AC-01,04 | SCR-01/02 atau tautan email → SCR-01 atau tujuan masuk semula | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
 | SCR-04 Beranda komunitas | Publik/anggota sesuai cakupan konten | FEAT-19, FLOW-13, AC-45–AC-47 | Tautan komunitas/nav Beranda → SCR-05/SCR-23/SCR-24 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-05 Detail kegiatan dan RSVP | Publik pembaca sesi terbit; anggota peserta; pengelola scoped | FEAT-03, FEAT-04, FEAT-12, FEAT-20, FLOW-03, FLOW-04, FLOW-12, FLOW-13, AC-08–AC-15, AC-37–AC-38, AC-48–AC-50 | Tautan langsung/SCR-04/SCR-23 → SCR-06/SCR-07/SCR-09/SCR-27/SCR-28/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
-| SCR-06 Status pendaftaran dan undangan | Anggota untuk diri sendiri; pengelola untuk tim yang ditugaskan | FEAT-04, FEAT-11, FLOW-04, FLOW-11, AC-12–AC-15, AC-33, AC-36 | SCR-05/undangan → SCR-05/SCR-07/SCR-20/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
+| SCR-06 Status pendaftaran individu | Anggota untuk diri sendiri; pengelola untuk tim yang ditugaskan | FEAT-04, FEAT-11, FLOW-04, FLOW-11, AC-12–AC-15, AC-33, AC-36 | SCR-05/undangan → SCR-05/SCR-07/SCR-20/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-07 Tim dan roster | Anggota pembaca dan pengelola yang ditugaskan | FEAT-04, FEAT-05 / FLOW-04, FLOW-05 / AC-13–18 | SCR-05/06/11 → SCR-06/05/20; pengelola SCR-15/16 | Responsif; 390×844; contoh terisi | Sesuai manifest aktif v7; bila tidak tercantum, spesifikasi teks |
 | SCR-08 Jadwal pertandingan | Anggota, pencatat, pengelola | FEAT-06, FEAT-12 / FLOW-06, FLOW-12 / AC-19–21,37–38 | SCR-04/05/17 → SCR-09/10 sesuai peran; kembali SCR-05 | Responsif; 390×844; contoh terisi | Sesuai manifest aktif v7; bila tidak tercantum, spesifikasi teks |
 | SCR-09 Detail hasil pertandingan | Pembaca sesuai izin hasil; petugas laga/pengelola | FEAT-07, FEAT-09, FEAT-21, FEAT-22, FEAT-23, FLOW-07, FLOW-09, FLOW-16, FLOW-17, FLOW-18, AC-22–AC-25, AC-29–AC-30, AC-51–AC-56, AC-59, AC-67 | SCR-08/SCR-11/SCR-12 → SCR-10/SCR-18/SCR-25/SCR-27/SCR-28 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
@@ -77,13 +80,13 @@ Inventaris final revisi: 35 layar MVP dan satu layar toko kondisional, total 36.
 | SCR-12 Profil dan statistik anggota | Pemilik profil; pembaca sesuai cakupan foto/roster | FEAT-01, FEAT-09, FEAT-10, FEAT-25, FLOW-01, FLOW-09, FLOW-10, FLOW-20, AC-01–AC-04, AC-28, AC-31–AC-32, AC-71–AC-73, AC-87–AC-90 | Header/SCR-24/SCR-07 → SCR-05/SCR-09/SCR-25/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-13 Dashboard pengelola dan tugas | Pengelola scoped; pencatat hanya tugas laga; superadmin sesuai delegasi | FEAT-02, FEAT-03, FEAT-07, FEAT-15, FEAT-16, FEAT-21, FEAT-22, FEAT-23, FEAT-24, FLOW-02, FLOW-03, FLOW-07, FLOW-14–FLOW-19, AC-05–AC-11, AC-23, AC-79–AC-86 | SCR-04 Kelola → layar pengelolaan sesuai kewenangan | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-14 Form konfigurasi kegiatan | Superadmin membuat; pengelola mengubah kegiatan tugasnya | FEAT-03, FEAT-15, FEAT-20, FEAT-26, FLOW-03, FLOW-13, FLOW-15, FLOW-21, AC-08–AC-11, AC-48–AC-49, AC-82–AC-83, AC-74 | SCR-13 → SCR-13/SCR-05 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
-| SCR-15 Peserta dan penerimaan tim | Pengelola | FEAT-04 / FLOW-04 / AC-12–15 | SCR-13/05 Kelola peserta → SCR-07/16/13 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
-| SCR-16 Pembagian tim acak/skill dan penguncian roster | Pengelola kegiatan | FEAT-05, FEAT-16, FLOW-05, FLOW-14, AC-16–AC-18, AC-42, AC-79–AC-81 | SCR-13/SCR-15 → SCR-32/SCR-17/SCR-22 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
+| SCR-15 Peserta individu dan bantuan daftar | Pengelola | FEAT-04 / FLOW-04 / AC-12–15 | SCR-13/05 Kelola peserta → SCR-07/16/13 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
+| SCR-16 Pembagian otomatis berbasis skill dan penguncian | Pengelola kegiatan | FEAT-05, FEAT-16, FLOW-05, FLOW-14, AC-16–AC-18, AC-42, AC-79–AC-81 | SCR-13/SCR-15 → SCR-32/SCR-17/SCR-22 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-17 Penyusunan jadwal | Pengelola | FEAT-06 / FLOW-06 / AC-19–21 | SCR-13/16 → SCR-08/13 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
 | SCR-18 Validasi dan koreksi hasil | Pengelola | FEAT-07 / FLOW-07 / AC-23–25 | SCR-13/09 → SCR-09/11/22 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
 | SCR-19 Presensi kegiatan | Pengelola | FEAT-09 / FLOW-09 / AC-28–30 | SCR-13 atau konflik partisipasi SCR-10 → SCR-13/10/12 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
 | SCR-20 Tagihan dan verifikasi pembayaran | Pemilik tagihan; verifikator sesuai biaya kegiatan atau delegasi kas | FEAT-11, FEAT-23, FLOW-11, FLOW-18, AC-33–AC-36, AC-62–AC-67 | SCR-28/SCR-05/SCR-06/SCR-07 atau petugas SCR-13/SCR-31 → asal/SCR-22 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
-| SCR-21 Administrasi anggota, tamu dan akses | Superadmin | FEAT-02, FEAT-26, FLOW-02, FLOW-21, AC-05–AC-07, AC-74–AC-76 | SCR-13 → SCR-13/SCR-22 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
+| SCR-21 Administrasi anggota, tamu dan akses | Superadmin/delegasi member; peran hanya superadmin | FEAT-02, FEAT-26, FLOW-02, FLOW-21, AC-05–AC-07, AC-74–AC-76 | SCR-13 → SCR-13/SCR-22 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-22 Riwayat perubahan operasional | Petugas sesuai cakupan objek/delegasi | FEAT-02, FEAT-05, FEAT-06, FEAT-07, FEAT-09, FEAT-11, FEAT-15, FEAT-16, FEAT-21–FEAT-24, FLOW-02, FLOW-05–FLOW-07, FLOW-09, FLOW-11, FLOW-14–FLOW-19, AC-05, AC-18, AC-21, AC-24, AC-30, AC-35, AC-56, AC-61, AC-66 | Layar petugas → objek asal yang masih berhak | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-23 Jadwal & Daftar | Publik/anggota | FEAT-20, FLOW-13, AC-48–AC-50 | SCR-04/nav Jadwal → SCR-05 | Responsif 390×844/1440×900; default/empty/error | Sesuai manifest; lainnya teks |
 | SCR-24 Tim & Pemain | Anggota; publik hanya profil terbit | FEAT-01, FEAT-10, FEAT-21, FLOW-01, FLOW-10, FLOW-16, AC-87–AC-90, AC-55 | Nav Tim/SCR-04 → SCR-07/SCR-12/SCR-25 | Responsif 390×844/1440×900; default/empty/error | Sesuai manifest; lainnya teks |
@@ -100,7 +103,7 @@ Inventaris final revisi: 35 layar MVP dan satu layar toko kondisional, total 36.
 | SCR-35 Kelola kontak dan sponsor | Delegasi publikasi komunitas | FEAT-24, FLOW-19, AC-68–AC-70 | SCR-13 → SCR-29/SCR-22 | Responsif 390×844/1440×900; default/empty/error | Sesuai manifest; lainnya teks |
 | SCR-36 Toko/Merchandise kondisional | Anggota/publik bila modul disahkan aktif | FEAT-27, AC-77 | Lainnya hanya jika aktif → WhatsApp/kembali | Responsif 390×844/1440×900; default/empty/error | Sesuai manifest; lainnya teks |
 
-Inventaris terkini berjumlah 40 layar: SCR-37/SCR-38 pada [bagian 10](#10-loyalitas-dan-reward--perluasan-v26), serta SCR-39/SCR-40 pada bagian 12. Navigasi Lainnya dan profil diri menautkan Reward Saya; dashboard pengelola menautkan Kelola Reward sesuai delegasi. Peringkat dan finalisasi tahunan menggunakan referensi gambar v2.8.
+Inventaris sampai v2.9 berjumlah 40 layar; v2.10 menambah SCR-41/42 pada bagian 13: SCR-37/SCR-38 pada [bagian 10](#10-loyalitas-dan-reward--perluasan-v26), serta SCR-39/SCR-40 pada bagian 12. Navigasi Lainnya dan profil diri menautkan Reward Saya; dashboard pengelola menautkan Kelola Reward sesuai delegasi. Peringkat dan finalisasi tahunan menggunakan referensi gambar v2.8.
 
 | Layar tambahan v2.8 | Aktor | Relasi | Navigasi | Referensi |
 |---|---|---|---|---|
@@ -111,62 +114,33 @@ Inventaris terkini berjumlah 40 layar: SCR-37/SCR-38 pada [bagian 10](#10-loyali
 
 ### SCR-01 — Masuk
 
-**Konteks:** Calon anggota/anggota; izin mengikuti matriks Details. FEAT-01, FLOW-01, AC-01–04. Masuk: Tautan internal atau SCR-04 saat belum masuk. Keluar: SCR-02, SCR-03, SCR-04 atau tujuan internal semula.
+**Konteks:** FEAT-01, FLOW-01, AC-01–04. Masuk dari tautan kegiatan/klaim atau Beranda; tujuan internal dipertahankan. Keluar SCR-02/03/41 atau tujuan yang berhak.
 
-**Hierarki layout:** Logo Asker FC dan nama klub → judul Masuk → email/sandi → tombol Masuk → Lanjutkan dengan Google → Daftar akun/Lupa sandi → batas usia 18+ dan kebijakan.
+**Layout:** Logo asli → Kick & Kumpul → Masuk → Username → Password dengan Tampilkan/sembunyikan → Masuk → Lanjutkan dengan Google → Buat akun / Lupa password. Helper: “Profilmu sudah disiapkan Admin. Masuk lalu klaim profilmu.” Email bukan label login password.
 
-**Konten/komponen:** Label Email, Sandi; CTA Masuk. Tidak menampilkan sandi dalam ringkasan. Tampilkan pesan netral untuk kredensial tidak valid.
+**Interaksi:** Masuk berhasil tetapi belum terhubung → SCR-41, termasuk klaim Menunggu/Ditolak; sudah terhubung → tujuan internal setelah cek izin. Google dibatalkan → form tetap; autentikasi gagal → pesan netral dan sandi dikosongkan. Jangan otomatis menjalankan RSVP setelah login/approval. Google pertama kali → persetujuan usia/kebijakan SCR-02 bila belum ada, lalu SCR-41.
 
-**State khusus:** Masuk nonaktif selama permintaan; Google dibatalkan kembali ke form. Error kredensial tidak menyebut apakah email terdaftar. State bersama pada bagian 2 tetap berlaku, termasuk fokus, loading, error dan sukses.
+**State/aksesibilitas:** Default, loading, error kredensial, sesi berakhir, akun Nonaktif dan sukses. Label permanen, autocomplete username/current-password, password dapat ditempel, tombol minimum 44 px. Form satu kolom; ketentuan state bersama bagian 2 berlaku.
 
-| Aksi | Kondisi | Respons/tujuan dan hasil |
-|---|---|---|
-| Masuk | Form valid | Sibuk → SCR-04/tujuan internal jika berhasil; error mempertahankan email |
-| Lanjutkan dengan Google | Penyedia tersedia | Kembali ke SCR-02 bila profil belum lengkap; penautan akun perlu bukti akun lama |
-| Daftar / Lupa sandi | Tidak sedang menyimpan | SCR-02 / SCR-03 |
+### SCR-02 — Buat akun
 
-**Constraints dan aksesibilitas:** Form/kartu bertumpuk di HP; desktop memakai lebar konten terkontrol tanpa menyembunyikan field. Header dan CTA sticky hanya bila tidak menutup konten; bagian tengah scroll. Urutan keyboard mengikuti hierarki di atas; pesan error memindahkan fokus ke input terkait. Label status dapat dipahami tanpa warna. Modal/panel mengikuti aturan fokus bersama.
+**Konteks:** FEAT-01, FLOW-01, AC-01/02/03. Masuk dari SCR-01; keluar SCR-41, SCR-03 untuk verifikasi email opsional, atau Kembali.
 
+**Layout mode username:** Kembali → Buat akun → Username → Password/konfirmasi → Email pemulihan (opsional) → deklarasi 18+ dan persetujuan kebijakan (tidak tercentang awal) → Buat akun. Helper: “Data member tidak perlu diisi ulang.” Mode penyelesaian Google hanya menampilkan persetujuan yang belum tercatat; tidak meminta username, password atau data profil resmi.
 
+**Interaksi:** Submit valid membuat akun login satu kali, lalu SCR-41 dengan kode/tujuan semula. Email opsional mengirim verifikasi untuk pemulihan saja; member dapat lanjut klaim tanpa menunggu email. Username tidak tersedia menyorot field; usia tidak memenuhi menolak pendaftaran; Google dibatalkan kembali SCR-01. Kembali dengan input berubah menawarkan buang perubahan. Password tidak dipulihkan.
 
+**State/aksesibilitas:** Default, validasi, saving, simpan tidak diketahui/Cek status, error jaringan, sukses. Jangan menyebut akun sudah terhubung pada sukses register. Label/helper permanen; keyboard berurutan; ringkasan error menuju field pertama; autocomplete new-password.
 
-### SCR-02 — Daftar dan lengkapi profil
+### SCR-03 — Pemulihan akun dan verifikasi email opsional
 
-**Konteks:** Calon anggota; izin mengikuti matriks Details. FEAT-01, FLOW-01, AC-01–03. Masuk: SCR-01 atau penyelesaian Google. Keluar: SCR-03/SCR-04 atau kembali SCR-01.
+**Konteks:** FEAT-01, FLOW-01/34, AC-04/179/182. Masuk SCR-01/02/12 atau tautan reset/verifikasi; keluar SCR-01 atau pengaturan akun.
 
-**Hierarki layout:** Kembali → Daftar akun/Lengkapi profil → nama, email, sandi/konfirmasi pada mode email → deklarasi 18+ → persetujuan kebijakan terpisah → Buat akun/Simpan profil.
+**Layout:** Pulihkan akun → Email pemulihan → Kirim instruksi → “Tidak punya email pemulihan?” → Minta bantuan Admin. Tautan reset sah menampilkan Password baru/konfirmasi → Simpan password. Halaman bantuan menjelaskan username/ID member dapat disampaikan melalui kontak klub, tidak meminta password atau kode Google; tidak menyatakan pemulihan disetujui otomatis.
 
-**Konten/komponen:** Helper usia: Hanya untuk peserta 18 tahun ke atas. Kebijakan tersedia sebagai tautan konten, bukan checkbox terpilih awal. Field sandi tidak ada pada penyelesaian profil Google.
+**Interaksi:** Permintaan memberi pesan netral, terlepas dari keberadaan akun. Tautan valid hanya sekali; expired/dicabut/sudah dipakai memberi Minta ulang. Sukses reset → Masuk, sesi lama dicabut. Verifikasi email sukses berbunyi “Email pemulihan terverifikasi”; tidak mengubah status klaim atau keanggotaan. Jeda kirim ulang mengikuti Details.
 
-**State khusus:** Usia tidak memenuhi syarat menolak aktivasi, bukan menyembunyikan pesan. Sukses email menuju verifikasi; Google lengkap menuju kegiatan. State bersama pada bagian 2 tetap berlaku, termasuk fokus, loading, error dan sukses.
-
-| Aksi | Kondisi | Respons/tujuan dan hasil |
-|---|---|---|
-| Buat akun | Semua wajib valid, 18+, persetujuan | SCR-03 menunggu email |
-| Simpan profil | Identitas Google valid | SCR-04/tujuan internal |
-| Kembali | Ada perubahan | Dialog buang perubahan; batal menutup dialog dan mengembalikan fokus |
-
-**Constraints dan aksesibilitas:** Form/kartu bertumpuk di HP; desktop memakai lebar konten terkontrol tanpa menyembunyikan field. Header dan CTA sticky hanya bila tidak menutup konten; bagian tengah scroll. Urutan keyboard mengikuti hierarki di atas; pesan error memindahkan fokus ke input terkait. Label status dapat dipahami tanpa warna. Modal/panel mengikuti aturan fokus bersama.
-
-
-### SCR-03 — Verifikasi email dan pemulihan sandi
-
-**Konteks:** Pemilik akun; izin mengikuti matriks Details. FEAT-01, FLOW-01, AC-01,04. Masuk: SCR-01/02 atau tautan email. Keluar: SCR-01 atau tujuan masuk semula.
-
-**Hierarki layout:** Judul sesuai mode → petunjuk/verifikasi link → kirim ulang atau email pemulihan → sandi baru/konfirmasi jika tautan reset valid → CTA.
-
-**Konten/komponen:** Pesan permintaan reset: Jika alamat memenuhi syarat, instruksi akan dikirim. Verifikasi kedaluwarsa menawarkan kirim ulang; reset tidak menampilkan sandi sebelumnya.
-
-**State khusus:** Mode menunggu email, tautan valid, kedaluwarsa, telah dipakai dan sukses dibedakan. Jeda kirim ulang memiliki label waktu, bukan hanya tombol abu-abu. State bersama pada bagian 2 tetap berlaku, termasuk fokus, loading, error dan sukses.
-
-| Aksi | Kondisi | Respons/tujuan dan hasil |
-|---|---|---|
-| Kirim ulang | Jeda selesai | Pesan netral; tetap SCR-03 |
-| Simpan sandi baru | Tautan sah sekali pakai | SCR-01 dengan pesan sukses |
-| Kembali masuk | Semua mode | SCR-01, tanpa otomatis menganggap akun aktif |
-
-**Constraints dan aksesibilitas:** Form/kartu bertumpuk di HP; desktop memakai lebar konten terkontrol tanpa menyembunyikan field. Header dan CTA sticky hanya bila tidak menutup konten; bagian tengah scroll. Urutan keyboard mengikuti hierarki di atas; pesan error memindahkan fokus ke input terkait. Label status dapat dipahami tanpa warna. Modal/panel mengikuti aturan fokus bersama.
-
+**State/aksesibilitas:** Menunggu email, gagal kirim, valid, kedaluwarsa, dicabut, terpakai, sukses; status terbaca tanpa warna. Batal tidak mengganti password. State bersama termasuk timeout/Cek status berlaku; bantuan manual bukan janji pengiriman pesan otomatis.
 
 ### SCR-04 — Beranda komunitas
 
@@ -182,7 +156,7 @@ Inventaris terkini berjumlah 40 layar: SCR-37/SCR-38 pada [bagian 10](#10-loyali
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 ### SCR-05 — Detail kegiatan dan RSVP
 
@@ -198,23 +172,13 @@ Inventaris terkini berjumlah 40 layar: SCR-37/SCR-38 pada [bagian 10](#10-loyali
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
-### SCR-06 — Status pendaftaran dan undangan
+### SCR-06 — Status pendaftaran individu
 
-**Konteks/izin:** Anggota untuk diri sendiri; pengelola untuk tim yang ditugaskan. FEAT-04, FEAT-11, FLOW-04, FLOW-11, AC-12–AC-15, AC-33, AC-36. Masuk/keluar: SCR-05/undangan → SCR-05/SCR-07/SCR-20/SCR-33. Hak terbaru diperiksa pada tiap aksi.
+FEAT-04/11, FLOW-04/11, AC-12–15/33/36/177. Masuk SCR-05 atau daftar peserta petugas; kembali SCR-05 atau tagihan SCR-20. Pemilik akun terhubung melihat peserta dengan ID member yang sama, termasuk pendaftaran dibantu petugas sebelum klaim. Tampilkan sesi, status, kuota/biaya, cara pendaftaran Mandiri/Dibantu petugas dan informasi persetujuan yang boleh dilihat. Bukan layar konfirmasi wajib kedua setelah RSVP.
 
-**Hierarki dan konten:** Kembali, status diri, biaya/aturan, undangan beserta pengelola/tim, Terima/Tolak undangan, batal sebelum kunci.
-
-**State khusus:** Bukan konfirmasi wajib kedua setelah RSVP individu; tim diajukan belum berarti diterima. Roster terkunci mengarahkan pengunduran ke pengelola. Default/loading/selected/saving/empty/error/success/focus mengikuti bagian 2; status UI tidak mengubah status bisnis. Saat hasil simpan belum diketahui, Cek status mendahului retry.
-
-**Interaksi:** Terima/Tolak memperbarui undangan diri; batal memakai dialog akibat kuota/biaya dan tidak refund otomatis; lihat tagihan ke SCR-20 sesuai izin; kembali sesi SCR-05. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
-
-**Constraints/responsive:** Referensi 390×844 atau 1440×900, uji 360/390/430 px dan desktop. Form bertumpuk, toolbar membungkus; tabel menjadi kartu atau scroll di area berlabel, bukan halaman. Konten panjang dapat dibaca; ruang bawah mencegah CTA/nav sticky menutupi isi. Sidebar admin menjadi drawer; dialog hampir penuh di HP.
-
-**Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
-
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+Batal daftar sebelum penguncian memerlukan dialog dampak kuota/biaya, tanpa refund otomatis. Sesudah terkunci, Hubungi pengelola; histori tetap. Tidak ada undangan tim, Terima/Tolak roster atau pengajuan antartim. State penuh, ditutup, dibatalkan, loading, error, unknown-save dan izin mengikuti Details. Akun Menunggu klaim menuju SCR-41, tidak membuka data peserta privat. Kartu satu kolom di HP, fokus kembali ke pemicu setelah dialog, status dengan teks dan tombol berlabel; target sentuh mengikuti bagian 1.
 
 ### SCR-07 — Susunan tim hasil sistem
 
@@ -255,7 +219,7 @@ Pembaca: peserta dan petugas sesuai izin. FLOW-05; AC-13/18/81/156. Daftar tim d
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 ### SCR-10 — Pencatatan skor dan partisipasi
 
@@ -293,7 +257,7 @@ Panel Kejadian khusus memiliki pemilih pencetak gol pertama, pemilih pencetak go
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 **Perluasan v2.2 — FLOW-08/FLOW-24/FLOW-26, AC-112–AC-113, AC-125–AC-126:** pisahkan badge **Skor final**, **Klasemen final** dan **Poin pemain sementara/final**. Tautan penilaian event membuka SCR-12 dalam konteks event bagi pemilik/petugas berhak; tidak menampilkan nilai privat semua pemain ke pembaca hasil publik. Peringkat resmi 1/2/4 yang ambigu menahan penyesuaian kategori, tanpa mengarang Champion. Keputusan tim hanya sekali setelah event selesai; hasil administratif berlabel dan tidak memberi bonus bermain. Rincian pribadi tetap lewat cek izin meskipun skor dipublikasikan.
 
@@ -311,7 +275,7 @@ Panel Kejadian khusus memiliki pemilih pencetak gol pertama, pemilih pencetak go
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 **Spesifikasi aktif statistik v2.2 — FEAT-10/28, FLOW-22/FLOW-23/FLOW-24/FLOW-25, AC-92, AC-95–AC-114, AC-122–AC-123:** hierarki subview privat: Kembali → nama/inisial/posisi → “Privat • hanya Anda dan petugas berwenang” → tab **Event / Profil** → konteks/versi/kelengkapan → sembilan kategori → overall → sumber poin → achievement/penalti → tindakan koreksi. Profil orang lain yang boleh dibaca untuk foto/roster tidak otomatis membuka kategori privatnya.
 
@@ -335,7 +299,7 @@ Contoh Tim A-Striker: Event F100/P79,37/D79,37/TW100/Disc100/Com100/Cons100/I100
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 ### SCR-14 — Form konfigurasi kegiatan
 
@@ -351,28 +315,17 @@ Contoh Tim A-Striker: Event F100/P79,37/D79,37/TW100/Disc100/Com100/Cons100/I100
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 **Perluasan v2.2 — FLOW-22/FLOW-26, AC-91, AC-124:** panel Penilaian menawarkan preset empat tim/enam laga/tiga laga per tim, empat posisi, versi aturan, baseline mentah 50 dan ringkasan bobot. Parameter rencana dipakai sebagai baseline dokumentasi; tiga baris terlambat/absen memuat angka yang dikonfirmasi pengguna 12 November; versi aturan ditampilkan dan perubahan pada event final memerlukan koreksi beralasan. Mode rutin tanpa klasemen tidak memperoleh Champion otomatis. Menyalin event membawa konfigurasi sebagai draft, bukan delta/profil/riwayat. Perubahan versi setelah pembagian memerlukan tinjauan dampak; histori memakai versi sumber.
 
-### SCR-15 — Peserta dan penerimaan tim
+### SCR-15 — Peserta individu dan bantuan daftar
 
-**Konteks:** Pengelola; izin mengikuti matriks Details. FEAT-04, FLOW-04, AC-12–15. Masuk: SCR-13/05 Kelola peserta. Keluar: SCR-07/16/13.
+FEAT-04, US-04/41, FLOW-04/32, AC-12–15/176–178. Petugas kegiatan masuk SCR-13/05, keluar SCR-16 atau kembali. Header kuota → pencarian/filter → peserta individu → Tambah peserta → ringkasan persetujuan/kelayakan → Simpan. Kolom/kartu memuat nama/ID, status peserta, sumber Mandiri/Dibantu, serta Hubungan akun; tidak membuka bukti bayar bagi petugas tanpa delegasi.
 
-**Hierarki layout:** Header kuota → tab Individu/Tim sesuai mode → filter status → tabel peserta atau tim → detail persetujuan roster → Terima/Kembalikan → ekspresi sisa kuota.
+Tambah peserta mencari profil existing dalam cakupan kegiatan, bukan membuat akun. Profil belum ada diarahkan ke SCR-21 hanya jika petugas punya delegasi member; lainnya meminta petugas berhak. Catat sumber/waktu persetujuan, usia/kebijakan, lalu ringkasan biaya/kuota. CTA Daftarkan member hanya aktif setelah syarat lengkap; kondisi terbaru tetap dicek saat simpan. Profil Belum lengkap/Nonaktif, penuh, duplikat, periode tertutup atau tanpa persetujuan ditolak dengan pesan terarah. Tidak ada pilihan tim manual.
 
-**Konten/komponen:** Tampilkan identitas minimum, jumlah disetujui dan status bayar tanpa bukti gambar. Alasan pengembalian diketik, pemain belum setuju disorot dengan teks.
-
-**State khusus:** Kuota penuh/konflik anggota saat menerima memberi penolakan spesifik. Tidak menerima tim parsial sebagai lengkap. Data diubah bersamaan memerlukan muat ulang. State bersama pada bagian 2 tetap berlaku, termasuk fokus, loading, error dan sukses.
-
-| Aksi | Kondisi | Respons/tujuan dan hasil |
-|---|---|---|
-| Terima tim | Roster lengkap, unik dan kuota tersedia | Dialog → diterima, kuota diperbarui |
-| Kembalikan | Tim diajukan, alasan valid | Draft dengan alasan yang dilihat pengelola |
-| Lanjut roster | Daftar ditutup dan siap | SCR-16 |
-
-**Constraints dan aksesibilitas:** Tabel/list mempunyai header, filter berlabel dan alternatif kartu di HP; scroll horizontal dibatasi pada area tabel, bukan halaman. Header dan CTA sticky hanya bila tidak menutup konten; bagian tengah scroll. Urutan keyboard mengikuti hierarki di atas; pesan error memindahkan fokus ke input terkait. Label status dapat dipahami tanpa warna. Modal/panel mengikuti aturan fokus bersama.
-
+Sukses menampilkan peserta tunggal dan kuota terbaru. Sudah terdaftar memulihkan peserta lama; tidak menambah slot setelah member mengklaim profil. Sesi habis, timeout atau data berubah menggunakan Cek status/muat ulang; form nonrahasia dipertahankan. Batal dialog tidak menyimpan. Lanjut pembagian membawa ke SCR-16 setelah daftar ditutup, skill/kapasitas diperiksa di sana. Desktop tabel, HP kartu; fokus ke error pertama, status tidak hanya warna, semua aksi dapat memakai keyboard.
 
 ### SCR-16 — Pembagian otomatis berdasarkan skill
 
@@ -457,23 +410,23 @@ Panel pemilik dibuka dari SCR-12: detail penalti, kategori/angka/sumber, status,
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 ### SCR-21 — Administrasi anggota, tamu dan akses
 
-**Konteks/izin:** Superadmin. FEAT-02, FEAT-26, FLOW-02, FLOW-21, AC-05–AC-07, AC-74–AC-76. Masuk/keluar: SCR-13 → SCR-13/SCR-22. Hak terbaru diperiksa pada tiap aksi.
+**Konteks/izin:** Superadmin atau delegasi administrasi member; pengelolaan peran hanya superadmin. FEAT-01/02/26, FLOW-02/21/32/34, AC-05–07, AC-74–76, AC-173–181. Masuk/keluar: SCR-13 → SCR-13/42/22. Hak terbaru diperiksa pada tiap aksi; perluasan layout pada bagian 13.
 
 **Hierarki dan konten:** Cari/filter anggota/tamu, identitas minimum, status, peran dan cakupan sesi/tim/laga, delegasi kas/penilai/media/publikasi/voting, alasan.
 
 **State khusus:** Superadmin terakhir terlindungi; akun tamu bukan anggota aktif otomatis. Field tidak lengkap menahan simpan, konflik meminta data terbaru; kontak hanya seperlunya. Default/loading/selected/saving/empty/error/success/focus mengikuti bagian 2; status UI tidak mengubah status bisnis. Saat hasil simpan belum diketahui, Cek status mendahului retry.
 
-**Interaksi:** Simpan peran/delegasi berlaku permintaan berikutnya; Nonaktifkan dialog dampak beralasan; Riwayat ke SCR-22. Tidak membuat identitas orang lain tanpa persetujuan. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
+**Interaksi:** Simpan peran/delegasi berlaku permintaan berikutnya; Nonaktifkan dialog dampak beralasan dengan label jelas Akun atau Keanggotaan; Riwayat ke SCR-22. Admin dapat membuat profil dari data klub tanpa membuat akun/password member; persetujuan partisipasi dan publikasi tetap dicatat terpisah. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
 
 **Constraints/responsive:** Referensi 390×844 atau 1440×900, uji 360/390/430 px dan desktop. Form bertumpuk, toolbar membungkus; tabel menjadi kartu atau scroll di area berlabel, bukan halaman. Konten panjang dapat dibaca; ruang bawah mencegah CTA/nav sticky menutupi isi. Sidebar admin menjadi drawer; dialog hampir penuh di HP.
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 ### SCR-22 — Riwayat perubahan operasional
 
@@ -489,7 +442,7 @@ Panel pemilik dibuka dari SCR-12: detail penalti, kategori/angka/sumber, status,
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; layar lain tetap spesifikasi teks sesuai batas 12 gambar.
+**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
 
 **Perluasan v2.2 — FLOW-23–FLOW-26, AC-102–AC-104, AC-114, AC-123–AC-127:** mode Rincian poin dibatasi pada pemilik dan petugas berhak. Tampilkan sumber unik, event/laga, versi aturan, kategori, delta nominal, perubahan efektif profil, saldo sebelum/sesudah dan status sumber. Bedakan Poin mentah / Nilai relatif / Profil, serta jelaskan koreksi maksimum pemain lain dapat mengubah relatif tetapi tidak delta profil. Replay historis menampilkan rentang event dan versi aktif, tidak menghapus ledger lama. Insiden sensitif disamarkan untuk pembaca audit yang tidak punya izin bukti. Kembali mempertahankan tab/filter layar asal; loading/error tidak melakukan posting.
 
@@ -845,7 +798,7 @@ Sumber: Details v2.6 bagian 14; FEAT-29, US-34–US-36, AC-134–AC-153, FLOW-27
 
 ## 11. Referensi visual loyalitas dan inspeksi v2.7
 
-Instruksi pengguna melanjutkan sampai mockup SRS mengotorisasi dua gambar tambahan. Dibuat melalui built-in imagegen, disimpan dalam format PNG asli tanpa resize. Prompt persis: [reward-prompts-v1.json](./mockups/reward-prompts-v1.json). Inventaris aktif lengkap: [manifest-v7.json](./mockups/manifest-v7.json); manifest-v6 tetap riwayat.
+Instruksi pengguna melanjutkan sampai mockup SRS mengotorisasi dua gambar tambahan. Dibuat melalui built-in imagegen, disimpan dalam format PNG asli tanpa resize. Prompt persis: [reward-prompts-v1.json](./mockups/reward-prompts-v1.json). Inventaris raster baseline: [manifest-v7.json](./mockups/manifest-v7.json); manifest-v6 tetap riwayat.
 
 | Layar/state | Target viewport | Referensi |
 |---|---|---|
@@ -911,3 +864,91 @@ Prompt produksi tersimpan pada [profile-awards-prompts-v2.9.json](./mockups/prof
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 13. Mockup akses member — v2.10
+
+Referensi: [papan alur member](./mockups/member-claim-v2.10.png) dan [papan administrasi member](./mockups/member-admin-v2.10.png). Dua PNG berisi enam panel: SCR-01, SCR-02, SCR-41 konfirmasi, SCR-41 Menunggu, SCR-21 dan SCR-42. Teks ini menentukan semua state termasuk yang tidak digambar. Bukan aplikasi/prototipe klik; seluruh identitas contoh sintetis. Referensi gambar login lama yang memakai email tidak berlaku untuk autentikasi v2.10; gambar fitur lain tetap sesuai spesifikasi masing-masing. Logo implementasi tetap menggunakan aset asli; board memakai wordmark untuk penanda klub.
+
+| Layar | Aktor | Relasi | Masuk → keluar |
+|---|---|---|---|
+| SCR-41 Klaim profil dan status | Akun aktif; hanya pengajuan sendiri | FEAT-01, US-40, AC-167–172/182, FLOW-01/33, STATE-27/28 | SCR-01/02 atau tautan → konfirmasi/status → SCR-12/tujuan berhak; konten publik/kontak |
+| SCR-42 Verifikasi klaim profil | Superadmin/delegasi administrasi member | FEAT-02, US-41/42, AC-174/175/178/182, FLOW-33/34, STATE-27/28 | SCR-13/21 → antrean/detail → keputusan/SCR-21/22 |
+
+### SCR-21 — Perluasan administrasi member
+
+Perluasan ini melengkapi spesifikasi SCR-21 sebelumnya. Relasi FLOW-32/34, US-41/42, AC-173/176–179/181. Aktor superadmin/delegasi member; pemberian peran dan pelepasan tautan hanya superadmin.
+
+**Layout:** judul Member → Tambah member → tab Semua / Belum terhubung / Terhubung → pencarian nama/ID → filter keanggotaan → daftar kartu/tabel. Kolom: ID, nama, keanggotaan, status akun terhubung, jumlah pengajuan Menunggu, tindakan. Jangan menggabungkan label Aktif dengan status klaim. Header memiliki “Klaim menunggu (n)” menuju SCR-42.
+
+**Tambah/edit:** nama resmi, nama tampilan, keanggotaan; posisi/nomor/kontak bila diperlukan; status usia/persetujuan Belum tercatat atau bukti operasional. Keanggotaan baru Belum lengkap; Aktif hanya setelah prasyarat tercatat, terpisah dari hubungan akun. Kandidat duplikat muncul sebelum simpan; buka profil lama atau lanjut membuat orang berbeda dengan catatan. Tidak ada input password. Sukses tetap di detail profil baru dengan ID member.
+
+**Detail:** data resmi → status hubungan akun → Salin tautan klaim / Buat ulang / Cabut → riwayat administrasi sesuai izin → pengajuan terkait. Kedaluwarsa kode terlihat. Satu kode aktif per profil; Buat ulang mencabut yang lama. Kode dicabut/kedaluwarsa menghentikan pengajuan baru, bukan otomatis membatalkan pengajuan Menunggu yang telah tercatat. Belum ada kode: Buat tautan. Salin berhasil berbunyi “Tautan disalin”, bukan “Undangan terkirim”. Profil Terhubung tidak menawarkan klaim baru. Aksi lepas tautan khusus superadmin memperlihatkan akun, profil, dampak akses dan alasan; dialog Batal tidak mengubah apa pun.
+
+**Bantuan reset:** panel akun terkait menampilkan dasar verifikasi, catatan dan Terbitkan tautan reset setelah pemeriksaan; tidak menampilkan password. Username/ID bukan bukti kepemilikan; kanal penyerahan harus diverifikasi. Akun petugas hanya dapat dipulihkan superadmin lain. Jika reset tidak diketahui hasilnya, Cek status sebelum menerbitkan ulang; penerbitan ulang mencabut token sebelumnya.
+
+**State:** daftar kosong, filter kosong, profil duplikat potensial, kode expired/dicabut, simpan gagal, versi berubah, izin dicabut, sukses. Kontak dan catatan internal hanya untuk delegasi yang berhak. Tabel menjadi kartu di HP; semua tindakan tersedia tanpa drag/hover wajib.
+
+### SCR-41 — Klaim profil dan status
+
+**Layout tanpa kode:** Kembali → Hubungkan profilmu → input Kode dari Admin → Cari profil → “Belum punya kode? Hubungi Admin”. Tidak ada pencarian nama massal. Tautan valid melewati input kode setelah login.
+
+**Layout konfirmasi:** step “1. Akun siap · 2. Klaim profil · 3. Konfirmasi Admin” → kartu inisial/avatar berizin, nama tampilan dan ID member → “Pastikan ini profilmu” → Ini profil saya → Bukan profil saya. Tidak menampilkan telepon, email, iuran, poin atau statistik. Bukan profil saya kembali input kode, tidak membuat pengajuan.
+
+**Layout Menunggu:** judul Menunggu konfirmasi Admin → nomor pengajuan/waktu → ringkasan minimum → penjelasan akses pribadi terbuka setelah disetujui → Cek status → Batalkan pengajuan → Hubungi Admin / Lihat jadwal publik. Tidak ada janji waktu keputusan. Batalkan memakai dialog; pembatalan yang kalah cepat dari persetujuan menampilkan keputusan terbaru.
+
+| State | Pesan/tindakan |
+|---|---|
+| Kode invalid/expired/dicabut/profil tidak tersedia | “Tautan atau kode ini tidak dapat digunakan. Minta kode baru kepada Admin.”; jangan ungkap pemilik profil |
+| Menunggu | Cek status, Batalkan, Hubungi Admin; submit lain tidak membuat klaim kedua |
+| Disetujui | “Profilmu sudah terhubung”; Buka profil atau Lanjut ke kegiatan (tanpa auto RSVP) |
+| Disetujui, keanggotaan Nonaktif/Belum lengkap | Buka riwayat pribadi; tampil alasan dan Hubungi Admin, tanpa tindakan anggota aktif |
+| Disetujui historis, tautan dilepas | “Tautan telah dilepas”; tanpa akses profil lama; minta kode dan ajukan klaim baru |
+| Ditolak | Alasan untuk pemohon; Minta kode lain/Hubungi Admin; catatan internal tidak ditampilkan |
+| Dibatalkan | Pengajuan dibatalkan; Masukkan kode untuk pengajuan baru |
+| Saving/timeout | CTA Mengajukan; bila hasil belum diketahui tampil Cek status, bukan otomatis mengulang |
+| Sesi habis/akun nonaktif | Sembunyikan data; Masuk atau Hubungi Admin sesuai alasan |
+
+Loading, kosong, error koneksi, sukses dan focus mengikuti bagian 2. Muat gagal tidak ditampilkan sebagai pengajuan kosong. Konten scroll, CTA tidak menutupi kartu/keyboard mobile; pesan keputusan diumumkan sebagai status aksesibel. Teks nonrahasia dipertahankan saat validasi gagal, password tidak disimpan.
+
+### SCR-42 — Antrean dan keputusan klaim
+
+**Layout:** Klaim profil → tab Menunggu / Selesai → filter status dan pencarian ID/nama yang dibatasi izin → urut tertua → tabel/kartu ID klaim, akun pemohon, profil target, waktu dan konflik → Tinjau. Badge jumlah hanya pengajuan Menunggu. Keadaan kosong berbunyi “Tidak ada klaim menunggu”; gagal muat memberi Coba lagi tanpa mengosongkan hitungan seolah sah.
+
+**Panel tinjau:** akun pemohon (username atau identitas Google seperlunya, metode login), profil target (nama/ID), keanggotaan, informasi verifikasi internal yang diperlukan, pengajuan pesaing → Dasar verifikasi/catatan internal → Setujui dan hubungkan / Tolak. Label “Google terverifikasi” dijelaskan sebagai identitas login, bukan kepemilikan profil. Tidak menampilkan token/password.
+
+**Setuju:** dialog mengulang akun dan profil serta akibat akses; catatan verifikasi wajib. Konfirmasi → tautan dan keputusan tersimpan bersama → Disetujui, tautan ke profil dan audit; pesaing Menunggu menjadi Ditolak dengan alasan netral tanpa identitas pemilik baru. **Tolak:** alasan untuk pemohon wajib, terpisah dari catatan internal; konfirmasi → Ditolak. Batal menutup tanpa simpan dan mengembalikan fokus. Admin yang mengklaim profil ini tidak dapat menyetujui sendiri; tampil “Perlu diperiksa Admin lain”.
+
+**Konflik:** profil sudah terhubung, klaim dibatalkan/diputus, akun nonaktif atau versi berubah menonaktifkan tindakan usang, menjelaskan status terkini dan menawarkan Muat ulang. Timeout → Cek status. Retry tidak membuat keputusan kedua. Jika izin dicabut, panel data privat ditutup dan tindakan server ditolak.
+
+**Responsif/aksesibilitas:** desktop tabel dengan panel detail; HP kartu dan detail layar penuh, tombol bertumpuk minimal 44 px. Urutan baca ringkasan → bukti → keputusan; dialog menahan fokus dan Escape setara Batal; error menunjukkan field catatan/alasan. Hindari tombol Setujui massal agar pemeriksaan kepemilikan tetap individual.
+
+### Penyesuaian layar terkait dan skenario review
+
+- SCR-04/12: akun belum terhubung mendapat CTA Klaim profil/status, bukan ringkasan iuran atau statistik rekaan. Profil terhubung menampilkan ID member yang sama.
+- SCR-13: kartu Klaim menunggu hanya untuk delegasi member, menuju SCR-42.
+- SCR-15: Tambah peserta individu dari profil existing, catat sumber/waktu persetujuan dan usia/kebijakan; peserta tanpa akun diberi label “Akses belum terhubung”. Tidak menyediakan pemilihan tim manual.
+- SCR-19/20/31/37/39: catatan tetap berdasarkan profil member; klaim tidak membuat presensi, tagihan, kredit atau penghargaan baru. Pemohon Menunggu tidak dapat membuka data pribadi ini.
+- SCR-12: pengaturan akun menambahkan Google/email pemulihan melalui autentikasi ulang; email opsional dan verifikasinya tidak mengesahkan klaim. Akun Google-only dapat menambah username/password setelah autentikasi ulang. Metode terakhir tidak dapat dilepas tanpa pengganti terverifikasi.
+- SCR-20/31: petugas kas/kegiatan sesuai izin mencatat bukti/referensi pembayaran yang diterima untuk profil tanpa akun, menandai sumber Dibantu petugas. Verifikasi mutasi tetap wajib; tidak ada pelunasan otomatis karena klaim.
+- SCR-25: hanya pemilik akun Aktif terhubung yang layak dapat memilih, satu suara per ID member; Admin tidak memberi suara wakil.
+- SCR-33: preferensi kanal membutuhkan persetujuan terpisah; bantuan daftar/claim tidak otomatis mencentang opt-in.
+- Semua layar operasional: periksa akun, hubungan, keanggotaan dan delegasi terkini; keanggotaan aktif tidak otomatis berarti login sudah memiliki profil.
+
+Review implementasi: register username tanpa email → kode → Menunggu → Setuju → histori sama; Google baru/batal; kode expired; klaim ditolak lalu ajukan ulang; dua pemohon satu profil; Admin setujui diri; pembatalan melawan persetujuan; izin dicabut; reset tanpa email; penautan ulang tanpa suara/poin ganda. Review keyboard/360/390/430 px dan desktop diperlukan pada aplikasi; gambar statis tidak membuktikan hasil pengujian tersebut.
+
+Inventaris aktif v2.10: 42 layar (41 MVP dan satu toko kondisional). Dua papan PNG baru mewakili enam panel; prompt/dimensi/inspeksi pada [manifest akses member](./mockups/member-access-prompts-v2.10.json). Manifest raster lama tetap riwayat dan tidak diklaim memvisualisasikan alur baru.
+
+
+### Referensi produksi dan batas visual v2.10
+
+Papan member memakai empat panel dengan target acuan tiap panel 390×844; papan Admin memakai dua panel dengan target acuan tiap panel 1440×900. Ukuran raster aktual dicatat terpisah dalam manifest, tanpa resize atau klaim pixel-perfect. Wordmark dipakai dalam referensi; implementasi tetap memakai logo asli. Form register digambar dengan persetujuan belum dicentang dan CTA nonaktif. State sukses/ditolak/kode tidak valid/pemulihan dijelaskan dalam teks, tidak semuanya dirender.
+
+![Alur member — login, register, klaim dan menunggu](./mockups/member-claim-v2.10.png)
+
+![Administrasi member dan verifikasi klaim — data contoh](./mockups/member-admin-v2.10.png)
+
+Hasil inspeksi final tercatat pada [Traceability bagian 13](./05-traceability.md#13-revisi-akses-member--v210).
+
+
+Hasil inspeksi: papan member 1774×887 px memperlihatkan empat panel lengkap, register tanpa isi profil ulang, email opsional, checkbox belum dicentang/CTA nonaktif, klaim minimum dan Menunggu tanpa data privat. Papan Admin 1199×1312 px memperlihatkan dua panel lengkap, keanggotaan terpisah dari hubungan akun, masa berlaku/aksi kode, antrean dan catatan verifikasi dengan Setujui/Tolak. Keduanya bertanda Data contoh. Target viewport adalah acuan desain; rasio panel hasil generator tidak persis target dan keterbacaan/kontras responsif perlu diuji saat implementasi. Total referensi paket: 14 PNG baseline, satu papan profil/penghargaan dan dua papan akses member; 17 berkas PNG, dengan konteks versi masing-masing.

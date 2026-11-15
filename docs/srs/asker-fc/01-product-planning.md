@@ -1,14 +1,16 @@
 # Product Planning — Asker FC
 
-- Versi: 2.9 · Tanggal: 14 November 2026
-- Status: revisi akses profil, penghapusan peran Kapten dan penghargaan tahunan selesai sampai spesifikasi Mockup SRS v2.8; referensi gambar statis menyertai revisi. Parameter tahunan belum disahkan; bukan implementasi aplikasi.
-- Upstream: [Implementation Plan v2.16](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Versi: 2.10 · Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Upstream: [Implementation Plan v2.18](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
 - Nama kerja: **Asker FC**. Nama komunitas sudah diberikan; tidak diperlukan kandidat nama produk baru. Tidak ada klaim ketersediaan merek/domain.
 - Konsep ditetapkan pengguna: **“Kick & Kumpul” — website komunitas fun football.** Asker FC tetap nama komunitas; Kick & Kumpul menjadi konsep pengalaman dan pesan produk.
 - Sumber keputusan: jawaban pengguna, rencana disetujui; fakta eksternal pada bagian sumber. Persona, masalah operasional dan UVP adalah hipotesis kecuali disebut sebagai keputusan pengguna.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Ringkasan produk dan nilai
 
@@ -18,7 +20,7 @@ Asker FC adalah **website komunitas fun football berkonsep “Kick & Kumpul”**
 
 Makna konsep: **Kick** mewakili bermain bola untuk kesenangan dan aktivitas bersama; **Kumpul** mewakili pertemuan, pertemanan, dan rasa menjadi bagian dari komunitas. Sesi fun football rutin menjadi pengalaman utama; liga dan turnamen menjadi variasi kegiatan komunitas yang tetap mendukung semangat bermain bersama. Skor, klasemen dan statistik berfungsi sebagai informasi pendukung dengan penyajian yang ramah.
 
-Contoh utama: **buka link → lihat jadwal → RSVP → terima pengingat WhatsApp → main → lihat skor dan foto → bayar iuran**. Login mengembalikan anggota ke sesi semula; RSVP individu yang memenuhi syarat cukup satu aksi. Iuran tidak menunggu publikasi hasil/foto dan tetap dapat dibuka langsung. Biaya kegiatan di muka, bila ditetapkan, adalah cabang yang diumumkan sebelum RSVP, bukan alur utama semua sesi. Pada kegiatan antartim, pengelola mengajukan roster dan setiap anggota menyetujui sendiri.
+Contoh utama: **buka link → lihat jadwal → RSVP → terima pengingat WhatsApp → main → lihat skor dan foto → bayar iuran**. Login mengembalikan anggota ke sesi semula; RSVP individu yang memenuhi syarat cukup satu aksi. Iuran tidak menunggu publikasi hasil/foto dan tetap dapat dibuka langsung. Biaya kegiatan di muka, bila ditetapkan, adalah cabang yang diumumkan sebelum RSVP, bukan alur utama semua sesi. Untuk anggota tanpa akun terhubung, petugas dapat membantu pendaftaran individu setelah persetujuan tercatat; tim tetap dibentuk sistem berdasarkan skill.
 
 Pengelolaan melalui WhatsApp dan spreadsheet diasumsikan oleh pengguna, belum diamati langsung. Produk tidak menggantikan percakapan sosial; tautan WhatsApp membawa pengguna ke informasi resmi kegiatan.
 
@@ -77,10 +79,10 @@ Seluruh MVP masuk scope yang disetujui. Urutan di bawah menunjukkan dependensi p
 
 | ID | Fitur/fungsi | Pain → goal | Nilai dan alasan fase | Dependensi |
 |---|---|---|---|---|
-| FEAT-01 | Akun email/Google dan profil anggota 18+ | PAIN-01 → GOAL-01 | MVP; identitas peserta yang konsisten | Kebijakan usia, email |
+| FEAT-01 | Profil dibuat Admin, akun username/Google dan klaim terverifikasi untuk anggota 18+ | PAIN-01 → GOAL-01 | MVP; identitas peserta yang konsisten | Kebijakan usia, delegasi member, pemulihan akun |
 | FEAT-02 | Hak akses dan penugasan per kegiatan/tim/laga | PAIN-05 → GOAL-05 | MVP; membatasi perubahan dan akses data | FEAT-01 |
 | FEAT-03 | Kegiatan liga/rutin dan salin konfigurasi | PAIN-02 → GOAL-02 | MVP; konfigurasi menjadi sumber aturan | FEAT-02 |
-| FEAT-04 | Daftar individu/antartim, konfirmasi roster, pembatalan | PAIN-01 → GOAL-01 | MVP; mengendalikan kuota dan identitas | FEAT-01,03 |
+| FEAT-04 | Daftar individu mandiri/dibantu, persetujuan dan pembatalan | PAIN-01 → GOAL-01 | MVP; mengendalikan kuota dan identitas | FEAT-01,03 |
 | FEAT-05 | Pembagian tim acak/skill dengan kapasitas terjaga dan roster terkunci | PAIN-02 → GOAL-02 | MVP; mengurangi rekap tim | FEAT-04 |
 | FEAT-06 | Jadwal liga satu putaran dan laga rutin | PAIN-02 → GOAL-02 | MVP; menghindari benturan | FEAT-03,05 |
 | FEAT-07 | Skor, Gol/Assist, kartu, metadata hasil, finalisasi poin dan koreksi beralasan | PAIN-03 → GOAL-03 | MVP; satu sumber hasil sah | FEAT-02,06 |
@@ -105,7 +107,7 @@ Seluruh MVP masuk scope yang disetujui. Urutan di bawah menunjukkan dependensi p
 | FEAT-23 | Kas, iuran bulanan dan biaya lapangan | PAIN-05 → GOAL-05 | MVP; kewajiban dan kas transparan sesuai izin | FEAT-11; petugas kas |
 | FEAT-24 | Kontak admin, media sosial dan sponsor | PAIN-03 → GOAL-03 | MVP; komunikasi dan dukungan komunitas | Kontak/logo asli, publikasi |
 | FEAT-25 | Mode gelap dan preferensi tampilan mobile-first | PAIN-01 → GOAL-01 | MVP; pemakaian mayoritas dari HP | Token dua tema dan aksesibilitas |
-| FEAT-26 | Tim peserta antar-komunitas | PAIN-01 → GOAL-01 | MVP; tim tamu dalam kegiatan Asker FC | FEAT-01,02,04; akun tamu terbatas |
+| FEAT-26 | Tim peserta antar-komunitas (historis nonaktif v2.9) | PAIN-01 → GOAL-01 | Di luar alur aktif; perlu keputusan kembali | FEAT-01,02,04; akun tamu terbatas |
 | FEAT-27 | Toko/Merchandise opsional | PAIN-04 → GOAL-04 | Opsional; belum aktif, katalog/pesan WhatsApp sebagai usulan batas awal | Keputusan aktivasi, produk asli |
 | FEAT-28 | Penilaian sembilan kategori, achievement dan keterlacakan sumber poin | PAIN-04 → GOAL-04 | MVP; apresiasi lintas posisi dengan input sederhana sesuai instruksi terbaru | FEAT-03,05,07,08,09,10; aturan penilaian berversi |
 
@@ -126,7 +128,7 @@ Validasi di atas belum dilakukan. Tujuan kebersamaan merupakan keputusan produk;
 
 | ID | Tujuan/outcome | Definisi atau rumus | Sumber/cara ukur | Baseline | Target | Periode | Status bukti |
 |---|---|---|---|---|---|---|---|
-| GOAL-01 / KPI-01 | Pendaftaran mandiri | Peserta berstatus terdaftar yang menyelesaikan sendiri pendaftaran/konfirmasi ÷ seluruh peserta terdaftar ×100%; hitung orang, termasuk mode tim | Catatan pelaku konfirmasi dan peserta unik | Belum diukur | Usulan ≥80%, untuk menguji beban bantuan | Tiap kegiatan; empat kegiatan pilot | Hipotesis |
+| GOAL-01 / KPI-01 | Pendaftaran mandiri | Peserta berstatus terdaftar yang menyelesaikan sendiri pendaftaran/konfirmasi ÷ seluruh peserta terdaftar ×100%; hitung ID member unik; pendaftaran dibantu petugas masuk denominator tetapi bukan numerator | Catatan pelaku konfirmasi dan peserta unik | Belum diukur | Usulan ≥80%, untuk menguji beban bantuan | Tiap kegiatan; empat kegiatan pilot | Hipotesis |
 | GOAL-02 / KPI-02 | Persiapan tim/jadwal lebih ringkas | Menit kerja aktif pengelola sejak peserta ditutup sampai jadwal pertama dipublikasikan; jeda nonkerja dikecualikan | Catatan waktu pengelola dengan definisi sama pada simulasi manual dan sistem | Belum diukur | Usulan turun ≥30% dari simulasi pembanding setara | Median empat kegiatan pilot | Hipotesis; memerlukan baseline |
 | GOAL-03 / KPI-03 | Hasil tersedia tepat waktu | Laga selesai aktual dengan hasil final ≤15 menit setelah selesai aktual ÷ seluruh laga selesai aktual ×100%; hasil belum final tetap denominator | Waktu selesai aktual, waktu finalisasi, laporan pengelola | Belum diukur | Usulan ≥90%, menilai kebutuhan petugas | Tiap kegiatan pilot | Hipotesis |
 | GOAL-04 / KPI-04 | Cakupan presensi jelas | Peserta terdaftar dengan status hadir/tidak hadir eksplisit ÷ peserta terdaftar saat penutupan presensi ×100% | Rekap presensi; “belum dicatat” bukan “tidak hadir” | Belum diukur | Usulan ≥95% | Akhir tiap kegiatan pilot | Hipotesis |
@@ -142,12 +144,12 @@ Guardrail: tidak ada perubahan skor atau bukti transfer yang dapat diakses di lu
 | Koneksi lapangan buruk | Hasil tertunda dan submit berulang | Masuk akal dari konteks, belum diukur | Uji koneksi, tampilkan status penyimpanan dan pemulihan tanpa duplikasi |
 | Scope melebihi kapasitas tim | Banyak fungsi belum teruji mendekati akhir | Risiko menengah secara kualitatif karena luas scope | Reestimasi setelah Details v2.0; baseline 10–12 minggu tidak lagi menjadi jadwal rilis untuk perluasan scope |
 | Identitas/transfer terbuka | Kerugian privasi dan hilangnya kepercayaan | Dampak tinggi; probabilitas belum diukur | Batas akses, minimisasi data dan uji negatif |
-| Klaim tim “seimbang” disalahartikan | Keberatan terhadap pembagian | Asumsi perlu diuji | Label mode acak/skill, ukuran sebaran nilai, keterbatasan data, pratinjau dan penyesuaian manual |
+| Klaim tim “seimbang” disalahartikan | Keberatan terhadap pembagian | Asumsi perlu diuji | Ukuran sebaran skill, keterbatasan data, pratinjau dan acak ulang dengan batas yang sama; tanpa penempatan manual |
 | Pencatat tidak tersedia | KPI hasil gagal walau aplikasi berfungsi | Ketergantungan operasional | Tetapkan petugas dan pengganti sebelum kegiatan |
 
 ## 9. Roadmap dan batas teknologi
 
-React + TypeScript, ASP.NET Core Web API, PostgreSQL dan Docker tetap terkunci. Rekomendasi yang diterima adalah modular monolith, autentikasi email/Google, pencarian/agregasi melalui PostgreSQL, logging dan health checks. Tidak ada kebutuhan AI, broker terdistribusi, NoSQL atau micro frontend pada MVP. Pengingat membutuhkan pekerjaan terjadwal persisten, pemulihan setelah restart dan kontrol retry/duplikasi; pilihan scheduler tetap terbuka. UI library, provider hosting/email/berkas belum dipilih.
+React + TypeScript, ASP.NET Core Web API, PostgreSQL dan Docker tetap terkunci. Rekomendasi yang diterima adalah modular monolith, autentikasi username/password atau Google dengan klaim profil, pencarian/agregasi melalui PostgreSQL, logging dan health checks. Tidak ada kebutuhan AI, broker terdistribusi, NoSQL atau micro frontend pada MVP. Pengingat membutuhkan pekerjaan terjadwal persisten, pemulihan setelah restart dan kontrol retry/duplikasi; pilihan scheduler tetap terbuka. UI library, provider hosting/email/berkas belum dipilih.
 
 Urutan: dokumentasi → fondasi dan staging → anggota/kegiatan/roster → jadwal/hasil → operasional → pilot → evaluasi KPI. Baseline 10–12 minggu bersifat historis; estimasi indikatif setelah perincian tersedia pada bagian 9 rencana v1.9 (154–220 hari-developer termasuk cadangan usulan); kapasitas dan kalender tetap perlu validasi tim. Urutan baru menambahkan publikasi/media, penilaian skill, voting, pengingat otomatis, kas bulanan dan dua tema sebelum pilot utuh. Prinsip multi-komunitas disiapkan pada batas data dan akses; tidak menambahkan onboarding tenant sekarang.
 
@@ -162,7 +164,7 @@ Eksperimen aktivasi: amati jumlah anggota yang menyelesaikan konfirmasi tanpa ba
 ## 11. Keputusan, asumsi dan pekerjaan terbuka
 
 - Baseline diterima v1.1: 18+, liga satu putaran, dua mode terpisah, poin 3/1/0, biaya manual dan dua belas gambar. Instruksi v1.5–v1.8 menggantikan batas publikasi, skill, notifikasi dan alur bayar; instruksi terbaru pengguna mengotorisasi pengerjaan paket revisi.
-- Asumsi: operasi Indonesia, koneksi tersedia, developer penuh waktu, peserta anggota atau tamu berakun dengan cakupan kegiatan, pengelola bersedia menjadi pemilik proses.
+- Asumsi: operasi Indonesia, koneksi tersedia, developer penuh waktu, profil member dapat dikelola sebelum memiliki akun; akses mandiri setelah klaim disetujui; tamu mengikuti batas kegiatan yang disahkan, pengelola bersedia menjadi pemilik proses.
 - Identitas visual: [logo asli pengguna](./assets/logo-asker-fc.png) dipertahankan. UI memakai **hitam dan gold dominan sesuai logo**, ditetapkan pengguna 10 November 2026; tema gelap default dan tema terang netral tetap tersedia; judul Poppins Bold, foto aksi asli dengan izin, copy akrab/humoris dan mode gelap. Pilihan dalam scope dirinci pada Mockup SRS v2.1.
 - Terbuka nonpenghambat dokumentasi: hosting, UI library, penyedia email/berkas dan anggaran.
 - Sebelum produksi: pemilik operasional, dasar dan retensi pemrosesan data, mekanisme laporan usia, kebijakan walkover/withdrawal dan pengembalian dana harus disahkan komunitas. Dokumen turunan menandai default usulan yang dapat diuji, bukan menyatakan aturan klub sudah ada.
@@ -254,3 +256,25 @@ KPI-07 usulan: proporsi anggota aktif yang membuka peringkat tahunan pada period
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 18. Akses member dan administrasi sederhana — v2.10
+
+Keputusan pengguna: Admin membuat profil, member register username/password atau Google, mengklaim profil, lalu Admin mengonfirmasi pemiliknya. Nilai yang dituju adalah mengurangi pengisian ulang dan memungkinkan administrasi berjalan sebelum member menggunakan aplikasi. Manfaat ini belum diukur pada pengguna nyata.
+
+FEAT-01 menangani akun, klaim dan pemulihan; FEAT-02 menangani profil, keputusan dan audit; FEAT-04 menerima bantuan pendaftaran individu dengan persetujuan tercatat. Semuanya MVP dalam PAIN-01/GOAL-01 dan PAIN-05/GOAL-05, bukan fitur bisnis baru dengan ID baru. Riwayat berasal dari ID member tetap; konfirmasi klaim tidak menerbitkan tagihan/poin/peserta baru.
+
+Perjalanan awal: Admin siapkan profil → bagikan tautan secara manual → member membuat akun/masuk → Ini profil saya → Menunggu konfirmasi Admin → profil terhubung → pilih kegiatan. Member yang sudah terhubung kembali langsung ke tujuan berhak. Tautan/kode menghindari pencarian daftar anggota dan kontak secara bebas. Persetujuan tidak otomatis melakukan RSVP, transfer atau klaim reward.
+
+Email pemulihan opsional dan bantuan Admin menjadi baseline rancangan agar register username tidak bergantung pada email. Form Google tidak meminta username/password tambahan. Selama menunggu, member dapat memeriksa status dan informasi publik; ringkasan iuran/statistik privat baru terbuka sesudah persetujuan. Keanggotaan dan akun nonaktif ditangani terpisah.
+
+Admin dapat mencatat peserta individu, presensi dan administrasi keuangan pada profil tanpa akun sesuai delegasi, persetujuan serta aturan kegiatan. Poin hanya berasal dari partisipasi sah sesudah program diaktifkan; bukan bonus klaim akun atau kredit retroaktif. Voting tetap tindakan pemilik akun terhubung, tanpa suara wakil oleh Admin. Satu suara per ID member/per pemilihan mencegah penautan ulang menghasilkan suara baru.
+
+| Risiko/hipotesis | Respons rancangan | Validasi pilot |
+|---|---|---|
+| Antrean Admin menunda akses | Antrean tertua, status jelas dan petugas pengganti; tidak menjanjikan SLA tanpa keputusan | Catat usia antrean dan waktu keputusan |
+| Salah klaim atau nama sama | Kode tidak mengesahkan pemilik; verifikasi, satu tautan, audit dan koreksi | Simulasi dua pemohon/salah profil |
+| Profil ganda oleh Admin | Saran profil yang mirip, ID tetap, tidak merge otomatis | Periksa pembuatan ulang dan histori |
+| Username tanpa email lupa password | Bantuan reset dengan pemeriksaan; token sekali pakai, tanpa berbagi password | Simulasi pemulihan dan akses lama |
+
+Pengukuran tambahan untuk GOAL-01: median waktu dari pengajuan hingga keputusan bagi klaim yang diputus dalam minggu pilot; tampilkan jumlah dan usia klaim Menunggu terpisah agar klaim tertunda tidak tersembunyi dari metrik. Rasio penyelesaian = akun unik yang disetujui dalam tujuh hari sejak pengajuan pertama / akun unik yang pengajuan pertamanya masuk kohort minggu tersebut ×100%, dihitung setelah seluruh jendela tujuh hari selesai; denominator nol tidak berlaku. Baseline belum diukur, target belum ditetapkan; jendela tujuh hari adalah definisi observasi usulan, bukan SLA persetujuan. KPI-01 tetap mengukur RSVP mandiri, bukan persetujuan klaim. Pilot memakai data sintetis dahulu, lalu data anggota hanya setelah kesiapan operasional.

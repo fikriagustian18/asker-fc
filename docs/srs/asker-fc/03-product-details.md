@@ -1,13 +1,15 @@
 # Product Details — Asker FC
 
-- Versi: 2.9 · Tanggal: 14 November 2026
-- Status: revisi akses profil, penghapusan peran Kapten dan penghargaan tahunan selesai sampai spesifikasi Mockup SRS v2.8; referensi gambar statis menyertai revisi. Parameter tahunan belum disahkan; bukan implementasi aplikasi.
-- Upstream: [PRD v2.8](./02-prd.md), [Product Planning v2.8](./01-product-planning.md), [rencana v2.16](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026.
+- Versi: 2.10 · Tanggal: 15 November 2026
+- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Upstream: [PRD v2.10](./02-prd.md), [Product Planning v2.10](./01-product-planning.md), [rencana v2.18](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
 - Batas: perilaku pengguna dan aturan domain; tidak merancang API, skema database atau kode.
 - Asumsi: komunitas tunggal, pengguna 18+, satu mode pendaftaran per kegiatan, koneksi internet. Nilai batas formulir di bawah adalah **usulan spesifikasi**, bukan aturan klub yang sudah ada.
 
 
 > **Keputusan berlaku v2.9 — pembagian tim:** Anggota mendaftar kegiatan secara individu; sistem mengacak peserta dengan mempertimbangkan skill agar tim seimbang. Admin mengatur jumlah/kapasitas tim, memeriksa kelengkapan data, memicu pembagian, meninjau hasil dan mengunci susunan; bukan memilih pemain ke tim secara manual. UI Roster Admin, undangan/pengajuan/penerimaan roster antartim dan mode acak murni tidak digunakan pada alur ini. Ketentuan antartim/tagihan tim pada bagian lama menjadi catatan scope sebelumnya, bukan alur aktif; bila dibutuhkan sebagai format terpisah harus ditentukan kembali. Daftar tim hasil sistem tetap dapat dibaca. Rating tetap dihitung sistem; sumber/skala skill dan toleransi keseimbangan harus ditetapkan sebelum implementasi, tanpa otomatis menyamakan skill dengan rating.
+
+> **Keputusan berlaku v2.10 — akses member:** Admin berwenang membuat profil member terlebih dahulu. Member membuat akun username/password atau masuk dengan Google, mengajukan klaim profil, lalu Admin memverifikasi kepemilikannya. Akun, keanggotaan dan klaim memiliki status terpisah; login berhasil tidak otomatis memberi akses pribadi. Administrasi profil member dapat berjalan sebelum akun terhubung. Rincian berlaku pada PRD revisi akses member, Details bagian 16 dan Mockup SRS bagian 13; ketentuan lama yang mewajibkan akun/email terverifikasi untuk seluruh administrasi member digantikan oleh revisi ini. Aturan pembagian tim v2.9 tetap berlaku; bantuan pendaftaran individu oleh petugas tidak memberikan hak memilih pemain ke tim secara manual.
 
 ## 1. Istilah dan aturan dasar
 
@@ -16,8 +18,8 @@
 **Tujuan anggota:** mudah tahu jadwal main, daftar dan bayar, sekaligus membangun rasa kebersamaan tim. Hubungan alur: FLOW-03/FLOW-06/FLOW-12 membantu mengetahui kegiatan dan jadwal; FLOW-04 mengonfirmasi keikutsertaan; FLOW-11 menangani transfer manual, bukti serta status pada kegiatan berbayar; FLOW-04/FLOW-05/FLOW-09 mendukung pengenalan rekan dan keterlibatan bermain. Urutan pembayaran terhadap pendaftaran mengikuti kebijakan kegiatan yang sudah ditetapkan, tanpa memaksakan tagihan pada kegiatan gratis.
 
 - **Kegiatan:** liga atau satu sesi rutin, mempunyai zona waktu, slot lapangan, pendaftaran dan roster. Rutin tidak memiliki klasemen liga; pertandingan persahabatan tetap dapat menghasilkan statistik dasar.
-- **Anggota aktif:** identitas terverifikasi, profil wajib lengkap, deklarasi 18+ dan akun tidak dinonaktifkan. Deklarasi usia bukan verifikasi identitas penuh.
-- **Peserta terdaftar:** individu yang konfirmasinya berhasil; pada mode tim harus ada persetujuan anggota dan penerimaan roster tim. Undangan saja belum mengonsumsi tempat pemain terkonfirmasi.
+- **Anggota aktif:** profil dengan keanggotaan Aktif, data wajib serta pernyataan usia 18+/persetujuan tercatat; tidak mensyaratkan akun. **Akses mandiri member:** akun Aktif terhubung melalui klaim Disetujui. Akun Nonaktif tidak dapat login; keanggotaan Nonaktif menghentikan tindakan anggota aktif, tetapi akun Aktif terhubung dapat membaca histori pribadinya. Deklarasi usia bukan verifikasi identitas penuh.
+- **Peserta terdaftar:** ID member dengan pendaftaran individu yang berhasil, dilakukan pemilik terhubung atau petugas atas persetujuan tercatat. Klaim akun tidak otomatis mendaftarkan peserta. Alur undangan/roster antartim adalah historis nonaktif sejak v2.9.
 - **Roster:** pemain untuk satu tim pada satu kegiatan. Satu orang tidak boleh berada di dua roster terkonfirmasi pada kegiatan yang sama.
 - **Hasil resmi:** versi hasil yang difinalkan pengelola, bukan draft pencatat. Koreksi membuat versi resmi baru dengan riwayat lama tetap ada.
 - **Status UI:** loading, error, empty dan saving tidak mengganti status bisnis.
@@ -30,18 +32,19 @@
 
 | Tindakan | Anggota | Pencatat | Pengelola | Superadmin |
 |---|---|---|---|---|
-| Profil sendiri dan pendaftaran pribadi | Ya | Ya | Ya | Ya |
+| Profil sendiri dan pendaftaran pribadi | Akun Aktif terhubung; tindakan ikut kegiatan memerlukan anggota Aktif | Sama untuk diri | Sama untuk diri | Sama untuk diri |
 | Melihat kegiatan terbit/jadwal/hasil internal | Anggota aktif | Sama | Termasuk draft kegiatan tugasnya | Semua |
-| Undang/ubah roster sebelum terkunci | Persetujuan diri | Tidak karena peran pencatat | Kegiatan tugasnya | Semua |
+| Daftar individu atas persetujuan anggota | Mandiri setelah terhubung | Tidak karena peran pencatat | Kegiatan tugasnya, persetujuan tercatat | Semua, syarat sama |
 | Konfigurasi/publikasi, pembagian dan jadwal | Tidak | Tidak | Kegiatan tugasnya | Semua |
 | Kirim skor/partisipasi laga | Tidak | Laga tugasnya | Kegiatan tugasnya | Semua |
 | Finalisasi/koreksi hasil dan roster terkunci | Tidak | Tidak karena peran pencatat | Kegiatan tugasnya, alasan wajib untuk koreksi | Semua |
 | Presensi kegiatan | Lihat diri | Lihat roster laga | Catat/koreksi kegiatan tugasnya | Semua |
 | Bukti transfer | Tagihan pribadi atau tagihan tim sebagai penanggung jawab yang ditunjuk | Tidak karena peran pencatat | Kegiatan tugasnya | Semua |
-| Anggota/peran pengelola | Tidak | Tidak | Lihat peserta yang diperlukan | Kelola |
+| Buat profil/putus klaim | Ajukan klaim diri, bukan putus | Tidak karena peran pencatat | Hanya delegasi administrasi member; tidak menyetujui diri | Kelola, bukan klaim diri |
+| Peran/pelepasan tautan | Tidak | Tidak | Tidak | Kelola; lindungi superadmin terakhir |
 | Audit | Riwayat keputusan diri yang relevan | Status kiriman sendiri | Riwayat operasional kegiatan tugasnya | Semua |
 
-Hak baca data kontak tidak otomatis mengikuti hak lihat roster. Tampilan roster menggunakan nama tampilan, bukan email/telepon. Akun dengan dua peran mendapat gabungan hak untuk objek yang ditugaskan, bukan akses global. Bila petugas juga pengelola, ia boleh memfinalkan hasilnya sendiri; sistem mencatat kedua tindakan. Pemisahan dua orang tidak dijanjikan MVP.
+Hak baca data kontak tidak otomatis mengikuti hak lihat roster. Tampilan roster menggunakan nama tampilan, bukan email/telepon. Akun dengan dua peran mendapat gabungan hak untuk objek yang ditugaskan, bukan akses global. Bila petugas juga pengelola, ia boleh memfinalkan hasilnya sendiri; sistem mencatat kedua tindakan. Untuk hasil pertandingan pemisahan dua orang tidak dijanjikan MVP; khusus klaim profil dan pemulihan akun petugas, pemeriksa wajib bukan pemohon (bagian 16).
 
 Aturan awal pembuatan kegiatan: superadmin membuat atau menyalin draft lalu menugaskan pengelola. Admin hanya mengelola draft/kegiatan yang sudah ditugaskan; tidak memperoleh akses ke kegiatan baru hanya dengan menyalin ID. Istilah pengelola dalam FLOW-03 mencakup superadmin untuk tindakan membuat/menyalin. Konfigurasi dan publikasi draft yang sudah ditugaskan dapat dilakukan admin terkait.
 
@@ -49,10 +52,10 @@ Aturan awal pembuatan kegiatan: superadmin membuat atau menyalin draft lalu menu
 
 | Entitas/ID state | Asal | Pemicu/aktor | Kondisi | Tujuan | Efek pengguna | Jika gagal |
 |---|---|---|---|---|---|---|
-| Akun / STATE-01 | Belum ada | Daftar email/anggota | Form valid, 18+, kebijakan disetujui | Menunggu verifikasi | Tautan dikirim; belum boleh daftar kegiatan | Form dipertahankan tanpa sandi |
-| Akun / STATE-01 | Menunggu verifikasi | Verifikasi/anggota | Tautan valid, profil lengkap | Aktif | Bisa berpartisipasi | Tetap menunggu; minta tautan ulang |
-| Akun / STATE-01 | Belum ada | Masuk Google/anggota | Identitas penyedia valid, profil/usia/kebijakan lengkap | Aktif | Akun yang dapat digunakan | Tidak membuat peserta sampai lengkap |
-| Akun / STATE-01 | Aktif | Nonaktifkan/superadmin | Bukan superadmin aktif terakhir, alasan | Nonaktif | Akses dan pendaftaran baru ditolak; riwayat tidak dihapus | Tetap aktif bila syarat tidak terpenuhi |
+| Akun / STATE-01 | Belum ada | Register username/pemohon | Username/password valid, 18+, kebijakan disetujui | Aktif | Bisa login/klaim; belum akses member | Tidak membuat profil atau akun parsial |
+| Akun / STATE-01 | Belum ada | Masuk Google/pemohon | Penyedia sah, persetujuan lengkap | Aktif | Akun login tanpa profil otomatis | Batal/gagal kembali masuk |
+| Akun / STATE-01 | Aktif | Nonaktifkan/superadmin | Alasan, bukan superadmin aktif terakhir | Nonaktif | Sesi/akses berhenti; histori dan keanggotaan tetap | Tolak tanpa perubahan |
+| Akun / STATE-01 | Nonaktif | Aktifkan/superadmin | Penyebab ditangani, alasan dan izin valid | Aktif | Hak dihitung ulang dari tautan/delegasi saat ini | Tidak memulihkan hak yang sudah dicabut |
 | Kegiatan / STATE-02 | Draft | Publikasikan/pengelola | Konfigurasi dan aturan wajib valid | Terbit | Detail dibuka menurut cakupan publikasi publik/anggota/kegiatan | Tunjukkan field yang belum lengkap |
 | Kegiatan / STATE-02 | Terbit | Mulai/pengelola | Daftar ditutup, roster terkunci, jadwal terbit bila ada laga | Berjalan | Pencatatan lapangan aktif | Sebut prasyarat yang kurang |
 | Kegiatan / STATE-02 | Berjalan | Selesaikan/pengelola | Semua laga final/dibatalkan, presensi lengkap atau pengecualian beralasan | Selesai | Ringkasan final kegiatan | Daftar pekerjaan tersisa terlihat |
@@ -95,23 +98,23 @@ Semua alur memeriksa akun, izin dan status terbaru pada aksi. Tombol batal menut
 
 ### FLOW-01 — Akun, profil dan pemulihan
 
-FEAT-01 · US-01 · AC-01–AC-04, AC-87–AC-88. Aktor calon anggota/anggota. Pemicu: tautan masuk atau kegiatan. Hasil: anggota aktif atau penolakan yang jelas.
+FEAT-01 · US-01/40/42 · AC-01–04, AC-87–88, AC-167–172/179–182. Aktor calon pemilik akun/member. Pemicu tautan klaim/kegiatan atau Masuk; hasil akun login, status klaim atau akses profil yang sudah disetujui.
 
-1. Buka SCR-01; tujuan internal semula dipertahankan tanpa menerima redirect ke situs asing.
-2. Daftar email pada SCR-02: isi nama, email, sandi, deklarasi 18+ dan persetujuan kebijakan. Pengguna yang tidak memenuhi usia tidak diproses sebagai peserta.
-3. Tautan verifikasi membawa ke SCR-03. Email belum datang: kirim ulang dengan jeda usulan 60 detik; jangan mengungkap keberadaan akun pada pesan publik.
-4. Masuk Google memerlukan penyelesaian profil/usia/kebijakan di SCR-02 jika belum lengkap. Persetujuan dibatalkan di penyedia: kembali ke SCR-01, tidak membuat peserta.
-5. Jika perlu menautkan akun, pengguna masuk akun lama dan menyetujui penautan; jika tidak bisa membuktikannya, tidak digabung otomatis.
-6. Lupa sandi SCR-03: tampil pesan netral; tautan reset usulan berlaku 30 menit dan sekali pakai. Sandi baru tidak masuk riwayat tampilan.
-7. Setelah masuk/profil lengkap, kembali ke tujuan internal yang masih berhak, atau SCR-04. Profil sendiri dapat diperbarui di SCR-12: unggah foto sah atau gunakan inisial, isi nama panggilan dan bio, pilih cakupan tayang yang diizinkan; posisi resmi dan nomor roster diajukan sebagai koreksi kepada Admin/pengelola. Nomor diperiksa pada tim/kegiatan, bukan unik global; kontak tidak ikut direktori. Data kosong ditandai tanpa foto rekaan. Perubahan email memerlukan verifikasi alamat baru dan tidak langsung mengubah identitas aktif.
-8. Bila sesi habis saat mengubah data, masuk ulang dan muat status terbaru sebelum kirim; teks nonrahasia yang masih berada dalam sesi halaman boleh dipulihkan, tidak dijanjikan lintas perangkat.
+1. SCR-01 menampilkan Username/Password, Masuk, Lanjutkan dengan Google, Buat akun dan Lupa password. Simpan kode klaim serta tujuan internal yang sah; tidak menerima tujuan situs asing.
+2. SCR-02 mode username meminta username, password/konfirmasi, email pemulihan opsional serta deklarasi 18+/persetujuan kebijakan yang tidak dicentang awal. Tidak mengisi ulang profil resmi. Akun Aktif terbentuk satu kali; belum ada profil baru atau hak member.
+3. Google pertama membuat akun login setelah identitas sah dan persetujuan usia/kebijakan dilengkapi; tanpa meminta username/password. Google yang sudah ditautkan masuk ke akun yang sama. Batal/gagal tidak membuat peserta. Identitas Google bukan bukti kepemilikan profil klub.
+4. Akun belum terhubung menuju SCR-41/FLOW-33. Klaim Menunggu dipulihkan; Ditolak menampilkan alasan. Akun terhubung kembali ke tujuan internal yang masih berhak atau SCR-12; login/persetujuan tidak otomatis mengirim RSVP.
+5. Email opsional diverifikasi pada SCR-03 untuk pemulihan saja; boleh lanjut klaim tanpa menunggu. Email kontak profil tidak otomatis menjadi email pemulihan akun. Menambah/mengubah email memerlukan autentikasi ulang dan verifikasi alamat baru.
+6. Lupa password SCR-03 mengikuti FLOW-34: tautan ke email terverifikasi atau bantuan Admin terverifikasi jika tidak tersedia. Tidak mengirim password dan tidak mengubah kepemilikan profil.
+7. Pemilik terhubung membuka SCR-12 untuk foto, nama panggilan, bio dan preferensi sesuai daftar izin. Data resmi/nomor/posisi tetap dikelola Admin. Foto kosong memakai inisial; kontak tidak muncul di direktori. Tambah Google di pengaturan akun memakai FLOW-34, tanpa merge email otomatis.
+8. Sesi habis menyembunyikan data privat, meminta masuk lalu memuat status terbaru. Teks nonrahasia lokal dapat dipulihkan selama halaman hidup, bukan password/token. Tidak dijanjikan pemulihan form lintas perangkat.
 
 ### FLOW-02 — Anggota, peran dan penugasan
 
 FEAT-02 · US-02 · AC-05–AC-07. Aktor superadmin/pengelola sesuai cakupan. Prasyarat akun aktif; hasil penugasan tercatat.
 
-1. Superadmin membuka SCR-21, mencari anggota dan melihat detail yang diperlukan.
-2. Pilih aktif/nonaktif atau peran pengelola dengan kegiatan spesifik; tinjau ringkasan lalu simpan.
+1. Superadmin/delegasi member membuka SCR-21 untuk profil dan klaim menurut FLOW-32/33. Pemberian peran hanya superadmin, kepada akun Aktif terhubung yang memenuhi syarat.
+2. Bedakan Aktif/Nonaktif akun dari keanggotaan; tinjau dampak, alasan dan simpan. Peran pengelola memerlukan kegiatan spesifik; penonaktifan tidak menghapus ID member atau histori.
 3. Pengelola kegiatan menggunakan area penugasan SCR-13 untuk menunjuk pencatat laga dari anggota aktif, tanpa memberi dirinya akses komunitas lain.
 4. Sistem menolak cakupan kosong untuk peran yang membutuhkannya dan mencegah hilangnya superadmin terakhir.
 5. Perubahan langsung berlaku pada permintaan berikutnya. Form yang sebelumnya terbuka tidak memberi izin lama. Riwayat pelaku/waktu terlihat pada SCR-22 sesuai cakupan.
@@ -131,7 +134,7 @@ FEAT-03 · US-03 · AC-08–AC-11. Aktor pengelola. Titik masuk SCR-13; hasil dr
 
 ### FLOW-04 — Pendaftaran individu
 
-FEAT-04 · US-04 · AC-12–15. Anggota membuka SCR-05, melihat kuota/biaya dan memilih Gabung Main setelah masuk. Simpan RSVP unik dengan pemeriksaan kuota serentak. SCR-06 menampilkan status dan pembatalan sesuai tenggat; tidak ada undangan tim. Setelah pendaftaran ditutup, kumpulan peserta sah menjadi masukan FLOW-05. Pembatalan tidak otomatis mengembalikan biaya.
+FEAT-04 · US-04/41 · AC-12–15/177. Anggota membuka SCR-05, melihat kuota/biaya dan memilih Gabung Main setelah masuk dengan klaim Disetujui. Akun belum terhubung menuju SCR-41; tujuan sesi disimpan tanpa RSVP otomatis. Petugas kegiatan dapat mendaftarkan profil melalui SCR-15 setelah mencatat persetujuan, usia/kebijakan dan memeriksa kelayakan sesuai FLOW-32; tidak memilih tim. Simpan RSVP unik per ID member/kegiatan dengan pemeriksaan kuota serentak. Persetujuan klaim setelah pendaftaran dibantu menampilkan peserta yang sama. SCR-06 menampilkan status dan pembatalan sesuai tenggat; tidak ada undangan tim. Setelah pendaftaran ditutup, kumpulan peserta sah menjadi masukan FLOW-05. Pembatalan tidak otomatis mengembalikan biaya.
 
 ### FLOW-05 — Pengacakan tim berbasis skill
 
@@ -222,8 +225,8 @@ Angka berikut usulan batas UX awal yang dapat dikoreksi sebelum implementasi tan
 | Field | Required/kondisional | Format/batas usulan | Keunikan/lintas field | Waktu cek | Pesan konkret | Pemulihan |
 |---|---|---|---|---|---|---|
 | Nama tampilan | Wajib profil | 2–80 karakter setelah trim | Tidak dipakai sebagai identitas unik | Isi/simpan | “Isi nama 2–80 karakter.” | Perbaiki nama |
-| Email | Wajib email login | Format email, ≤254 karakter | Identitas email terverifikasi unik; tidak menautkan akun hanya dari kemiripan | Simpan/verifikasi | “Periksa alamat email atau gunakan pemulihan akun.” | Koreksi/masuk/pulihkan |
-| Sandi | Daftar/reset email | Usulan ≥12 dan ≤128 karakter; izinkan pengelola sandi/paste | Konfirmasi sama; tidak ditampilkan ulang | Simpan | “Gunakan sandi minimal 12 karakter dan cocokkan konfirmasi.” | Isi ulang |
+| Email pemulihan | Opsional, bukan syarat klaim | Format email, ≤254 karakter | Verifikasi kendali; alamat profil bukan otomatis akun dan tidak dipakai merge | Simpan/verifikasi | “Verifikasi alamat ini agar dapat dipakai untuk pemulihan.” | Koreksi/kirim ulang; tetap dapat klaim |
+| Sandi | Daftar/reset username | Usulan ≥12 dan ≤128 karakter; izinkan pengelola sandi/paste | Konfirmasi sama; tidak ditampilkan ulang | Simpan | “Gunakan sandi minimal 12 karakter dan cocokkan konfirmasi.” | Isi ulang |
 | Usia/kebijakan | Wajib aktivasi | Deklarasi 18+ dan persetujuan terpisah, tidak dicentang awal | Simpan waktu/versi kebijakan; tanggal lahir tidak dikumpulkan default | Aktivasi | “MVP hanya menerima peserta usia 18 tahun ke atas.” | Hubungi pengelola jika ada kesalahan |
 | Nama kegiatan/tim | Wajib | Kegiatan 3–120, tim 2–60 karakter | Tim unik dalam kegiatan tanpa membedakan huruf besar | Simpan | “Nama tim sudah digunakan pada kegiatan ini.” | Pilih nama berbeda |
 | Waktu pendaftaran | Wajib sebelum publikasi | Buka < tutup ≤ awal kegiatan, zona eksplisit | Koreksi tenggat tidak berlaku mundur menghapus peserta | Publikasi/daftar | “Tutup pendaftaran harus setelah buka dan sebelum kegiatan.” | Perbaiki waktu |
@@ -251,7 +254,7 @@ Rentang tim, roster, skor dan biaya merupakan batas kapasitas awal yang perlu di
 | Akses dicabut | Hentikan aksi, sembunyikan data terbatas | Tidak mengubah objek | “Anda tidak memiliki akses untuk tindakan ini.” | Kembali ke SCR-04/hubungi pengelola | AC-06,07,34 |
 | Dua pengguna ambil slot terakhir | Satu berhasil, lainnya melihat penuh | Kapasitas tidak terlampaui | “Kuota baru saja penuh. Pendaftaran Anda belum terkonfirmasi.” | Pilih kegiatan lain | AC-14 |
 | Data diedit bersamaan | Tampilkan ringkasan versi terbaru | Tolak penimpaan versi usang | “Data berubah sejak Anda membukanya. Muat versi terbaru.” | Bandingkan dan isi ulang; tanpa merge otomatis skor | AC-25,35 |
-| Email/Google gagal | Pesan kanal bermasalah, tindakan lain tetap tersedia | Akun/peserta tidak dianggap aktif sebelum prasyarat | “Belum dapat melanjutkan. Coba lagi atau gunakan metode masuk lain.” | Kirim ulang/reset/metode terhubung yang sah | AC-02,04 |
+| Email/Google gagal | Pesan kanal bermasalah, tindakan lain tetap tersedia | Tidak membuka profil/keikutsertaan sebelum prasyarat terkait | “Belum dapat melanjutkan. Coba lagi atau gunakan metode masuk lain.” | Kirim ulang/reset/metode terhubung yang sah | AC-02,04 |
 | Berkas ditolak/unggah gagal | Tunjukkan format/ukuran atau kegagalan | Bukti lama tetap aktif sampai pengganti sukses | “Bukti belum tersimpan. Pilih ulang atau coba lagi.” | Cek status unggah, ulang jika belum tersimpan | AC-34,35 |
 | Laga ditunda/cuaca | Status ditunda dan alasan | Tidak memengaruhi klasemen sebagai hasil | “Laga ditunda; jadwal pengganti belum ditetapkan.” | Pengelola menjadwal ulang | AC-20,26 |
 | Gol/partisipasi belum lengkap | Badge kelengkapan pada hasil/statistik | Skor dapat final, statistik pemain hanya dari yang tercatat | “Rincian pemain belum lengkap.” | Petugas/pengelola melengkapi melalui revisi berjejak | AC-22,31,32 |
@@ -263,14 +266,14 @@ Pengingat jadwal WhatsApp otomatis masuk MVP melalui FLOW-15. Tidak ada notifica
 
 | Pemicu | Penerima | Kanal | Waktu/kondisi | Contoh isi | Tujuan/aksi | Preferensi | Gagal/duplikat |
 |---|---|---|---|---|---|---|---|
-| Daftar email | Pemilik alamat | Email transaksional | Setelah form diterima, usulan tautan 24 jam | “Verifikasi alamat email untuk mengaktifkan akun.” | SCR-03 | Diperlukan untuk login email | Kirim ulang usulan jeda 60 detik; akun tetap menunggu |
+| Tambah email pemulihan | Pemilik alamat | Email transaksional | Setelah alamat disimpan, tautan usulan 24 jam | “Verifikasi email pemulihan Anda.” | SCR-03 | Opsional; tidak menghalangi klaim | Kirim ulang usulan jeda 60 detik; klaim/keanggotaan tetap |
 | Lupa sandi | Pemilik alamat terdaftar | Email transaksional | Setelah permintaan, tautan usulan 30 menit | “Atur ulang sandi akun Anda.” | SCR-03 | Keamanan akun | UI selalu netral; tautan sekali pakai, token lama tidak dipakai kembali |
 | Daftar/konfirmasi/undangan | Anggota/pengelola | Pesan pada SCR-06/07 | Setelah hasil simpan diketahui | “Keikutsertaan dikonfirmasi.” | Detail status peserta | Tidak perlu preferensi | Tidak mengirim kanal eksternal; muat ulang status jika ragu |
 | Hasil diajukan/dikembalikan/final | Pencatat/pengelola/anggota berhak | Badge SCR-09/18 dan klasemen | Saat memuat hasil terbaru | “Perlu perbaikan: skor belum sesuai.” | SCR-10/18 | Tidak perlu preferensi | Finalisasi tetap sah tanpa pengguna sedang membuka layar |
 | Bukti diterima/ditolak | Pengirim | Status SCR-20 | Saat keputusan tersimpan/dimuat | “Bukti ditolak: tanggal transfer tidak terbaca.” | Unggah bukti pengganti | Tidak perlu preferensi | Tidak menganggap pengirim sudah membaca |
 | Bagikan kegiatan/jadwal | Penerima pilihan pengirim | Tautan WhatsApp manual | Hanya setelah pengirim memilih | “Asker FC — Liga Sabtu, 14 Nov 2026 07.00 WIB. Info: [tautan].” | SCR-05/08 setelah masuk | Pengguna memilih kirim/batal | Salin tautan bila gagal, tanpa status terkirim |
 
-Pengiriman email gagal tidak membuat verifikasi berhasil; pendaftaran akun dapat tetap menunggu dan pengguna mencoba ulang. Kanal berbagi tidak menentukan keberhasilan simpan kegiatan/jadwal.
+Pengiriman email gagal membuat email belum terverifikasi; akun Aktif tetap dapat mengajukan klaim. Pemulihan tanpa email memakai pemeriksaan Admin, bukan melewati kepemilikan. Kanal berbagi tidak menentukan keberhasilan simpan kegiatan/jadwal.
 
 ## 8. Privasi, audit dan keputusan sebelum produksi
 
@@ -294,7 +297,7 @@ Bagian ini memberikan default yang konkret agar desain/skenario sintetis dapat d
 |---|---|
 | Skill | Skala ordinal 1–5 untuk kemampuan keseluruhan; penilai adalah pengelola kegiatan atau delegasi superadmin. Pemain membaca nilai sendiri, penilai membaca peserta yang diperlukan. Nilai tidak diumumkan di direktori. Posisi terpisah dari nilai dan tidak dijanjikan seimbang otomatis |
 | Ukuran keseimbangan | Tampilkan rerata nilai per tim dan selisih rerata tertinggi–terendah; jumlah pemain tetap beda maksimal satu. Tujuan memperkecil selisih ini, tanpa janji optimum global atau ambang kelulusan yang tidak diberikan pengguna |
-| Voting MVP laga | Hanya laga final nonadministratif; kandidat adalah pemain yang tercatat tampil. Pemilih adalah peserta laga yang tampil dan aktif saat voting. Satu suara aktif per akun, tidak boleh memilih diri; boleh mengganti sebelum tutup. Buka setelah finalisasi, default tutup 24 jam setelah dibuka dalam zona kegiatan |
+| Voting MVP laga | Hanya laga final nonadministratif; kandidat adalah pemain yang tercatat tampil. Pemilih adalah peserta laga yang tampil dan aktif saat voting. Satu suara aktif per ID member melalui akun terhubung, tidak boleh memilih diri; boleh mengganti sebelum tutup. Buka setelah finalisasi, default tutup 24 jam setelah dibuka dalam zona kegiatan |
 | Voting bulanan | Bulan kalender dalam zona komunitas, usulan Asia/Jakarta. Kandidat anggota aktif yang memiliki setidaknya satu penampilan final pada bulan itu; pemilih anggota aktif dengan setidaknya satu kehadiran pada bulan itu. Usulan buka tanggal 1 pukul 09.00, tutup tanggal 4 pukul 21.00 bulan berikutnya; hanya setelah petugas memeriksa data. Ini voting terpisah dari MVP laga |
 | Hasil voting | Hasil tidak menampilkan hitungan langsung selama voting. Setelah tutup, petugas menerbitkan jumlah suara sah dan pemenang. Seri = pemenang bersama; nol suara = tidak ada pemenang. Tak ada pengundian/pemenang manual tersembunyi. Pilihan per orang tidak publik |
 | Pengingat | Satu pengingat per peserta per sesi, usulan H−24 jam; waktu dapat dikonfigurasi sebelum publikasi. RSVP setelah waktu pengingat tidak memicu backlog mendadak; status Dilewati ditampilkan. Pengingat bukan kanal wajib untuk dapat bermain |
@@ -318,16 +321,14 @@ FEAT-19, FEAT-20 · US-19, US-20 · AC-45–AC-50. Aktor publik/anggota. Prasyar
 5. Setelah terdaftar, tunjukkan jadwal/tim dan pilihan pengingat SCR-33. Jangan menganggap RSVP sebagai opt-in. Setelah main, detail sesi menautkan SCR-09/SCR-11, album SCR-27 dan Kas & Iuran SCR-28. Foto/hasil belum tersedia tidak mengunci kas.
 6. Tidak ada sesi: “Belum ada laga. Saatnya ajak teman main!”; filter kosong menawarkan reset; error muat mempertahankan filter dan Coba lagi. Publik tidak melihat daftar peserta privat walau sesi publik.
 
-### FLOW-14 — Nilai skill dan pembagian seimbang
+### FLOW-14 — Penilaian skill untuk pembagian otomatis
 
-FEAT-16, FEAT-05 · US-16, US-05 · AC-16–AC-18, AC-42, AC-79–AC-81. Aktor penilai/pengelola sesuai cakupan. Prasyarat peserta terkonfirmasi; hasil snapshot nilai dan pratinjau yang dapat ditinjau.
+FEAT-16 · US-16 · AC-42/79–81. Penilai yang ditugaskan membuka SCR-32 dari SCR-16, memilih profil peserta dan menyimpan nilai sah beserta sumber/waktu/versi. Profil tanpa akun mengikuti pemeriksaan yang sama. Sumber/skala skill dan toleransi perlu disahkan sebelum implementasi; usulan skala 1–5 bukan rating statistik.
 
-1. Pengelola membuka SCR-32 dari SCR-16; pilih peserta, periksa nilai dan penilai/waktu, lalu simpan skala 1–5 dengan keterangan perubahan. Pemain tidak dapat memberi nilai sah pada dirinya hanya karena menjadi anggota.
-2. SCR-16 memilih mode Acak atau Skill. Acak tetap menjaga jumlah/kapasitas. Skill memerlukan semua peserta punya nilai sah; tampil nama data kurang, aksi Lengkapi nilai SCR-32 atau Ganti ke Acak dengan pilihan eksplisit. Jangan menganggap nilai kosong = nol atau rata-rata.
-3. Default usulan pembagian skill: urut nilai menurun, acak urutan untuk nilai sama, alokasikan berikutnya ke tim dengan jumlah paling sedikit lalu rerata terendah yang masih berkapasitas; perbaikan pertukaran diperbolehkan selama tidak menambah selisih jumlah/kapasitas. Tampilkan rerata dan selisih tertinggi–terendah sebagai ringkasan, bukan label “pasti adil”.
-4. Pindah manual melalui pemilih tim memperbarui ringkasan; tampil peringatan bila sebaran memburuk. Simpan hanya jika peserta unik/kapasitas valid; Batal mempertahankan versi lama. Snapshot nilai/mode/penilai terkait dicatat saat simpan. Nilai berubah sebelum simpan meminta muat data terbaru/pratinjau ulang.
-5. Kunci mengikuti FLOW-05. Mengubah penilaian kemudian tidak mengacak ulang roster terkunci. Mode antartim hanya membaca roster diterima; jangan mengganti pemain antartim menggunakan pembagian otomatis.
-6. Akses nilai tidak berhak ditolak; data kosong mempertahankan mode yang dipilih sambil menunggu tindakan. Notifikasi eksternal tidak diperlukan untuk edit nilai; status simpan dan jejak tampil pada SCR-32/SCR-22.
+1. SCR-16 memeriksa kelengkapan skill dan kelayakan kapasitas seluruh peserta sah dari ID member. Data kurang menahan pembagian dengan aksi Lengkapi nilai; tidak memberi nilai rekaan atau beralih acak murni.
+2. Sistem mengacak pembagian sesuai batas jumlah, keunikan dan keseimbangan FLOW-05. Tampilkan metrik dan kekurangan, tanpa janji pasti seimbang. Admin meninjau atau Acak ulang dengan batas yang sama; tidak memindahkan pemain manual.
+3. Simpan memeriksa versi peserta/skill, menyimpan snapshot dan kemudian Kunci. Perubahan data meminta pratinjau baru; Batal mempertahankan versi tersimpan. Koreksi skill tidak mengacak ulang histori pemain yang sudah tampil.
+4. Pemilik terhubung hanya membaca skill diri; penilai dibatasi penugasannya. Audit di SCR-22, tanpa notifikasi eksternal baru.
 
 ### FLOW-15 — Preferensi dan pengiriman pengingat WhatsApp
 
@@ -349,7 +350,7 @@ FEAT-21 · US-21 · AC-51–AC-56. Aktor petugas voting kegiatan/komunitas dan p
 
 1. Petugas membuka SCR-34, memilih jenis Laga/Bulanan, konteks/periode, zona, waktu, daftar kandidat/pemilih dan aturan pada bagian 10. Validasi konteks unik dan tidak ada pemilihan aktif lain untuk konteks yang sama. Bulanan dikelola superadmin/delegasi komunitas, bukan setiap pengelola kegiatan.
 2. Periksa data penampilan/kehadiran; data belum lengkap memberi peringatan dan memerlukan penyelesaian sebelum membuka. Buat snapshot eligibility; tampil aturan kepada anggota pada SCR-25 sebelum voting. Pemilih tidak berhak membaca hasil yang boleh dilihat, tanpa tombol kirim aktif.
-3. Pilih satu kandidat dan Konfirmasi suara; cek kelayakan, kandidat bukan diri, periode masih terbuka dan versi terbaru. Sukses menunjukkan “Suara tersimpan”. Selama terbuka Ganti pilihan mengganti satu suara aktif, bukan menambah suara.
+3. Pemilih wajib akun Aktif terhubung; satu suara per ID member/per pemilihan, tetap setelah ganti akun. Admin tidak memberikan suara wakil. Pilih satu kandidat dan Konfirmasi suara; cek kelayakan, kandidat bukan diri, periode masih terbuka dan versi terbaru. Sukses menunjukkan “Suara tersimpan”. Selama terbuka Ganti pilihan mengganti satu suara aktif, bukan menambah suara.
 4. Menutup halaman sebelum simpan tidak memberi suara. Double-click atau request bersamaan mengembalikan satu pilihan aktif; hasil tidak diketahui memakai Cek status sebelum kirim ulang. Tenggat di sisi layanan menentukan penerimaan, bukan jam HP.
 5. Pada tutup, suara baru/perubahan ditolak. Petugas meninjau hasil agregat lalu Terbitkan; seri menghasilkan pemenang bersama, nol suara “Belum ada pemenang — tidak ada suara sah”. Hasil laga dan bulanan tidak dicampur atau dihitung dari gol.
 6. Koreksi final pertandingan/eligibility memicu Perlu tinjau pada pemilihan terkait; petugas membatalkan dengan alasan atau merevisi hasil dari suara sah yang dapat diaudit, lalu menerbitkan versi baru. Jika kandidat/pemilih/aturan perlu diganti, batalkan pemilihan lama dan buka pemilihan pengganti; jangan mengubah snapshot sambil voting berjalan. Riwayat lama tetap terlabel dibatalkan.
@@ -371,7 +372,7 @@ FEAT-22 · US-22 · AC-57–AC-61. Aktor pengelola pertandingan/petugas media; p
 FEAT-23, FEAT-11 · US-23, US-11 · AC-62–AC-67, AC-33–AC-36. Aktor anggota/petugas kas yang didelegasikan. Hasil tagihan dan saldo sah yang tidak berlipat.
 
 1. Petugas kas membuka SCR-31, menetapkan saldo awal sekali per buku kas beserta tanggal/referensi; tidak menambah saldo awal setiap periode bulanan. Setelah transaksi aktif ada, koreksi saldo awal memakai penyesuaian beralasan.
-2. Pilih bulan YYYY-MM, anggota yang dikenai, tarif dan jatuh tempo yang diputuskan klub. Pratinjau jumlah tagihan dan nominal; terbitkan manual. Satu tagihan aktif per anggota/periode; pemanggilan ulang mengembalikan tagihan yang sama. Tamu dikecualikan kecuali dijadikan anggota lewat proses sah terpisah.
+2. Pilih bulan YYYY-MM, anggota yang dikenai, tarif dan jatuh tempo yang diputuskan klub. Pratinjau jumlah tagihan dan nominal; terbitkan manual. Satu tagihan aktif per ID member/periode; profil boleh belum memiliki akun, pemanggilan ulang atau persetujuan klaim mengembalikan tagihan yang sama. Tamu dikecualikan kecuali dijadikan anggota lewat proses sah terpisah.
 3. Anggota membuka SCR-28 langsung atau setelah hasil/foto. Tampilkan ringkasan kas periode, tagihan sendiri bulanan/kegiatan dipisahkan, nominal/status/jatuh tempo. Tidak ada tagihan berarti “Tidak ada tagihan aktif”, bukan membuat tagihan per pertandingan.
 4. Bayar melalui SCR-20 mengikuti FLOW-11: transfer di luar sistem, bukti valid → Menunggu verifikasi, ditolak → perbaiki bukti, diterima → Lunas. Petugas verifikasi bulanan adalah petugas kas komunitas; pengelola kegiatan hanya biaya kegiatan tugasnya.
 5. Verifikasi sah mencatat pemasukan terkait pembayaran tepat sekali. Bila pemasukan biaya kegiatan ikut buku kas komunitas, gunakan referensi pembayaran yang sama dan konsolidasi sekali; jangan menulis ulang sebagai pemasukan manual. Menolak bukti tidak menaikkan saldo.
@@ -426,7 +427,7 @@ Transisi langsung Menunggu verifikasi → Lunas oleh pengirim, Draft media → P
 | Field | Kondisi / format dan batas usulan | Keunikan/lintas field, waktu cek | Pesan dan pemulihan |
 |---|---|---|---|
 | Posisi/nomor/foto profil | Opsional; posisi daftar/label, nomor 1–99, foto JPG/PNG/WebP ≤5 MB | Nomor pada roster satu tim/kegiatan; cek saat simpan roster/profil terkait | “Nomor 7 sudah dipakai di tim ini.” Pilih nomor lain; tidak melarang nomor sama di tim lain |
-| Skill | Wajib mode skill, bilangan bulat 1–5 dan penilai berhak | Cek simpan nilai dan pembagian; nilai kosong tidak dianggap nol | “Lengkapi nilai 3 peserta atau pilih mode Acak.” |
+| Skill | Wajib mode skill, bilangan bulat 1–5 dan penilai berhak | Cek simpan nilai dan pembagian; nilai kosong tidak dianggap nol | “Lengkapi nilai 3 peserta sebelum pembagian.” |
 | Voting | Jenis, konteks/periode, kandidat/pemilih dan buka < tutup wajib | Satu konteks aktif, satu suara aktif per pemilih; cek buka/kirim/tutup | “Voting sudah ditutup. Suara belum berubah.” Lihat hasil/status |
 | Nomor/persetujuan pengingat | Kondisional opt-in; format internasional, usulan + dan 8–15 digit | Nomor milik pengguna; izin terbaru dicek saat jadwal dan kirim | “Periksa nomor WhatsApp dan persetujuan pengingat.” Koreksi atau nonaktifkan |
 | Waktu pengingat | Jeda usulan 1–168 jam sebelum sesi, zona sesi | Waktu kirim < mulai; provider siap; cek jadwal/kirim | “Pengingat tidak dijadwalkan karena sesi sudah terlalu dekat.” Jadwal tetap tersedia |
@@ -806,3 +807,105 @@ Baseline kelayakan mengikuti program loyalitas; penanganan anggota yang nonaktif
 ### Penyelarasan pembagian tim v2.9
 
 UI Roster Admin dihapus dari gambar aktif. Alur berlaku: RSVP individu → pengacakan otomatis berbasis skill → pratinjau keseimbangan → simpan/kunci → lihat susunan. Referensi antartim, undangan tim, acak murni dan penempatan manual dalam baseline lama tidak berlaku untuk alur ini. ID lama dipertahankan untuk ketertelusuran; bagian yang digantikan bukan persyaratan aktif.
+
+
+## 16. Profil terdaftar Admin dan klaim akun — v2.10
+
+Sumber PRD v2.10 bagian 17. ID member tetap menjadi identitas administrasi. Akun menyimpan akses/metode masuk; profil menyimpan identitas dan histori klub; pengajuan menghubungkan calon akun dengan profil setelah putusan. Satu akun maksimal satu profil, satu profil maksimal satu akun. Tidak membuat profil baru saat register, login Google, persetujuan atau reset.
+
+### 16.1. Pemisahan status dan izin
+
+STATE-01 adalah akun Aktif/Nonaktif; email pemulihan memiliki verifikasi tersendiri, bukan status aktivasi akun. Profil dapat aktif sebagai anggota walau belum memiliki akun. Keanggotaan awal Belum lengkap jika usia/persetujuan/data wajib belum tercatat; Aktivasi oleh petugas setelah prasyarat dipenuhi, tidak otomatis karena profil dibuat atau klaim disetujui.
+
+| Entitas/ID | Asal | Pemicu/aktor dan syarat | Tujuan | Efek/gagal |
+|---|---|---|---|---|
+| Hubungan profil / STATE-27 | Belum ada | Admin member menyimpan profil valid | Belum terhubung | ID tetap; tanpa akun/password |
+| Hubungan profil / STATE-27 | Belum terhubung | Petugas lain menyetujui klaim valid | Terhubung | Satu akun/profil dan putusan bersama; konflik menolak seluruh operasi |
+| Hubungan profil / STATE-27 | Terhubung | Superadmin lepas setelah verifikasi, alasan/dampak | Belum terhubung | Cabut sesi/hak lama, pertahankan histori; tolak jika superadmin terakhir terancam |
+| Klaim / STATE-28 | Belum ada | Pemohon Aktif, kode valid, belum terhubung/tidak ada Menunggu | Menunggu | Nomor/waktu tercatat; belum akses privat |
+| Klaim / STATE-28 | Menunggu | Petugas bukan pemohon, bukti sah, akun/profil masih bebas | Disetujui | Tautan dan keputusan sekaligus; pesaing Ditolak dengan alasan netral |
+| Klaim / STATE-28 | Menunggu | Petugas berhak menolak dengan alasan | Ditolak | Pemohon lihat alasan publik; catatan internal tetap privat |
+| Klaim / STATE-28 | Menunggu | Pemohon membatalkan dengan konfirmasi | Dibatalkan | Profil tetap bebas; putusan bersamaan mengikuti hasil pertama sah |
+| Keanggotaan / STATE-29 | Belum ada | Admin membuat profil | Belum lengkap | Boleh dilengkapi; tidak menjadi peserta layak otomatis |
+| Keanggotaan / STATE-29 | Belum lengkap | Admin memeriksa data minimum, 18+ dan persetujuan | Aktif | Administrasi/partisipasi sah dapat berjalan tanpa akun |
+| Keanggotaan / STATE-29 | Aktif | Admin member menonaktifkan, alasan/dampak | Nonaktif | Hentikan tindakan baru anggota aktif; tangani RSVP masa depan eksplisit, bukan hapus histori |
+| Keanggotaan / STATE-29 | Nonaktif | Admin member mengaktifkan setelah penyebab selesai | Aktif | Cek syarat terkini; tidak menghidupkan peserta/izin lama otomatis |
+
+Klaim Ditolak/Dibatalkan tidak dibuka ulang; ajukan baru dengan histori lama tetap. Disetujui tidak dapat dibatalkan pemohon; koreksi lewat FLOW-34. Jika keanggotaan Belum lengkap saat persetujuan, akun terhubung dapat membaca profil/status dan meminta pelengkapan; tindakan anggota aktif tetap ditolak. Menyetujui pemohon dengan akun Nonaktif dilarang. Menonaktifkan akun tidak otomatis mengubah keanggotaan atau menghapus peserta: petugas harus meninjau kasus operasional terpisah, dengan alasan; penonaktifan keanggotaan juga tidak menghapus catatan keuangan/poin sah.
+
+### FLOW-32 — Admin membuat profil dan membantu administrasi
+
+FEAT-02/04 · US-41 · AC-173/176–178; STATE-27/29. Aktor superadmin/delegasi member untuk profil, delegasi kegiatan/kas untuk tugas masing-masing. Masuk SCR-21 dari SCR-13; hasil profil tetap dan catatan operasional sah.
+
+1. Pilih Tambah member. Isi nama resmi dan nama tampilan; posisi/nomor/kontak opsional sesuai kebutuhan. Profil tidak memiliki username/password. Status usia/persetujuan awal Belum tercatat, tidak mengatasnamakan persetujuan yang belum diberikan.
+2. Tinjau profil bernama/kontak mirip dalam cakupan izin; buka profil lama atau catat alasan orang berbeda. Nama sama tidak selalu duplikat; tidak merge otomatis. Retry penyimpanan yang sama memulihkan ID semula.
+3. Simpan profil Belum terhubung. Jika data minimum, pernyataan usia dan persetujuan lengkap, Admin mengaktifkan keanggotaan; jika belum, Belum lengkap. Bukti operasional cukup berupa sumber, waktu, petugas dan versi kebijakan; jangan rutin meminta dokumen identitas/foto kartu.
+4. Buat tautan/kode klaim. Tampilkan masa berlaku, Salin tautan, Buat ulang dan Cabut. Satu kode aktif per profil; Buat ulang mencabut sebelumnya. Kode tidak berurutan dan tidak sama dengan ID member. Salin tidak mengirim pesan; Admin memilih penerima serta mengirim manual di luar sistem.
+5. Pada SCR-15, petugas kegiatan memilih profil aktif dan mencatat sumber/waktu persetujuan ikut sesi. Periksa kuota, usia/kebijakan, duplikasi ID member dan batas waktu. Setelah sah, peserta individu tercatat; tidak ada pemilih tim. Skill dan kelayakan pembagian mengikuti FLOW-05.
+6. SCR-19 mencatat presensi aktual; SCR-10/18 mencatat fakta pertandingan; SCR-31/20 mencatat tagihan dan pembayaran sesuai delegasi meski profil belum diklaim. Untuk pembayaran dibantu, petugas menyimpan bukti/referensi yang diterima dan asalnya, lalu verifikasi mutasi sesuai FLOW-11/18; bukan otomatis Lunas. Pelaku petugas dibedakan dari member pembayar. Tidak membuat pembayaran/kehadiran hanya dari status peserta atau kepemilikan akun.
+7. Riwayat/statistik dan poin yang memenuhi aturan program mengikuti ID member. Program belum aktif tidak memberi kredit; klaim akun bukan alasan kredit retroaktif. Menjadi pemilik akun belakangan hanya membuka akses pada catatan yang sudah sah. Persetujuan kanal WhatsApp tidak disimpulkan dari persetujuan ikut sesi; tanpa opt-in sah tidak mengirim pengingat.
+8. Batal form mempertahankan profil tersimpan; data baru belum disimpan tidak dianggap ada. Konflik/timeout memakai Cek status/muat versi terbaru. Tidak ada notifikasi eksternal otomatis profil dibuat.
+
+### FLOW-33 — Klaim, pemeriksaan dan keputusan
+
+FEAT-01/02 · US-40/41/42 · AC-167–175/178/182; STATE-27/28. Pemohon melalui SCR-41; superadmin/delegasi member melalui SCR-42.
+
+1. Tautan dari Admin membawa pengguna ke login dengan konteks tersimpan. Setelah login, validasi ulang kode. Tanpa kode tampil input dan Hubungi Admin; tidak mencari nama/telepon bebas. Data profil sebelum login tidak ditampilkan.
+2. Kode valid menampilkan nama tampilan, ID dan avatar berizin saja. Ini profil saya mengajukan Menunggu; Bukan profil saya kembali input kode tanpa efek. Kode tidak dianggap bukti pemilik. Maksimal satu pengajuan Menunggu per akun; beberapa akun boleh mengajukan profil sama agar kode tidak dapat mengunci profil hanya dengan pengajuan pertama.
+3. Halaman Menunggu menampilkan nomor/waktu, ringkasan minimum, Cek status, Batalkan pengajuan, Hubungi Admin dan Lihat jadwal publik. Klaim tidak memberi akses kontak, iuran, poin, statistik rinci, voting atau RSVP. Tidak ada estimasi persetujuan rekaan.
+4. Antrean SCR-42 disaring berdasarkan delegasi, default tertua, memisahkan Menunggu/Selesai. Tinjau memperlihatkan akun, metode login, profil, keanggotaan, konflik dan data verifikasi yang diperlukan. Google terverifikasi hanya berarti identitas login. Petugas memeriksa melalui pengenalan/kontak operasional yang telah ada, bukan hanya nama/kode/email cocok.
+5. Setuju memerlukan catatan dasar verifikasi dan dialog ringkasan akun → profil. Pemeriksa bukan pemohon. Cek ulang akun Aktif, kedua sisi belum terhubung, pengajuan Menunggu dan versi terkini. Simpan tautan, keputusan dan audit bersama; pesaing Menunggu Ditolak dengan alasan “Profil tidak tersedia untuk pengajuan ini. Hubungi Admin.” Jangan membocorkan identitas pemenang kepada pemohon lain.
+6. Tolak memerlukan alasan yang bisa ditindaklanjuti pemohon dan catatan internal terpisah. Batal dialog tidak menyimpan. Keputusan Ditolak/Dibatalkan tetap ada ketika pemohon mengajukan ulang dengan kode baru/masih valid. Penolakan tidak menutup profil untuk klaim lain.
+7. Setelah disetujui, semua kode profil dicabut dan akses dihitung ulang. SCR-41 menampilkan Profilmu sudah terhubung, Buka profil atau Lanjut ke kegiatan. Keanggotaan Belum lengkap/Nonaktif tetap membatasi tindakan aktif. Tidak ada auto RSVP atau tagihan baru.
+8. Pencabutan/masa berlaku kode menghalangi pengajuan baru; klaim yang sudah Menunggu tetap dapat ditinjau dan menampilkan kode sudah tidak berlaku. Jika pencabutan karena dugaan salah penerima, Admin menolak pengajuan yang diragukan secara eksplisit; tidak otomatis menyetujui/menghapus histori. Persetujuan memeriksa validitas saat pengajuan dan bukti saat peninjauan, tidak mensyaratkan kode tetap aktif saat diputus.
+9. Pembatalan pemohon melawan persetujuan: hasil pertama yang sah menang, lainnya muat hasil terkini. Jika setuju menang, Batal tidak melepas tautan. Jika batal menang, petugas tidak dapat menyetujui pengajuan itu. Timeout tidak memberi putusan kedua; hasil status wajib diperiksa. Akun tidak aktif/sesi habis menyembunyikan data dan tidak menyelesaikan aksi dengan izin lama.
+
+### FLOW-34 — Pemulihan, tambah metode dan koreksi salah taut
+
+FEAT-01/02 · US-42 · AC-04/179–182; STATE-01/27. Masuk SCR-03/12/21/42; hasil akses pulih atau hubungan dikoreksi dengan histori tetap.
+
+1. SCR-03 meminta email pemulihan opsional yang sudah terverifikasi. Pesan selalu netral. Tautan reset usulan berlaku 30 menit/sekali pakai; penerbitan ulang mencabut token lama. Password baru diisi pemilik, bukan diberikan kepada petugas; sukses mencabut sesi dan token reset lama. Untuk akun Google saja, utamakan masuk/pemulihan penyedia; bantuan dapat menambahkan kredensial lokal hanya setelah kendali pemilik diperiksa, tidak mengubah Google di penyedia.
+2. Tanpa email/kendali Google, Hubungi Admin melalui kontak klub. Username/ID hanya pengenal pencarian, bukan bukti. Petugas member meninjau dasar verifikasi dan kanal penyerahan yang sudah diketahui/terverifikasi, mencatat hasil, lalu menerbitkan tautan reset di SCR-21. Jangan mengirim ke kontak baru yang hanya diklaim pemohon. Admin tidak melihat password. Akun petugas memerlukan superadmin lain; jika tidak ada pemeriksa yang memenuhi, permohonan tetap tertahan sampai prosedur operasional resmi tersedia, bukan self-approval.
+3. Email belum terverifikasi tidak menerima reset. Setelah menambahkan email pada SCR-12 dengan autentikasi ulang, tautan verifikasi usulan 24 jam/jeda kirim 60 detik di SCR-03 hanya mengesahkan alamat pemulihan, bukan klaim atau keanggotaan.
+4. Tambah Google memerlukan autentikasi ulang akun lama dan verifikasi Google baru. Identitas Google yang sudah dipakai akun lain ditolak; jangan merge karena email cocok. Pemilik Google-only dapat membuat username/password tambahan setelah autentikasi ulang dan pengecekan username. Pelepasan metode tidak boleh menghilangkan metode masuk terakhir yang telah terbukti.
+5. Salah taut/pergantian akun: superadmin memeriksa pemohon, akun lama/baru dan profil. Dialog Lepas tautan di SCR-21 menyebut dampak akses dan alasan wajib. Cabut sesi akun lama, hak member dan delegasi yang berasal dari hubungan lama; akun lama tidak otomatis dinonaktifkan atau diberi profil pengganti. Delegasi sensitif tidak dipindahkan otomatis ke akun baru. Lindungi superadmin terakhir.
+6. Profil kembali Belum terhubung, kode lama dicabut dan kode baru dapat diterbitkan. Klaim Disetujui lama tetap historis dengan label “Tautan telah dilepas”; jangan menampilkannya sebagai kepemilikan aktif. Akun pengganti mengikuti FLOW-33 dan persetujuan baru. Hasil, tagihan, bukti bayar, suara, poin dan penghargaan tetap pada ID member; catatan kepemilikan sah menentukan akses, audit keputusan lama mempertahankan aktor lama.
+7. Retry reset/penautan/pelepasan memakai hasil operasi semula. Sesi habis meminta autentikasi ulang dan cek status; batal dialog tidak mengganti password/metode/tautan. Status keputusan dapat dilihat kembali tanpa menerbitkan token baru; token tidak dipaparkan ke audit.
+
+### 16.2. Validasi dan pemulihan khusus
+
+Seluruh batas angka di tabel adalah usulan konfigurasi yang harus disahkan sebelum produksi.
+
+| Field/aksi | Wajib/format | Keunikan/pemeriksaan | Pesan dan pemulihan |
+|---|---|---|---|
+| Username | Wajib login lokal; usulan 3–30 huruf Latin/angka/titik/underscore | Trim, tidak membedakan kapital, unik; cek register/tambah metode | “Username tidak tersedia. Pilih yang lain.”; tidak mengungkap pemilik |
+| Nama resmi/tampilan | Wajib profil; usulan 2–80 karakter | Tidak unik; saran duplikat hanya petugas berhak | “Profil serupa ditemukan. Periksa sebelum membuat baru.” |
+| Kode klaim | Wajib pengajuan; string acak tidak dapat ditebak, bukan ID member | Satu aktif/profil, usulan berlaku 7 hari; cek saat membuka/mengajukan | “Tautan atau kode ini tidak dapat digunakan. Minta kode baru kepada Admin.” |
+| Catatan verifikasi/alasan | Wajib setuju/tolak/lepas; usulan 10–500 karakter | Tolak memisahkan alasan pemohon/catatan internal | “Isi dasar verifikasi.” / “Isi alasan penolakan untuk member.” |
+| Sumber persetujuan | Wajib bantuan daftar/aktivasi | Waktu, versi kebijakan dan pelaku; pernyataan usia tidak dibuat otomatis | “Catat persetujuan member sebelum melanjutkan.” |
+| Kendali pemulihan | Wajib sebelum reset bantuan | Pemeriksa/kanal bukan sekadar nama/username/kontak baru | “Kepemilikan belum terverifikasi. Pemulihan belum dapat diterbitkan.” |
+| Pembatasan percobaan | Usulan 5 kode salah per akun dalam 15 menit, dilengkapi batas layanan/sumber | Setelah batas, tahan lookup/pengajuan; jangan memblokir profil semua orang | “Terlalu banyak percobaan. Coba lagi nanti.”; petugas tetap dapat review |
+
+| Kondisi | Perilaku dan data yang dipertahankan | Pemulihan / AC |
+|---|---|---|
+| Profil belum dibuat/kode tidak tersedia | Tidak membuat profil duplikat dari formulir member | Hubungi Admin; AC-167/173 |
+| Dua Admin setuju/akun sudah terhubung | Satu tautan/putusan sah, tanpa simpan sebagian | Muat ulang status; AC-174/175/182 |
+| Ditolak lalu register Google baru | Akun lain tidak otomatis mewarisi pengajuan/tautan | Masuk akun lama atau koreksi terverifikasi; AC-172/180 |
+| Akun/izin dicabut saat panel terbuka | Aksi ditolak dan data privat ditutup; histori tersimpan | Masuk/petugas berhak; AC-178/182 |
+| Timeout setelah register/submit/putusan | Tidak menyatakan gagal pasti atau membuat ulang | Cek status, login akun yang sudah dibuat bila perlu; AC-01/168/182 |
+| Admin salah menghubungkan profil | Riwayat tidak dipindahkan/disalin | FLOW-34 dengan alasan dan persetujuan ulang; AC-181 |
+| Keanggotaan Nonaktif atau Belum lengkap | Akun Aktif terhubung baca histori/status sendiri; tindakan aktif ditolak | Hubungi Admin, lengkapi syarat; AC-03/171 |
+
+### 16.3. Umpan balik, audit dan keterkaitan
+
+| Pemicu | Penerima/kanal | Isi/tujuan | Kegagalan dan duplikasi |
+|---|---|---|---|
+| Kode dibuat/disalin | Admin, SCR-21 | Masa berlaku; “Tautan disalin” | Salin gagal tampil teks pilihan; tidak mengklaim terkirim |
+| Klaim diajukan | Pemohon SCR-41, petugas SCR-42 | Menunggu dan nomor/waktu; badge antrean | Muat status; tidak membuat pengajuan ganda |
+| Disetujui/ditolak/dibatalkan | Pemohon SCR-41 saat memuat | Status, alasan yang diizinkan dan tindakan | Putusan tetap sah tanpa notifikasi terbaca |
+| Email verifikasi/reset | Pemilik alamat terverifikasi sesuai tindakan, email transaksional/SCR-03 | Tautan sekali pakai sesuai tujuan | Gagal kirim tidak mengesahkan email/reset; kirim ulang terkontrol |
+| Reset bantuan/lepas tautan | Petugas SCR-21, pemilik lewat kanal yang diverifikasi dan status saat masuk | Petunjuk reset/perubahan akses tanpa password | Tidak ada pengiriman WhatsApp otomatis tambahan |
+
+Audit mencatat ID member/akun/permohonan, aksi, pelaku, waktu, dasar/alasan, versi dan hubungan sebelum/sesudah; kode/token/password tidak dicatat. Hak melihat catatan verifikasi dan kontak dibatasi delegasi, bukan seluruh petugas event. Koreksi status keanggotaan historis yang memengaruhi kelayakan poin memakai alur koreksi sumber, bukan mengubah saldo langsung. Layar SCR-05/15/19/20/28/31/37/39 menggunakan profil yang sama sebelum/sesudah klaim; SCR-25 memastikan keunikan suara pada ID member. Perolehan poin dan statistik tetap mengikuti rumus lama.
+
+Inventaris aktif: 34 flow, 29 state; STATE-05/06 dan FLOW-21 dipertahankan sebagai referensi historis nonaktif sesuai v2.9, tidak digunakan untuk mengaktifkan kembali tim tamu. Skenario konkurensi, keamanan token dan otorisasi adalah persyaratan uji implementasi, bukan hasil uji aplikasi.
