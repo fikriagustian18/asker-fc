@@ -1,8 +1,8 @@
 # Traceability dan Pemeriksaan — Asker FC
 
-- Versi: 2.10 · Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
-- Upstream: [Planning v2.10](./01-product-planning.md), [PRD v2.10](./02-prd.md), [Details v2.10](./03-product-details.md), [Mockup SRS v2.10](./04-mockup-srs.md). Revisi akses member diotorisasi pengguna 15 November 2026.
+- Versi: 2.11 · Tanggal: 15 November 2026
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Upstream: [Planning v2.11](./01-product-planning.md), [PRD v2.11](./02-prd.md), [Details v2.11](./03-product-details.md), [Mockup SRS v2.11](./04-mockup-srs.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
 - Dasar otorisasi: instruksi pengguna 11 November 2026 “proses implementation plan tersebut” setelah review v2.7. Tidak menjalankan implementasi aplikasi, pengiriman pesan atau deployment.
 
 
@@ -35,7 +35,7 @@ ID lama dipertahankan. FEAT-15/FEAT-16 dipromosikan ke MVP; FEAT-28 kini MVP pen
 | GOAL-02 / PAIN-02 | FEAT-16 / MVP | US-16 | AC-42, AC-79–AC-81 | FLOW-14,FLOW-05 / snapshot nilai STATE-07 | SCR-16,SCR-32 | SCR-13 desktop menautkan; penilaian teks | Nilai privat dan ukuran keseimbangan |
 | GOAL-02 / PAIN-02 | FEAT-17 / Lanjutan | US-17 | AC-43 | Belum dijadwalkan | — | Tidak dijadwalkan | Format tambahan konseptual |
 | GOAL-01 / PAIN-01 | FEAT-18 / Lanjutan bersyarat | US-18 | AC-44 | Belum dijadwalkan | — | Tidak dijadwalkan | Anak/wali bukan aktif |
-| GOAL-03 / PAIN-03 | FEAT-19 / MVP | US-19 | AC-45–AC-47 | FLOW-13 / publikasi | SCR-04 | SCR-04 mobile | Hero, statistik dan CTA |
+| GOAL-03/04/07 / PAIN-03/04/07 | FEAT-19 / MVP | US-19/43 | AC-45–47, AC-183–192 | FLOW-13/35; sumber publik | SCR-04/23/24/26/27/29/35/39 | Papan landing page v2.11, desktop/mobile | Profil, statistik event/pemain, top 3, galeri, sponsor, navigasi; detail bagian 14 |
 | GOAL-01 / PAIN-01 | FEAT-20 / MVP | US-20 | AC-48–AC-50 | FLOW-13,FLOW-04 / STATE-04 | SCR-23,SCR-05 | SCR-23,SCR-05 mobile | Kalender/peta/RSVP |
 | GOAL-04 / PAIN-04 | FEAT-21 / MVP | US-21 | AC-51–AC-56 | FLOW-16 / STATE-13 | SCR-25,SCR-34,SCR-24,SCR-09 | SCR-24,SCR-11 mobile; layar voting teks | Dua pemilihan berbeda, seri/tanpa suara |
 | GOAL-04 / PAIN-04 | FEAT-22 / MVP | US-22 | AC-57–AC-61 | FLOW-17 / STATE-14 | SCR-26,SCR-27,SCR-30 | SCR-26 mobile;SCR-30 desktop | Album dan publikasi, foto asli masih menunggu |
@@ -373,3 +373,45 @@ Pemeriksaan dokumen dan inspeksi dua PNG selesai. Acuan cakupan: 30 ID fitur, 42
 | Metode produksi | Built-in imagegen, dua permintaan berhasil; PNG asli disalin ke proyek tanpa resize. Prompt aktual, hash, dimensi dan inspeksi pada manifest akses member |
 
 Batas hasil: mockup sintetis memakai wordmark dan proporsi panel indikatif; bukan screenshot aplikasi, kesesuaian viewport pixel-perfect, audit kontras raster atau bukti uji responsif/keamanan/konkurensi. Rumus statistik, program loyalitas dan penghargaan tidak diubah. Keputusan sebelum produksi tetap seperti daftar sebelumnya; dokumen serta gambar dalam scope tidak tertunda.
+
+
+## 14. Landing page komunitas — v2.11
+
+Sumber: [rencana v2.19](./00-implementation-plan.md), [Planning v2.11](./01-product-planning.md), [PRD v2.11](./02-prd.md), [Details v2.11](./03-product-details.md), [Mockup v2.11](./04-mockup-srs.md). Otorisasi adalah instruksi penambahan landing page pengguna 15 November 2026; tidak ada implementasi aplikasi.
+
+| Goal/pain | Fitur/story | AC | Flow/status | Layar/visual |
+|---|---|---|---|---|
+| GOAL-03 / PAIN-03 | FEAT-19; US-19 | AC-45–47 | FLOW-13/35; publikasi, STATE-02/29 | SCR-04; papan landing page |
+| GOAL-03 / PAIN-03 | FEAT-19/20; US-19 | AC-183 | FLOW-35/13; STATE-02 | SCR-04 → SCR-23/05 |
+| GOAL-04/07 / PAIN-04/07 | FEAT-19/30; US-19 | AC-184/185 | FLOW-35/30; STATE-26 | SCR-04 → SCR-39/12 |
+| GOAL-04 / PAIN-04 | FEAT-19/22; US-19 | AC-186 | FLOW-35/17; STATE-14 | SCR-04 → SCR-26/27 |
+| GOAL-03 / PAIN-03 | FEAT-19/24; US-19 | AC-187 | FLOW-35/19; STATE-17 | SCR-04 → SCR-29 |
+| GOAL-03 / PAIN-03 | FEAT-19; US-19 | AC-188–190 | FLOW-35; state UI | SCR-04 → SCR-24/23/39 |
+| GOAL-05 / PAIN-05 | FEAT-19/24; US-43 | AC-191/192 | FLOW-35/19; publikasi/audit | SCR-35 → SCR-04/22; administrasi spesifikasi teks |
+
+### Skenario penerimaan untuk implementasi
+
+- Dua akun/percobaan klaim tidak menggandakan Total pemain; profil Aktif tanpa akun ikut dihitung, profil Nonaktif tidak; daftar publik hanya identitas berizin.
+- Satu event dengan enam laga tetap menambah satu Event selesai; Draft/Dibatalkan/privat tidak terhitung; Terbit/Berjalan dengan daftar ditutup tetap Event aktif.
+- Total pemain belum diizinkan publik → Belum dipublikasikan; sumber sah nol → 0; gagal baca → — dan Coba lagi.
+- Klik Daftar pemain/event/peringkat membuka daftar yang tepat; angka event mengisi filter; kembali mempertahankan scroll dan akses diperiksa ulang.
+- Peringkat belum aktif/privat, dua peserta, empat peserta seri dan koreksi sumber menghasilkan state/urutan sesuai FLOW-35; preview dan daftar penuh memakai tahun/basis/cakupan sama.
+- Login/klaim tidak membuka rating privat atau otomatis RSVP; top 3 publik tidak mengekspos poin/identitas peserta yang belum berizin.
+- Foto/sponsor ditarik setelah halaman terbuka → tidak dapat dibaca pada permintaan berikutnya; kosong tidak memakai aset rekaan.
+- Gagal galeri tidak memblokir event/navigasi; admin event tanpa delegasi komunitas tidak mengubah landing page; draft/batal/timeout tidak menghasilkan publikasi ganda.
+- Keyboard, teks panjang, 360/390/430 px, desktop dan tema terang diuji pada aplikasi; gambar bukan bukti lulus.
+
+Inventaris target: 30 fitur, 43 story, 192 AC, 35 flow, 29 state dan 42 layar termasuk ID historis. Keputusan terbuka: basis top 3 masih usulan loyalitas tahunan; izin publikasi agregat/cohort, parameter program dan konten asli belum disahkan. Bagian publik lain tetap independen. Hasil pemeriksaan artefak aktual dicatat setelah produksi.
+
+### Pemeriksaan akhir v2.11 — 15 November 2026
+
+| Pemeriksaan aktual | Hasil |
+|---|---|
+| Scope dan dokumen | Enam dokumen tersinkron; FEAT-19/AC-45–47/FLOW-13/SCR-04 diperbarui langsung, 10 AC baru dan FLOW-35 mendukung US-19/43 |
+| ID | 192 definisi AC unik termasuk enam definisi dalam tabel, rentang 1–192 lengkap; 30 fitur, 43 story, 35 flow, 29 state, 42 layar |
+| Tautan dan encoding | Semua target lokal/anchor enam dokumen ditemukan; UTF-8 tanpa karakter pengganti; manifest JSON dapat dibaca |
+| Whitespace/diagnostik | Diff whitespace bersih; diagnostik editor tidak menemukan error. Peringatan konversi LF/CRLF Git bukan error konten |
+| Visual | [PNG desktop/mobile](./mockups/landing-page-v2.11.png), 1024×1536; profil, tiga statistik, navigasi, event, top 3, galeri dan sponsor terlihat; data contoh/simulasi dan aset belum tersedia jelas |
+| Bukti produksi | Built-in imagegen; raster asli disalin tanpa resize; [prompt, hash dan inspeksi](./mockups/landing-page-prompts-v2.11.json) tersimpan |
+
+Keterbatasan raster: wordmark, proporsi panel indikatif, hero/footer mobile dipadatkan, titik galeri dekoratif dan lokasi event kedua tidak tergambar. Teks Mockup bagian 14 tetap menentukan perilaku. Tidak dilakukan pengujian aplikasi, performa, privasi runtime, keyboard atau responsif; skenario di atas adalah kebutuhan uji implementasi. Status revisi dokumen/gambar selesai; keputusan basis top 3 dan publikasi serta aset autentik masih terbuka sebelum produksi.

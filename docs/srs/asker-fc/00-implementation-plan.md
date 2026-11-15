@@ -1,8 +1,8 @@
 # Implementation Plan Proyek — Asker Football Club
 
-- Versi: 2.18
+- Versi: 2.19
 - Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
 - Bahasa: Indonesia; user story mengikuti format Inggris pada referensi skill.
 - Tujuan file: rencana penyusunan paket SRS dan gambaran pembangunan produk; bukan otorisasi implementasi aplikasi.
 - Upstream: jawaban pengguna butir 1–8 pada percakapan ini (tanpa nomor versi), ide awal, lampiran Untitled-1.txt, dan skill srs-documentation beserta referensi intake-and-plan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
@@ -36,7 +36,7 @@ Konsep tetap **Kick & Kumpul**. Perjalanan utama anggota yang ditetapkan penggun
 
 | No. | Halaman | Isi dan kemampuan yang diminta | Hasil yang dituju | Fase |
 |---|---|---|---|---|
-| 1 | Beranda | Hero foto tim, pesan Kick & Kumpul, jadwal main terdekat, CTA **Gabung Main**, statistik singkat jumlah anggota, pertandingan dan gol | Anggota segera tahu kegiatan terdekat dan merasa menjadi bagian komunitas | MVP diperluas |
+| 1 | Beranda / landing page | Profil komunitas, hero, total pemain, event selesai, event aktif, top 3 pemain, galeri, sponsorship, serta navigasi Daftar pemain / Daftar event / Papan peringkat | Mengenal komunitas dan langsung menemukan pemain, kegiatan serta peringkat | MVP diperluas; revisi v2.11 bagian 16 |
 | 2 | Jadwal & Daftar | Kalender sesi main, waktu/zona, lokasi lapangan dengan peta, kuota pemain, RSVP satu klik dan status keikutsertaan | Tahu jadwal dan daftar tanpa rekap lewat chat | MVP diperluas |
 | 3 | Tim & Pemain | Daftar tim/anggota, profil berfoto, posisi bermain, nomor punggung, top skor dan MVP bulanan | Mengenal rekan bermain dan mengapresiasi kontribusi | MVP diperluas |
 | 4 | Hasil & Klasemen | Skor pertandingan dan klasemen internal atau turnamen antar-komunitas | Hasil kegiatan mudah diikuti dengan konteks kompetisi yang jelas | MVP diperluas |
@@ -151,7 +151,7 @@ Desain multi-komunitas awal: identitas komunitas pada data dan batas akses domai
 8. Presensi kegiatan dan statistik dasar: jumlah kehadiran, penampilan pertandingan berdasarkan partisipasi yang dicatat, serta gol dari pencatatan pencetak gol. Tidak menyamakan hadir kegiatan dengan tampil di semua pertandingan.
 9. Biaya opsional per kegiatan, unggah bukti transfer dan verifikasi manual. Bukti, penolakan dan verifikator dicatat; tanpa pencocokan bank otomatis. Pengembalian dana diselesaikan di luar sistem dan dapat diberi catatan.
 10. Pengingat jadwal otomatis lewat WhatsApp menjadi kebutuhan MVP; tautan berbagi manual tetap pelengkap. Provider, biaya, persetujuan penerima dan konfigurasi pengiriman perlu ditetapkan. Status proses internal dibedakan dari status pengiriman yang benar-benar didukung provider; jangan mengklaim pesan pasti dibaca.
-11. Beranda dengan hero foto tim, jadwal terdekat, Gabung Main dan ringkasan anggota/pertandingan/gol; cakupan tayang mengikuti kebijakan publikasi yang ditetapkan.
+11. Landing page Beranda dengan profil komunitas, total pemain, event selesai/aktif, top 3, galeri, sponsorship dan tiga navigasi cepat; jadwal terdekat/Gabung Main tetap tersedia. Ringkasan pertandingan/gol digantikan statistik event pada Beranda, tanpa mengubah statistik di halaman hasil.
 12. Kalender/agenda sesi, peta lapangan, kuota dan RSVP satu klik bagi anggota yang memenuhi prasyarat.
 13. Profil berfoto, posisi, nomor punggung, top skor, voting MVP pertandingan dan voting “Pemain Terbaik Bulan Ini” per periode bulanan. Kedua pemilihan mempunyai kandidat, pemilih, periode dan hasil tersendiri; aturan kelayakan dan seri perlu dirinci.
 14. Hasil/klasemen internal maupun kegiatan antar-komunitas yang dikelola Asker FC; kebijakan peserta tamu dirinci tanpa mengaktifkan multi-tenant operasional.
@@ -950,3 +950,20 @@ Gambar merupakan subset representatif enam tampilan: Masuk, Buat akun, Konfirmas
 
 
 **Hasil penyerahan:** enam dokumen telah diselaraskan. Dua PNG asli [alur member](./mockups/member-claim-v2.10.png) dan [administrasi/verifikasi](./mockups/member-admin-v2.10.png) tersedia dan diperiksa visual; [prompt dan manifest](./mockups/member-access-prompts-v2.10.json) memuat dimensi aktual serta batas gambar. Tidak memakai referensi SVG yang belum tersedia. Inventaris 30 ID fitur, 42 story, 182 AC, 34 flow, 29 state dan 42 layar termasuk ID historis. Audit tautan/anchor/ID, `git diff --check` dan diagnostik editor selesai tanpa temuan tersisa pada paket. Rincian bukti di [Traceability bagian 13](./05-traceability.md#13-revisi-akses-member--v210). Tidak menjalankan pengujian aplikasi, mengirim pesan, mengimplementasikan atau melakukan deployment.
+
+
+## 16. Landing page komunitas — rencana v2.19 / paket v2.11
+
+**Otorisasi:** permintaan pengguna 15 November 2026 untuk menambahkan landing page berisi profil komunitas, total pemain, event selesai, event aktif, leaderboard top 3, galeri, sponsorship dan navigasi cepat daftar pemain, daftar event serta papan peringkat. Ini revisi paket yang ada sesuai skill srs-documentation, bukan paket baru atau implementasi aplikasi.
+
+**Scope:** perluas FEAT-19/SCR-04; gunakan profil klub dan sponsor SCR-35, galeri SCR-26/27/30, daftar pemain SCR-24, daftar event SCR-23, dan papan peringkat SCR-39. Tambahkan US-43, AC-183–192 dan FLOW-35; tidak menambah layar, rumus rating, layanan atau stack. Header versi upstream menunjukkan revisi terbaru; riwayat keputusan lama tetap dipertahankan.
+
+**Asumsi rancangan:** Total pemain = profil member Aktif unik, termasuk tanpa akun, bukan jumlah akun; event = kegiatan, bukan laga; Event aktif = Terbit/Berjalan yang dipublikasikan untuk publik. Top 3 menggunakan usulan poin loyalitas tahunan FEAT-30, bukan membuka rating privat. Basis ditanyakan kepada pengguna; belum ada jawaban saat rancangan dibuat, sehingga tetap usulan. Tidak menafsirkan permintaan top 3 sebagai pengesahan parameter program tahunan atau izin membuka statistik privat.
+
+**Visual:** satu PNG papan referensi baru menggantikan referensi aktif SCR-04 lama, menampilkan landing page desktop memanjang dan mobile memanjang dengan kelanjutan scroll. Target lebar 1440/390 CSS px, tinggi viewport 900/844 sebagai acuan; gambar seluruh halaman bukan klaim semua konten muat dalam satu viewport. Hitam–gold, data sintetis berlabel, foto/sponsor belum tersedia. Referensi lama tetap disimpan untuk histori; subset layar lain tidak dirender ulang.
+
+**Urutan dan progres:** Planning → PRD → Details → Mockup → satu gambar melalui built-in imagegen → inspeksi → traceability/tautan/ID. Penyelesaian aktual dicatat pada bagian pemeriksaan akhir.
+
+**Keputusan sebelum produksi:** sahkan definisi agregat pemain yang boleh ditayangkan, basis/periode/kelayakan/seri peringkat, izin publikasi nama/poin, deskripsi/foto/logo sponsor dan kontak resmi. Selama parameter peringkat atau publikasinya belum disahkan, blok top 3 tampil Belum aktif/Belum dipublikasikan, bukan data rekaan. Landing page lain tetap berfungsi. Tidak menambah monetisasi sponsorship, formulir kontrak sponsor atau pengiriman pesan.
+
+**Pemeriksaan akhir:** enam dokumen diselaraskan ke Plan v2.19/paket v2.11; 192 AC unik tanpa nomor hilang, ID fitur/story/flow/state/layar 30/43/35/29/42, tautan lokal/anchor ditemukan, encoding diperiksa dan diff whitespace bersih. [Papan landing page](./mockups/landing-page-v2.11.png) diproduksi built-in imagegen, disalin tanpa resize, lalu diperiksa visual; [manifest](./mockups/landing-page-prompts-v2.11.json) memuat prompt, SHA-256, ukuran 1024×1536 serta batas raster. Semua deliverable revisi tersedia. Basis loyalitas tahunan masih usulan sambil menunggu jawaban pengguna; ini batas keputusan produksi, bukan klaim data riil. Tidak ada uji aplikasi atau deployment.

@@ -1,8 +1,8 @@
 # Product Planning — Asker FC
 
-- Versi: 2.10 · Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
-- Upstream: [Implementation Plan v2.18](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
+- Versi: 2.11 · Tanggal: 15 November 2026
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Upstream: [Implementation Plan v2.19](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
 - Nama kerja: **Asker FC**. Nama komunitas sudah diberikan; tidak diperlukan kandidat nama produk baru. Tidak ada klaim ketersediaan merek/domain.
 - Konsep ditetapkan pengguna: **“Kick & Kumpul” — website komunitas fun football.** Asker FC tetap nama komunitas; Kick & Kumpul menjadi konsep pengalaman dan pesan produk.
 - Sumber keputusan: jawaban pengguna, rencana disetujui; fakta eksternal pada bagian sumber. Persona, masalah operasional dan UVP adalah hipotesis kecuali disebut sebagai keputusan pengguna.
@@ -100,7 +100,7 @@ Seluruh MVP masuk scope yang disetujui. Urutan di bawah menunjukkan dependensi p
 
 | ID | Fitur/fungsi | Pain → goal | Nilai dan alasan fase | Dependensi |
 |---|---|---|---|---|
-| FEAT-19 | Beranda, hero foto aksi dan ringkasan komunitas | PAIN-03 → GOAL-03 | MVP; pintu masuk Kick & Kumpul | Publikasi konten, FEAT-03,07 |
+| FEAT-19 | Landing page: profil komunitas, total pemain, event selesai/aktif, top 3, galeri, sponsorship dan navigasi cepat | PAIN-03 → GOAL-03 | MVP; pintu masuk Kick & Kumpul dan penemuan informasi | FEAT-01/03/20/22/24/30; publikasi dan basis peringkat |
 | FEAT-20 | Kalender sesi, lokasi/peta dan RSVP satu klik | PAIN-01,03 → GOAL-01,03 | MVP; anggota mudah menemukan dan mengikuti sesi | FEAT-03,04; provider peta |
 | FEAT-21 | Voting MVP pertandingan dan Pemain Terbaik Bulan Ini | PAIN-04 → GOAL-04 | MVP; apresiasi dan kebersamaan | FEAT-01,07,09; aturan voting |
 | FEAT-22 | Album foto dan tautan highlight per pertandingan | PAIN-04 → GOAL-04 | MVP; kenangan bersama dan dokumentasi | Media asli/izin; penyimpanan |
@@ -278,3 +278,16 @@ Admin dapat mencatat peserta individu, presensi dan administrasi keuangan pada p
 | Username tanpa email lupa password | Bantuan reset dengan pemeriksaan; token sekali pakai, tanpa berbagi password | Simulasi pemulihan dan akses lama |
 
 Pengukuran tambahan untuk GOAL-01: median waktu dari pengajuan hingga keputusan bagi klaim yang diputus dalam minggu pilot; tampilkan jumlah dan usia klaim Menunggu terpisah agar klaim tertunda tidak tersembunyi dari metrik. Rasio penyelesaian = akun unik yang disetujui dalam tujuh hari sejak pengajuan pertama / akun unik yang pengajuan pertamanya masuk kohort minggu tersebut ×100%, dihitung setelah seluruh jendela tujuh hari selesai; denominator nol tidak berlaku. Baseline belum diukur, target belum ditetapkan; jendela tujuh hari adalah definisi observasi usulan, bukan SLA persetujuan. KPI-01 tetap mengukur RSVP mandiri, bukan persetujuan klaim. Pilot memakai data sintetis dahulu, lalu data anggota hanya setelah kesiapan operasional.
+
+
+## 19. Landing page sebagai pintu masuk komunitas — v2.11
+
+Sumber: permintaan pengguna 15 November 2026 dan [rencana v2.19 bagian 16](./00-implementation-plan.md#16-landing-page-komunitas--rencana-v219--paket-v211). FEAT-19 diperluas tanpa menggandakan halaman Beranda. PAIN-03 → GOAL-03: informasi komunitas/kegiatan perlu mudah ditemukan; kebutuhan penemuan pemain dan apresiasi mendukung GOAL-04/07. Dampak terhadap minat bergabung tetap hipotesis.
+
+Pengunjung dapat mengenal profil komunitas, membaca **Total pemain / Event selesai / Event aktif**, melihat event aktif serta top 3, menelusuri galeri dan mengenali sponsor, lalu memilih **Daftar pemain / Daftar event / Papan peringkat**. Ketiganya berarti membuka daftar informasi, bukan otomatis mendaftarkan diri. Hero Kick & Kumpul dan Gabung Main tetap mengarah ke sesi terdekat.
+
+Dependensi: profil resmi FEAT-01/02/24, identitas member FEAT-01, status kegiatan FEAT-03/20, media publik FEAT-22, sponsor FEAT-24 dan sumber peringkat FEAT-30. Tidak menduplikasi sumber konten atau menyediakan input angka statistik manual. Total pemain dihitung dari profil aktif unik, termasuk belum terhubung akun; event selesai/aktif memakai kegiatan publik. Cakupan ini disebutkan kepada pembaca agar total komunitas tidak disamakan dengan jumlah profil yang bersedia tampil publik.
+
+**Usulan basis top 3:** poin loyalitas tahunan, sejalan papan peringkat SCR-39 yang sudah ada. Dasar belum dipilih pengguna; bukan saldo reward atau rating performa privat. Aturan aktivasi/publikasi/seri yang belum disahkan tetap terbuka. Preview mengikuti versi, tahun dan audiens papan peringkat yang sama; tidak menciptakan pemenang tahunan dari posisi sementara.
+
+Tidak ada riset pasar atau KPI baru yang diklaim telah terbukti. Pilot yang sudah direncanakan dapat mengamati apakah pengunjung menemukan tiga tujuan navigasi dan memahami perbedaan event/laga serta pemain/akun; baseline dan target khusus landing page belum ditetapkan. Foto asli, izin tayang dan sponsor resmi tetap menunggu aset komunitas. Sponsorship berupa pengakuan pendukung yang dipublikasikan, bukan janji paket komersial baru.

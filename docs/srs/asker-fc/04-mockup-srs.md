@@ -1,8 +1,8 @@
 # Mockup SRS — Asker FC
 
-- Versi: 2.10 · Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
-- Upstream: [Details v2.10](./03-product-details.md), [PRD v2.10](./02-prd.md). Revisi akses member diotorisasi pengguna 15 November 2026.
+- Versi: 2.11 · Tanggal: 15 November 2026
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Upstream: [Details v2.11](./03-product-details.md), [PRD v2.11](./02-prd.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
 - Seluruh angka/nama pada contoh sintetis. Gambar referensi bukan prototipe atau bukti uji aksesibilitas; teks spesifikasi mengatur perilaku. Default domain usulan mengikuti Details, belum aturan klub yang disahkan.
 
 
@@ -62,14 +62,14 @@ Pesan validasi dan batas input mengikuti bagian 5 Product Details. Kembali/Batal
 
 ## 3. Inventaris final layar
 
-Inventaris dasar berikut memuat SCR-01–36; inventaris aktif v2.10 berjumlah 42 layar termasuk satu toko kondisional. SCR-37–40 tercantum setelah tabel dan SCR-41/42 pada bagian 13. Semua mempunyai spesifikasi teks; referensi gambar historis dijelaskan per revisi dan visual akses member baru ada pada bagian 13. ID lama tetap, fungsi baru memakai ID tambahan.
+Inventaris dasar berikut memuat SCR-01–36; inventaris aktif v2.11 tetap 42 layar termasuk satu toko kondisional. SCR-37–40 tercantum setelah tabel dan SCR-41/42 pada bagian 13. Landing page SCR-04 serta dampak layar tujuan mengikuti bagian 14; akses member mengikuti bagian 13. Semua mempunyai spesifikasi teks; referensi gambar historis dijelaskan per revisi. ID lama tetap.
 
 | ID | Tujuan/aktor | Fitur / flow / AC | Masuk → keluar | Viewport dan state representatif | Gambar |
 |---|---|---|---|---|---|
 | SCR-01 Masuk | Calon anggota/anggota | FEAT-01 / FLOW-01 / AC-01–04 | Tautan internal atau SCR-04 saat belum masuk → SCR-02, SCR-03, SCR-04 atau tujuan internal semula | Responsif; 390×844; form kosong | Sesuai manifest aktif v7; bila tidak tercantum, spesifikasi teks |
 | SCR-02 Buat akun | Calon anggota | FEAT-01 / FLOW-01 / AC-01–03 | SCR-01 atau penyelesaian Google → SCR-41; SCR-03 opsional; kembali SCR-01 | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
 | SCR-03 Pemulihan akun dan email opsional | Pemilik akun | FEAT-01 / FLOW-01 / AC-01,04 | SCR-01/02 atau tautan email → SCR-01 atau tujuan masuk semula | Responsif; 390×844; default terisi | Tidak; spesifikasi teks |
-| SCR-04 Beranda komunitas | Publik/anggota sesuai cakupan konten | FEAT-19, FLOW-13, AC-45–AC-47 | Tautan komunitas/nav Beranda → SCR-05/SCR-23/SCR-24 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
+| SCR-04 Landing page komunitas | Publik/anggota; ringkasan publik | FEAT-19/24, FLOW-13/35, AC-45–47/183–192 | Beranda → SCR-05/12/23/24/26/27/29/39/41 | 390×844 / 1440×900 dengan scroll; state per blok | [Papan v2.11](./mockups/landing-page-v2.11.png); spesifikasi bagian 14 |
 | SCR-05 Detail kegiatan dan RSVP | Publik pembaca sesi terbit; anggota peserta; pengelola scoped | FEAT-03, FEAT-04, FEAT-12, FEAT-20, FLOW-03, FLOW-04, FLOW-12, FLOW-13, AC-08–AC-15, AC-37–AC-38, AC-48–AC-50 | Tautan langsung/SCR-04/SCR-23 → SCR-06/SCR-07/SCR-09/SCR-27/SCR-28/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-06 Status pendaftaran individu | Anggota untuk diri sendiri; pengelola untuk tim yang ditugaskan | FEAT-04, FEAT-11, FLOW-04, FLOW-11, AC-12–AC-15, AC-33, AC-36 | SCR-05/undangan → SCR-05/SCR-07/SCR-20/SCR-33 | Responsif; default/empty/error/success | Lihat manifest; lainnya teks |
 | SCR-07 Tim dan roster | Anggota pembaca dan pengelola yang ditugaskan | FEAT-04, FEAT-05 / FLOW-04, FLOW-05 / AC-13–18 | SCR-05/06/11 → SCR-06/05/20; pengelola SCR-15/16 | Responsif; 390×844; contoh terisi | Sesuai manifest aktif v7; bila tidak tercantum, spesifikasi teks |
@@ -144,19 +144,19 @@ Inventaris sampai v2.9 berjumlah 40 layar; v2.10 menambah SCR-41/42 pada bagian 
 
 ### SCR-04 — Beranda komunitas
 
-**Konteks/izin:** Publik/anggota sesuai cakupan konten. FEAT-19, FLOW-13, AC-45–AC-47. Masuk/keluar: Tautan komunitas/nav Beranda → SCR-05/SCR-23/SCR-24. Hak terbaru diperiksa pada tiap aksi.
+**Spesifikasi aktif:** lihat [landing page v2.11 bagian 14](#14-landing-page-komunitas--v211). FEAT-19/24, FLOW-13/35, AC-45–47/183–192. Bagian ringkas ini merujuk spesifikasi lengkap tersebut; layout/gambar Beranda v3 kini historis.
 
-**Hierarki dan konten:** Logo/tema, hero foto aksi/placeholder, pesan Kick & Kumpul, sesi terdekat dan Gabung Main, ringkasan statistik sepanjang waktu, akses hasil/foto/iuran.
+**Hierarki dan konten:** Header → profil/hero → Total pemain, Event selesai, Event aktif → Daftar pemain, Daftar event, Papan peringkat → event aktif → top 3 → galeri → sponsorship → footer/nav mobile.
 
 **State khusus:** Tidak ada sesi memberi ajakan dan Lihat jadwal; konten draft tidak tampil dan angka belum tersedia tidak dibuat nol; tanpa foto memakai placeholder berlabel. Default/loading/selected/saving/empty/error/success/focus mengikuti bagian 2; status UI tidak mengubah status bisnis. Saat hasil simpan belum diketahui, Cek status mendahului retry.
 
-**Interaksi:** Gabung Main ke SCR-05, Jadwal ke SCR-23, Tim ke SCR-24; Kelola ke SCR-13 hanya jika berhak. Contoh 128 anggota/24 laga/86 gol bukan data riil. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
+**Interaksi:** Gabung Main ke SCR-05; Daftar pemain ke SCR-24; Daftar event ke SCR-23; Papan peringkat ke SCR-39. Galeri/sponsor ke SCR-26/27/29. Data contoh baru 128 pemain/24 event selesai/3 event aktif bukan data riil. Administrasi konten di SCR-35 sesuai delegasi; seluruh tujuan dan state mengikuti bagian 14.
 
 **Constraints/responsive:** Referensi 390×844 atau 1440×900, uji 360/390/430 px dan desktop. Form bertumpuk, toolbar membungkus; tabel menjadi kartu atau scroll di area berlabel, bukan halaman. Konten panjang dapat dibaca; ruang bawah mencegah CTA/nav sticky menutupi isi. Sidebar admin menjadi drawer; dialog hampir penuh di HP.
 
 **Aksesibilitas:** Label permanen, nama ikon, heading berurutan, urutan fokus sesuai hierarki, pesan tanpa warna saja dan target sentuh usulan ≥44 px. Fokus ke field salah pertama; dialog menahan fokus dan kembali ke pemicu saat tutup. Pemilih menggantikan drag wajib. Kedua tema mengikuti token bagian 1.
 
-**Referensi gambar:** Lihat manifest bagian 5; cakupan gambar terbaru dijelaskan pada bagian 11–13, layar lainnya tetap spesifikasi teks.
+**Referensi gambar:** [Landing page v2.11](./mockups/landing-page-v2.11.png); [prompt dan manifest](./mockups/landing-page-prompts-v2.11.json). SCR-04 v3 pada manifest lama hanya riwayat.
 
 ### SCR-05 — Detail kegiatan dan RSVP
 
@@ -684,7 +684,7 @@ Dua belas gambar aktif revisi v2.5 terdiri dari **11 referensi v3 hitam–gold d
 
 | Layar/tema | Target | Raster aktual | Gambar aktif | Inspeksi dan batas |
 |---|---|---|---|---|
-| SCR-04 / hitam–gold | 390x844 | 852×1846 | [scr-04-390x844-v3-black-gold.png](./mockups/scr-04-390x844-v3-black-gold.png) | Logo, hero menunggu foto, CTA Gabung Main, statistik contoh dan empat menu dipertahankan. |
+| SCR-04 / landing page v2.11 | 390×844 dan 1440×900, halaman scroll | Papan 1024×1536 | [landing-page-v2.11.png](./mockups/landing-page-v2.11.png) | Referensi aktif; [SCR-04 v3](./mockups/scr-04-390x844-v3-black-gold.png) hanya riwayat. Inspeksi dan batas pada bagian 14. |
 | SCR-23 / hitam–gold | 390x844 | 852×1846 | [scr-23-390x844-v3-black-gold.png](./mockups/scr-23-390x844-v3-black-gold.png) | Tanggal 14, dua agenda, kuota/gratis dan status belum buka terbaca; Jadwal aktif. |
 | SCR-05 / hitam–gold | 390x844 | 852×1846 | [scr-05-390x844-v3-black-gold.png](./mockups/scr-05-390x844-v3-black-gold.png) | Waktu/zona, peta skematis, iuran terpisah, opt-in tidak dicentang, CTA dan helper RSVP sesuai. Ikon Tim masih hijau kecil; implementasi memakai gold. |
 | SCR-24 / hitam–gold, Statistik Saya | 390x844 | 852×1846 | [scr-24-390x844-v6-spider-only.png](./mockups/scr-24-390x844-v6-spider-only.png) | Spider tanpa pemilih jenis grafik, sembilan sumbu dan legenda angka, overall 94,84, profil 66/56, ledger 50+16=66; data contoh dan privat. |
@@ -952,3 +952,65 @@ Hasil inspeksi final tercatat pada [Traceability bagian 13](./05-traceability.md
 
 
 Hasil inspeksi: papan member 1774×887 px memperlihatkan empat panel lengkap, register tanpa isi profil ulang, email opsional, checkbox belum dicentang/CTA nonaktif, klaim minimum dan Menunggu tanpa data privat. Papan Admin 1199×1312 px memperlihatkan dua panel lengkap, keanggotaan terpisah dari hubungan akun, masa berlaku/aksi kode, antrean dan catatan verifikasi dengan Setujui/Tolak. Keduanya bertanda Data contoh. Target viewport adalah acuan desain; rasio panel hasil generator tidak persis target dan keterbacaan/kontras responsif perlu diuji saat implementasi. Total referensi paket: 14 PNG baseline, satu papan profil/penghargaan dan dua papan akses member; 17 berkas PNG, dengan konteks versi masing-masing.
+
+
+## 14. Landing page komunitas — v2.11
+
+Sumber: [Details v2.11 bagian 17](./03-product-details.md#17-landing-page-komunitas--v211); FEAT-19/24, US-19/43, AC-45–47/183–192, FLOW-35. SCR-04 menggantikan layout Beranda lama; SCR-23/24/39/35 mendapat penyesuaian di bawah tanpa menambah ID layar.
+
+### SCR-04 — Spesifikasi landing page aktif
+
+**Konteks:** publik dan anggota melihat konten publik yang sama. Masuk tautan utama/nav Beranda; keluar SCR-05/12/23/24/26/27/29/39/41 sesuai aksi. Tidak memerlukan login untuk membaca profil komunitas, ringkasan yang dipublikasikan, album publik atau pesan peringkat belum aktif.
+
+**Hierarki atas ke bawah:**
+
+1. Header logo asli/nama klub, navigasi, tema, Masuk atau Profil/Klaim profil sesuai status. Skip link menuju konten utama.
+2. Hero/profil komunitas: Asker FC, Kick & Kumpul, deskripsi komunitas versi terbit, foto aksi asli atau bidang berlabel “Foto aksi anggota • menunggu unggahan”, CTA Gabung Main bila sesi layak ada, selain itu Lihat event.
+3. Tiga kartu **Total pemain / Event selesai / Event aktif**, helper cakupan dan waktu pembaruan berzona. Data visual sintetis: 128 / 24 / 3; 24 berarti event selesai, bukan laga. Label “Data contoh” wajib pada gambar.
+4. Navigasi cepat yang terlihat tanpa membuka menu Lainnya: **Daftar pemain / Daftar event / Papan peringkat**. Nama ini berarti membuka daftar, bukan form registrasi.
+5. **Event aktif**: maksimal tiga kartu usulan, nama/tanggal/zona/lokasi/status, Lihat event; tautan Lihat semua event. Pendaftaran dibuka/ditutup tampil terpisah dari Terbit/Berjalan.
+6. **Top 3 pemain**: basis “Poin loyalitas tahunan • usulan”, tahun, cakupan Peringkat publik, status Sementara/Final/Belum aktif/Dalam peninjauan, waktu pembaruan; tiga baris bernomor, avatar/inisial, nama tampilan dan poin. Hanya contoh desain menampilkan Pemain A/B/C dengan 120/100/80 poin dan “Simulasi setelah aktivasi”; aplikasi belum aktif tidak menampilkan angka tersebut. Footer “Bukan saldo reward” dan Lihat papan peringkat.
+7. **Galeri komunitas**: grid sampul album dengan judul/teks alternatif, Lihat galeri; tanpa foto, gunakan pesan kosong bukan foto sintetis yang menyerupai dokumentasi asli.
+8. **Sponsorship**: nama/logo sponsor aktif dalam urutan terbit; aset belum ada menampilkan “Sponsor belum diumumkan”. CTA Jadi sponsor → Kontak & Sponsor; tidak memakai merek fiktif.
+9. Footer nama komunitas, kontak publik jika tersedia dan tautan kembali ke atas. Mobile memakai nav tetap Beranda/Jadwal/Tim/Lainnya dengan ruang bawah; semua section tetap scroll vertikal.
+
+**Responsive:** desktop lebar acuan 1440 px memakai hero dua kolom, statistik/navigasi tiga kolom, event/top 3 berdampingan, galeri grid. Mobile acuan 390 px memakai satu kolom; tiga statistik dapat sejajar hanya bila label/angka tetap muat, selain itu membungkus. Navigasi cepat bertumpuk, top 3 daftar vertikal, galeri dua kolom atau satu bila judul panjang. Target viewport 390×844 dan 1440×900, konten memanjang ke bawah; jangan mengecilkan seluruh halaman agar muat satu layar. Periksa 360/390/430 px saat implementasi. Header/nav sticky tidak menutup isi/fokus; tanpa scroll horizontal halaman atau carousel otomatis.
+
+| Aksi | Kondisi/respons | Tujuan dan pemulihan |
+|---|---|---|
+| Daftar pemain / Total pemain | Buka tab Pemain publik; helper total anggota berbeda dari jumlah profil publik | SCR-24; Kembali memulihkan scroll |
+| Daftar event / angka event | Semua event / filter Selesai atau Aktif sesuai pemicu | SCR-23; filter terlihat dan dapat direset |
+| Papan peringkat / Lihat papan peringkat | Tahun/basis/cakupan sama dengan preview; state belum aktif tetap terbaca publik | SCR-39; bukan SCR-11 klasemen tim |
+| Gabung Main / kartu event | Buka sesi sesuai konteks, tanpa daftar otomatis | SCR-05; login/klaim bila RSVP memerlukan |
+| Nama top 3 | Hanya tautkan jika profil publik tersedia | SCR-12 bagian publik; statistik privat tidak terbuka |
+| Sampul album / Lihat galeri | Periksa publikasi terbaru | SCR-27 / SCR-26; konten ditarik memberi Kembali |
+| Jadi sponsor | Buka informasi kontak resmi, tanpa pesan otomatis | SCR-29; kontak belum tersedia memberi alasan |
+| Klaim profil/status | Akun belum terhubung | SCR-41; tidak mengubah blok publik menjadi data pribadi |
+| Kelola konten | Hanya delegasi komunitas | SCR-35; jangan tampil input manual angka/top 3 |
+
+**State:** skeleton per blok; nol hanya hasil valid; kosong/Belum aktif/Belum dipublikasikan/error berbeda. Seri menggunakan peringkat sama dan pemberitahuan peserta seri tambahan jika melampaui tiga kartu. Kegagalan satu blok tidak memblokir navigasi lainnya. Retry hanya memuat bagian itu; fokus tetap pada pemicu dan hasil diumumkan. Sponsor tanpa URL bukan tombol disabled palsu; gambar gagal tetap menyajikan nama/alt. Konten ditarik disembunyikan pada muat berikutnya termasuk akses berkas.
+
+**Aksesibilitas:** satu h1, h2 per section, daftar peringkat semantik dengan angka/poin tertulis; urutan keyboard mengikuti hierarki, target sentuh usulan ≥44 px, fokus kontras, alt gambar informatif dan logo dekoratif tidak dibaca ganda. Tautan eksternal diberi penjelasan. Tidak memakai podium berurutan 2–1–3 yang mengacaukan urutan baca. Tema terang mengikuti token yang sama dan diuji terpisah. Tidak ada modal baru pada landing page.
+
+### Dampak layar tujuan dan administrasi
+
+| Layar | Perubahan aktif |
+|---|---|
+| SCR-23 | Titik masuk baru tiga statistik/navigasi/event preview. Filter Aktif = Terbit/Berjalan; Selesai = Selesai; default Daftar event mencakup seluruh kegiatan publik dengan filter terlihat. Publik tidak melihat draft/event privat |
+| SCR-24 | Daftar pemain membuka tab Pemain publik; hitungan hasil daftar mengikuti profil terbit, helper menjelaskan Total pemain di Beranda adalah agregat member aktif komunitas |
+| SCR-39 | Masuk dari SCR-04, tahun dan basis dipertahankan. Mode publik hanya cohort berizin dan label Peringkat publik; tanpa kartu poin diri. Jika mode anggota berbeda, label cakupan berbeda secara eksplisit. Seri tampil lengkap; kembali ke landing page menjaga scroll |
+| SCR-12 | Profil publik dari top 3 hanya identitas berizin; tidak membuka Spider/ledger/penalti privat |
+| SCR-26/27/29 | Tambah asal SCR-04 untuk kembali; publikasi diperiksa ulang saat buka |
+| SCR-35 | Profil klub/sponsor yang sudah ada menjadi satu sumber landing page. Pratinjau publik menunjukkan blok belum tersedia dengan benar; angka/top 3 read-only dari sistem. Simpan draft/Terbitkan, konflik/timeout/batal mengikuti FLOW-19/35 |
+
+### Referensi visual dan produksi
+
+Satu PNG menggantikan referensi aktif SCR-04 v3; gambar v3 tetap riwayat. Papan memuat desktop dan mobile memanjang, data sintetis, top 3 sebagai simulasi setelah aktivasi; state produksi belum aktif tetap ditentukan teks. Prompt, ukuran asli, inspeksi serta batas gambar dicatat setelah produksi. Tidak menambah foto dokumentasi anggota atau sponsor fiktif.
+
+Inventaris v2.11 tetap 42 layar, termasuk satu toko kondisional. Gambar adalah referensi desain, bukan aplikasi/prototipe klik atau bukti uji aksesibilitas/responsif.
+
+![Landing page Asker FC — desktop dan mobile, data contoh](./mockups/landing-page-v2.11.png)
+
+**Hasil inspeksi:** PNG asli 1024×1536 memuat delapan kelompok konten yang diminta, tiga navigasi cepat terbaca, statistik berlabel benar dan top 3 berurutan 1/2/3 dengan inisial serta penanda simulasi setelah aktivasi. Galeri/sponsorship memakai state belum tersedia. [Prompt dan manifest produksi](./mockups/landing-page-prompts-v2.11.json) menyimpan instruksi aktual, hash dan batas pemeriksaan. Dibuat melalui built-in imagegen; tidak memakai CLI/API alternatif.
+
+**Batas gambar:** papan gabungan tidak mewakili viewport pixel-perfect. Mobile memadatkan hero tanpa bidang foto terpisah/footer teks dan generator menambahkan titik pagination dekoratif galeri; titik tersebut bukan persyaratan carousel, implementasi mengikuti grid/empty state teks. Lokasi kartu event kedua tidak tergambar, tetapi wajib tampil sesuai spesifikasi. Wordmark hanya untuk referensi; implementasi memakai logo asli. State gagal/seri/belum aktif dan tema terang tetap dijelaskan teks. Referensi aktif SCR-04 v3 diganti satu papan ini, sedangkan berkas lama dipertahankan sebagai histori.

@@ -1,8 +1,8 @@
 # Product Requirements Document — Asker FC
 
-- Versi: 2.10 · Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
-- Upstream: [Product Planning v2.10](./01-product-planning.md), [Implementation Plan v2.18](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
+- Versi: 2.11 · Tanggal: 15 November 2026
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Upstream: [Product Planning v2.11](./01-product-planning.md), [Implementation Plan v2.19](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
 - Asumsi relevan: satu komunitas, peserta 18+, 100–500 anggota, koneksi internet, proses saat ini belum divalidasi lapangan.
 
 
@@ -214,12 +214,12 @@ Tidak ada klaim riset pengguna, performa atau keamanan yang telah lulus. Keputus
 
 Pemetaan fase ini mengikuti Planning v2.5; US-19–US-26 adalah MVP, US-27 opsional dan US-28 kini MVP penilaian sederhana. Rincian default di Details berlabel usulan untuk diuji, bukan aturan klub yang sudah disahkan.
 
-### FEAT-19 — Beranda komunitas
+### FEAT-19 — Beranda / landing page komunitas
 
-**US-19 → FEAT-19:** As a visitor, I want to discover the next session and the community spirit so that I can decide to join.
+**US-19 → FEAT-19:** As a visitor, I want to see the community profile, activity summary, top players, gallery and sponsors so that I can discover the club and quickly explore players, events and rankings.
 
-- **AC-45 → US-19:** Given halaman publik dibuka, when Beranda dimuat, then logo, pesan Kick & Kumpul, jadwal terdekat yang diterbitkan dan CTA Gabung Main terlihat; konten draft tidak ditampilkan.
-- **AC-46 → US-19:** Given statistik sah tersedia, when ringkasan ditampilkan, then anggota aktif, laga final nonbatal dan gol bermain dihitung dengan label cakupan; hasil administratif tidak menambah gol bermain.
+- **AC-45 → US-19:** Given halaman publik dibuka, when Beranda dimuat, then profil komunitas yang diterbitkan (logo, nama, deskripsi, pesan Kick & Kumpul), statistik, event aktif, top 3, galeri, sponsorship dan navigasi Daftar pemain / Daftar event / Papan peringkat tersedia sesuai state masing-masing; konten draft tidak ditampilkan dan jadwal terdekat tetap dapat dibuka.
+- **AC-46 → US-19:** Given data sah tersedia, when statistik Beranda dimuat, then Total pemain menghitung ID member unik berkeanggotaan Aktif tanpa mensyaratkan akun, Event selesai menghitung kegiatan publik Selesai, dan Event aktif menghitung kegiatan publik Terbit atau Berjalan; tampilkan cakupan/waktu pembaruan, jangan menghitung laga sebagai event atau data gagal sebagai nol.
 - **AC-47 → US-19:** Given foto aksi asli belum tersedia atau belum diizinkan, when hero dibuka, then area foto berlabel belum tersedia tanpa mengaku menampilkan dokumentasi anggota; tidak ada sesi membuka state kosong yang jelas.
 
 ### FEAT-20 — Kalender, lokasi dan RSVP
@@ -517,3 +517,28 @@ As an account owner, I want verified recovery and controlled account relinking s
 NFR-02 mencakup kode klaim/token reset dan catatan verifikasi; nilai rahasia tidak dicatat pada audit umum. NFR-07 mencakup pembuatan profil, penerbitan/pencabutan kode, pengajuan/putusan, bantuan administrasi, pemulihan dan pelepasan tautan. NFR-08 mencakup semua aksi tersebut. Tidak ada persetujuan klaim massal, pencarian publik berdasarkan kontak, impor/merge massal atau kanal notifikasi baru dalam revisi ini.
 
 Sebelum produksi: pemilik antrean, prosedur verifikasi dan pemulihan, masa berlaku/rate limit kode serta kanal penyerahan reset ditetapkan; parameter domain lama tetap mengikuti keputusan yang belum ditutup. Batas teknis numerik pada Details adalah usulan konfigurasi, bukan keputusan operasional final. Inventaris aktif: 30 fitur, 42 user story, 182 AC; ID historis tidak digunakan ulang.
+
+
+## 18. Landing page komunitas — v2.11
+
+Sumber: [Planning v2.11 bagian 19](./01-product-planning.md#19-landing-page-sebagai-pintu-masuk-komunitas--v211). FEAT-19 diperluas dengan dependensi FEAT-01/03/20/22/24/30, GOAL-03/04/07. AC-45–47 direvisi langsung; kebutuhan berikut melengkapi US-19.
+
+- **AC-183 → US-19:** Given kegiatan publik Terbit/Berjalan tersedia, when blok Event aktif dimuat, then tampil nama, tanggal/zona, lokasi, status dan tautan detail; kegiatan Selesai/Dibatalkan/Draft tidak masuk, status Aktif tidak berarti pendaftaran masih terbuka.
+- **AC-184 → US-19:** Given basis tahunan dan publikasi sudah disahkan, when top 3 dimuat, then nama tampilan/avatar berizin, peringkat, poin, tahun, basis, status serta waktu pembaruan sama dengan papan peringkat pada cakupan/versi yang sama; Admin tidak memilih nama atau mengisi poin manual.
+- **AC-185 → US-19:** Given peserta layak kurang dari tiga, seri, atau publikasi belum tersedia, when preview dibuat, then tidak mengisi slot dengan pemain fiktif, seri tetap diberi peringkat sama, dan aturan pemotongan preview tidak mengubah hasil; aturan belum aktif, kosong dan gagal muat memiliki pesan berbeda.
+- **AC-186 → US-19:** Given album/media publik tersedia, when galeri landing page dibuka, then hanya thumbnail berizin dengan judul/teks alternatif dan tautan album tampil; penarikan publikasi mencegah akses berikutnya termasuk berkas, dan ketiadaan foto tidak diganti foto anggota sintetis.
+- **AC-187 → US-19:** Given sponsor aktif diterbitkan, when sponsorship ditampilkan, then nama/logo berizin mengikuti urutan publikasi, tautan hanya tersedia jika valid; sponsor kosong/nonaktif tidak diisi logo rekaan dan aksi Hubungi Admin mengikuti kontak resmi yang tersedia.
+- **AC-188 → US-19:** Given landing page terbuka, when navigasi cepat dipilih, then Daftar pemain membuka direktori pemain, Daftar event membuka daftar kegiatan dan Papan peringkat membuka peringkat pemain dengan konteks tahun/basis yang sama; tidak menjalankan RSVP, membuka klasemen tim, atau meminta login untuk konten yang sudah publik.
+- **AC-189 → US-19:** Given salah satu blok gagal dimuat atau izin ditarik, when halaman diperbarui, then blok lain tetap dapat digunakan, blok gagal menawarkan Coba lagi tanpa nilai nol palsu, dan konten yang tidak lagi publik disembunyikan; akun belum terhubung tetap hanya memperoleh informasi publik.
+- **AC-190 → US-19:** Given layar sempit atau pengguna memakai keyboard, when menelusuri landing page, then seluruh bagian dan navigasi dapat dicapai dengan urutan logis tanpa konten tertutup navigasi tetap; status/angka dapat dibaca tanpa bergantung warna, foto atau hover.
+
+### US-43 → FEAT-19/24 — Publikasi konten landing page
+
+As an authorized community administrator, I want the landing page to reflect approved club content and calculated summaries so that visitors receive consistent information without duplicated editing.
+
+- **AC-191 → US-43:** Given petugas memiliki delegasi komunitas, when profil/sponsor direvisi dan diterbitkan dengan pratinjau, then landing page memakai versi terbit dan menyimpan audit; draft tidak mengubah tampilan publik, pembatalan tidak menyimpan dan konflik versi meminta muat ulang.
+- **AC-192 → US-43:** Given petugas tanpa delegasi atau upaya mengedit angka/top 3 langsung, when tindakan dicoba, then ditolak tanpa perubahan; koreksi statistik, media dan peringkat hanya melalui sumber berwenang masing-masing, timeout diperiksa statusnya sebelum pengulangan publikasi.
+
+**Batas dan asumsi:** basis poin loyalitas tahunan masih usulan, mengikuti FEAT-30; tidak mengesahkan parameter/izin publik yang belum diputuskan. Total pemain adalah agregat member aktif seluruh komunitas yang ditayangkan tanpa data pribadi; daftar publik hanya profil yang diizinkan. Sebelum izin agregat disahkan, tampil Belum dipublikasikan. Event selesai sepanjang waktu dan event aktif saat ini hanya kegiatan publik. Foto/logo sponsor asli belum disediakan. Tidak mengubah rating privat atau alur klaim.
+
+Inventaris v2.11: 30 ID fitur, 43 user story, 192 AC; termasuk ID historis, tanpa penggunaan ulang. Tidak ada layar tambahan.

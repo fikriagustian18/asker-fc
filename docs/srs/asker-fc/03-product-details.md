@@ -1,8 +1,8 @@
 # Product Details — Asker FC
 
-- Versi: 2.10 · Tanggal: 15 November 2026
-- Status: selesai — revisi akses member diselaraskan sampai Mockup SRS v2.10, dua PNG diproduksi dan diperiksa; bukan implementasi aplikasi. Keputusan operasional dan parameter loyalitas/tahunan yang belum disahkan tetap terbuka.
-- Upstream: [PRD v2.10](./02-prd.md), [Product Planning v2.10](./01-product-planning.md), [rencana v2.18](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
+- Versi: 2.11 · Tanggal: 15 November 2026
+- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Upstream: [PRD v2.11](./02-prd.md), [Product Planning v2.11](./01-product-planning.md), [rencana v2.19](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
 - Batas: perilaku pengguna dan aturan domain; tidak merancang API, skema database atau kode.
 - Asumsi: komunitas tunggal, pengguna 18+, satu mode pendaftaran per kegiatan, koneksi internet. Nilai batas formulir di bawah adalah **usulan spesifikasi**, bukan aturan klub yang sudah ada.
 
@@ -315,9 +315,9 @@ Pemilihan yang sedang terbuka memakai snapshot kandidat/pemilih yang disahkan sa
 FEAT-19, FEAT-20 · US-19, US-20 · AC-45–AC-50. Aktor publik/anggota. Prasyarat konten diterbitkan untuk audiens yang sesuai; hasil sesi ditemukan dan konteks RSVP dipertahankan.
 
 1. Tautan komunitas membuka SCR-04, tautan sesi langsung membuka SCR-05. Periksa izin baca sebelum menampilkan isi; sesi tidak ada/tidak boleh dibaca memberikan penjelasan netral dan kembali ke SCR-23.
-2. SCR-04 menampilkan logo, hero foto aksi asli/placeholder berlabel, CTA Gabung Main, sesi terdekat yang belum batal dan angka ringkasan. Anggota aktif tidak memasukkan akun tamu; pertandingan/gol berasal hasil final nonbatal, gol bermain mengecualikan hasil administratif. Cakupan ringkasan usulan sepanjang waktu diberi label.
+2. SCR-04 adalah landing page dengan profil komunitas, Total pemain, Event selesai, Event aktif, preview event aktif/top 3/galeri/sponsor dan navigasi cepat. Definisi hitungan, izin, urutan serta pemulihan mengikuti FLOW-35 pada bagian 17; ringkasan pertandingan/gol sebelumnya digantikan statistik event di Beranda saja.
 3. SCR-23 menampilkan kalender desktop atau agenda HP; filter tanggal/status mempertahankan konteks. Pilih sesi membuka SCR-05 dengan alamat, pin/peta jika tersedia, petunjuk arah, kuota/biaya dan zona eksplisit. Provider peta belum ditetapkan; tanpa peta alamat/tautan arah tetap tersedia.
-4. Pilih Gabung Main: bila perlu login, SCR-01 lalu kembali SCR-05. Jika memenuhi prasyarat, satu aksi membuat RSVP dan menampilkan status di SCR-05; tidak memaksa konfirmasi kedua di SCR-06. Mode antartim ke SCR-07 melalui aturan FLOW-04.
+4. Pilih Gabung Main di Beranda membuka SCR-05. Untuk RSVP perlu akun Aktif terhubung dan anggota layak; SCR-01/41 bila diperlukan, lalu kembali ke SCR-05 tanpa RSVP otomatis. Aksi konfirmasi mengikuti FLOW-04; tidak memaksa konfirmasi kedua di SCR-06 dan tidak mengaktifkan alur antartim historis.
 5. Setelah terdaftar, tunjukkan jadwal/tim dan pilihan pengingat SCR-33. Jangan menganggap RSVP sebagai opt-in. Setelah main, detail sesi menautkan SCR-09/SCR-11, album SCR-27 dan Kas & Iuran SCR-28. Foto/hasil belum tersedia tidak mengunci kas.
 6. Tidak ada sesi: “Belum ada laga. Saatnya ajak teman main!”; filter kosong menawarkan reset; error muat mempertahankan filter dan Coba lagi. Publik tidak melihat daftar peserta privat walau sesi publik.
 
@@ -909,3 +909,62 @@ Seluruh batas angka di tabel adalah usulan konfigurasi yang harus disahkan sebel
 Audit mencatat ID member/akun/permohonan, aksi, pelaku, waktu, dasar/alasan, versi dan hubungan sebelum/sesudah; kode/token/password tidak dicatat. Hak melihat catatan verifikasi dan kontak dibatasi delegasi, bukan seluruh petugas event. Koreksi status keanggotaan historis yang memengaruhi kelayakan poin memakai alur koreksi sumber, bukan mengubah saldo langsung. Layar SCR-05/15/19/20/28/31/37/39 menggunakan profil yang sama sebelum/sesudah klaim; SCR-25 memastikan keunikan suara pada ID member. Perolehan poin dan statistik tetap mengikuti rumus lama.
 
 Inventaris aktif: 34 flow, 29 state; STATE-05/06 dan FLOW-21 dipertahankan sebagai referensi historis nonaktif sesuai v2.9, tidak digunakan untuk mengaktifkan kembali tim tamu. Skenario konkurensi, keamanan token dan otorisasi adalah persyaratan uji implementasi, bukan hasil uji aplikasi.
+
+
+## 17. Landing page komunitas — v2.11
+
+Sumber: [PRD v2.11 bagian 18](./02-prd.md#18-landing-page-komunitas--v211). FEAT-19/24; US-19/43; AC-45–47/183–192. Aktor pembaca publik/anggota serta delegasi publikasi komunitas. SCR-04 menjadi landing page, bukan halaman baru terpisah. Seluruh pembaca mendapat ringkasan publik yang sama; login tidak mencampur event privat ke angka publik.
+
+### 17.1. Sumber dan definisi tampilan
+
+Definisi berikut adalah baseline rancangan; persetujuan publikasi agregat dan parameter tahunan harus ditetapkan sebelum produksi.
+
+| Bagian | Sumber dan aturan | Label/cakupan dan tujuan |
+|---|---|---|
+| Profil komunitas | Versi terbit nama, deskripsi, logo/foto berizin dari SCR-35; tidak memakai draft | Asker FC, Kick & Kumpul; tanpa alamat/tahun berdiri rekaan |
+| Total pemain | Jumlah ID member unik dengan STATE-29 Aktif saat pembacaan; termasuk profil belum terhubung akun, kecualikan Belum lengkap/Nonaktif dan tamu historis | Total pemain; helper Anggota aktif komunitas; izin agregat terpisah dari izin identitas publik; SCR-24 hanya profil publik sehingga jumlah kartu dapat lebih sedikit |
+| Event selesai | Jumlah kegiatan unik STATE-02 Selesai yang cakupan publikasinya publik; sepanjang waktu | Event selesai • publik, sepanjang waktu; bukan jumlah laga; tautan SCR-23 filter Selesai |
+| Event aktif | Kegiatan unik publik STATE-02 Terbit atau Berjalan saat pembacaan | Event aktif • terbit dan berjalan; tidak bergantung status pembayaran/kuota/periode daftar; tautan SCR-23 filter Aktif |
+| Preview event | Usulan maksimal 3: Berjalan lebih dulu, lalu Terbit menurut waktu mulai terdekat; urutan seri ID stabil | Nama, tanggal/zona, lokasi, status; Terbit yang tanggalnya lewat tetap Terbit sampai status sumber dikoreksi, bukan otomatis Selesai |
+| Top 3 | Hasil hitung FEAT-30/FLOW-30, tahun komunitas berjalan; basis usulan poin loyalitas tahunan | Basis/tahun/periode/zona, status dan waktu pembaruan; bukan saldo dapat ditukar atau overall statistik; SCR-39 dengan konteks sama |
+| Galeri | Usulan 4 sampul album publik terbaru berdasarkan waktu publikasi, urutan seri ID stabil; media harus juga publik dan berizin | Judul/teks alternatif; SCR-27 untuk album dan SCR-26 untuk semua galeri |
+| Sponsorship | Sponsor aktif/terbit dari SCR-35 menurut urutan tersimpan | Nama/logo/alt dan tautan HTTPS opsional; SCR-29 untuk kontak lengkap |
+
+Angka ringkasan tidak dapat diketik Admin. Tampilkan waktu pembaruan berzona; angka pada satu kelompok memakai satu pembacaan konsisten. Nol hanya setelah pembacaan berhasil dan memang tidak ada objek yang memenuhi. Gagal/izin belum disahkan memakai tanda — dan pesan, bukan nol. Penarikan publikasi menghapus event/media/sponsor dari hasil publik pada pembacaan berikutnya dan akses langsung diperiksa ulang.
+
+**Top 3 dan privasi:** gunakan cohort publik yang sama di preview dan SCR-39 mode publik: hanya peserta layak yang identitas serta poin tahunannya boleh dipublikasikan. Hitung/urutkan berdasarkan sumber sah dengan label **Peringkat publik**; jangan mengklaim ranking seluruh anggota ketika sebagian privat. Peringkat komunitas terbatas, jika tersedia bagi anggota, harus berlabel cakupan berbeda dan tidak mengganti preview publik saat login. Publik hanya mendapat nama tampilan, avatar berizin, posisi peringkat, poin agregat tahunan dan status; tidak mendapat kategori rating, ledger, penalti, kontak atau iuran. Penerbitan preview tidak menetapkan penghargaan final.
+
+**Aturan seri preview (usulan):** urut poin penuh menurun, angka sama mendapat peringkat kompetisi sama (1, 1, 3; atau 1, 2, 2). Maksimal tiga kartu pemain. Nama tampilan lalu ID internal hanya menstabilkan urutan kartu seri, bukan pemecah seri prestasi; ID internal tidak dipaparkan. Bila seri melewati kartu ketiga, tulis “Ada pemain lain dengan poin sama — lihat papan peringkat”. Daftar penuh memuat seluruh peserta seri; aturan juara tahunan tetap FEAT-30. Kurang dari tiga hanya tampil yang ada; tanpa sumber sah tampil kosong. Belum disahkan → Belum aktif; aktif tetapi belum boleh publik → Belum dipublikasikan; koreksi sumber mengikuti versi terbaru dan status Dalam peninjauan. Snapshot lama tidak disebut Final bila sedang dikoreksi.
+
+### FLOW-35 — Jelajah landing page dan sinkronisasi publikasi
+
+FEAT-19/24; US-19/43; AC-45–47/183–192. Titik masuk tautan komunitas/nav Beranda → SCR-04. Tidak membuat status bisnis baru; memakai STATE-02, STATE-14/17/26/29 dan state UI bersama.
+
+1. Muat profil terbit dan setiap blok publik. Tampilkan skeleton per bagian; blok yang siap dapat dipakai tanpa menunggu galeri. Tidak mengambil data privat untuk sekadar menyembunyikannya di tampilan.
+2. Sajikan profil/hero, tiga statistik, navigasi cepat, event aktif, top 3, galeri dan sponsorship. Foto belum ada menggunakan placeholder berlabel; header akun belum terhubung menawarkan Klaim profil/status SCR-41 tanpa data pribadi.
+3. Daftar pemain → SCR-24 tab Pemain publik, Daftar event → SCR-23 tanpa filter tanggal yang menyembunyikan event, Papan peringkat → SCR-39 tahun/basis/cakupan publik yang sama. Kartu angka event membuka filter status terkait, Total pemain membuka daftar publik dengan helper perbedaan cakupan.
+4. Event → SCR-05. Gabung Main memilih kegiatan terdekat yang periode daftarnya Terbuka dan belum mulai; bila tidak ada, ubah CTA menjadi Lihat event menuju SCR-23. Di detail, RSVP memeriksa ulang kuota/izin/klaim melalui FLOW-04/13. Batal/login/claim tidak menjalankan RSVP otomatis.
+5. Pemain top 3 → bagian profil publik SCR-12 bila diizinkan; tanpa profil publik yang dapat dibuka, nama hanya teks. Lihat papan peringkat → SCR-39, termasuk saat Belum aktif agar alasan tersedia tanpa login untuk pesan publik. Foto → SCR-27; Lihat galeri → SCR-26.
+6. Logo sponsor bertaut membuka tujuan HTTPS berlabel tautan eksternal hanya setelah aksi; logo tanpa URL hanya informasi. Jadi sponsor/Hubungi Admin → SCR-29, tidak otomatis mengirim pesan. Kontak belum tersedia diberi status dan tidak membuat tombol WhatsApp aktif palsu.
+7. Kembali mempertahankan posisi scroll/filter/tahun selama navigasi sesi, tetapi periksa ulang akses sebelum memulihkan konten. Logout/sesi habis tidak menghilangkan halaman publik; tidak mempertahankan data anggota privat.
+8. Petugas berdelegasi mengubah profil/sponsor pada SCR-35 mengikuti FLOW-19: edit → Simpan draft → Pratinjau → Terbitkan. Pratinjau dibatasi petugas. Batal tidak menerbitkan, konflik meminta versi terbaru, timeout meminta Cek status. Catat versi/pelaku/waktu/alasan sesuai audit; statistik dihitung ulang dari sumber, bukan ditulis di form.
+9. Perubahan keanggotaan/kegiatan, publikasi media/sponsor atau koreksi peringkat memperbarui bagian terkait pada muat berikutnya. Tidak ada klaim pembaruan real-time atau SLA baru. Hak petugas event saja tidak memberi izin profil komunitas maupun sponsor.
+
+### 17.2. Validasi, kegagalan dan pemulihan
+
+| Kondisi/field | Pemeriksaan | Pesan dan pemulihan | AC |
+|---|---|---|---|
+| Profil/logo/foto | Nama/deskripsi versi terbit; aset sesuai izin dan aturan file yang ada | Foto belum tersedia; logo gagal memakai nama klub; petugas memperbaiki sumber SCR-35 | AC-45/47/191 |
+| URL sponsor | Opsional; jika diisi wajib HTTPS valid; skema skrip/tautan tidak valid ditolak saat simpan/publikasi | Periksa tautan sponsor; nama/logo dapat tayang tanpa URL | AC-187/191 |
+| Tidak ada event aktif | Hasil baca sah nol; jangan memakai event batal sebagai pengganti | Belum ada event aktif; Lihat semua event | AC-183 |
+| Peringkat belum disahkan/terbit | Periksa program, basis, periode dan izin publikasi sebelum identitas/poin | Papan peringkat belum aktif / belum dipublikasikan; tanpa kartu contoh pada aplikasi | AC-184/185 |
+| Basis/tahun/versi berubah saat muat | Respons lama tidak menimpa konteks terbaru; preview dan tujuan memakai konteks sama | Memuat peringkat terbaru; gagal menawarkan Coba lagi | AC-184/189 |
+| Gagal satu blok/koneksi | Tidak mengganti angka sah dengan nol; jangan tampil snapshot yang aksesnya dicabut | Bagian ini belum dapat dimuat. Coba lagi; blok lain tetap aktif | AC-189 |
+| Konten ditarik setelah klik | Periksa kembali tujuan/berkas; jangan tampil identitas/caption privat | Konten tidak tersedia; Kembali ke Beranda | AC-186/189 |
+| Sponsor/galeri kosong | Tidak membuat logo/foto palsu | Sponsor belum diumumkan / Foto kegiatan belum tersedia | AC-186/187 |
+| Tanpa delegasi/ubah angka manual | Tolak tindakan dan pertahankan sumber | Anda tidak memiliki akses / Nilai dihitung dari data sumber | AC-192 |
+| Publikasi bersamaan/timeout | Versi/hasil operasi diperiksa sebelum retry | Muat versi terbaru / Cek status; tanpa versi publik ganda | AC-191/192 |
+
+Notifikasi: **tidak diperlukan** untuk kunjungan/perubahan ringkasan; cukup loading/error/status publikasi di layar. Publikasi sukses memberi umpan balik kepada petugas dan audit, bukan pesan WhatsApp/email baru. Aksesibilitas mengikuti NFR-03/04; rincian keyboard/responsif pada SCR-04.
+
+Inventaris v2.11: 35 flow, 29 state; status historis tetap nonaktif sesuai revisi terdahulu.

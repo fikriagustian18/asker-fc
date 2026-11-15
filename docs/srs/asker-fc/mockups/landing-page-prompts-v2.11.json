@@ -1,0 +1,27 @@
+{
+  "version": "2.11",
+  "date": "2026-11-15",
+  "generator": "built-in imagegen",
+  "status": "generated-and-visually-inspected",
+  "images": [
+    {
+      "file": "landing-page-v2.11.png",
+      "screens": [
+        "SCR-04"
+      ],
+      "target_panels": [
+        "1440x900 viewport; full scrolling page",
+        "390x844 viewport; full scrolling page"
+      ],
+      "dimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "sha256": "7555a48fd0841af4dd33c5a213f0973455a4caf1ef54b8cd29376655852f450e",
+      "prompt": "Use case: ui-mockup. Create one polished high-fidelity UI presentation board for Asker FC community LANDING PAGE, Indonesian language. A static SRS reference, NOT a coded site. Show two complete long scrolling page layouts side-by-side: desktop wide page on the left (roughly 70% board width), mobile narrow page on the right (30%). Both extend vertically to show every section; no device frames. Generous readable typography. Use black #09090B background, charcoal #18181B cards, gold #E4B83F accents, white text, Poppins-like bold headings. Premium friendly football community, restrained fine dividers and rounded cards. Board label at top 'SCR-04 • Landing page • Data contoh'. Use text wordmark 'ASKER FC', no invented crest.\nBoth layouts must contain, top to bottom:\n1 Header ASKER FC, Beranda, Jadwal, Tim, Masuk (mobile compact header).\n2 Hero 'Kick & Kumpul' headline, 'Main bola, ketemu teman, kumpul bareng Asker FC.' and small 'Profil komunitas' label. Gold CTA 'Gabung Main'. Right of desktop hero: tasteful neutral outlined football-field placeholder with explicit caption 'Foto aksi anggota • menunggu unggahan'. No fabricated photography.\n3 Three equal statistic cards with numbers '128' / '24' / '3' and EXACT labels 'Total pemain' / 'Event selesai' / 'Event aktif'. Supporting small 'Anggota aktif' / 'Publik • sepanjang waktu' / 'Terbit & berjalan'. Small timestamp 'Data contoh • 15 Nov 2026, 10.00 WIB'.\n4 Very visible three quick navigation buttons labeled exactly 'Daftar pemain', 'Daftar event', 'Papan peringkat'. Mobile stack these in rows.\n5 'Event aktif' section: compact synthetic cards 'Kick & Kumpul Minggu' '22 Nov 2026 • 08.00 WIB' 'Lapangan contoh' 'Terbit'; secondary 'Fun Football Sore' '29 Nov 2026 • 16.00 WIB' 'Terbit'. 'Lihat semua event' link. On desktop pair this section alongside top 3.\n6 'Top 3 pemain' section. Above list 'Poin loyalitas tahunan • usulan', '2026 • Peringkat publik • Sementara'. Very explicit small badge 'Simulasi setelah aktivasi'. Three rows in order: '1 Pemain A 120 poin'; '2 Pemain B 100 poin'; '3 Pemain C 80 poin'. Initial avatars A B C only. No photos. Helper 'Bukan saldo reward' and 'Lihat papan peringkat' link. This is simulated design data, never final winners. Mobile stacks below events.\n7 'Galeri komunitas' with elegant empty photo placeholders, captions 'Foto kegiatan belum tersedia' and 'Lihat galeri'. DO NOT create photos of real or fictional players.\n8 'Sponsorship' with spacious calm bordered empty state 'Sponsor belum diumumkan', CTA 'Jadi sponsor'. No fictional brands or sponsor logos.\n9 Footer 'Asker FC • Kick & Kumpul'; mobile bottom navigation 'Beranda | Jadwal | Tim | Lainnya'.\nFull-page composition: do not omit gallery or sponsorship, do not crop footer. Use enough vertical canvas to keep labels readable, no excessive tiny paragraphs. Desktop target layout width 1440 CSS px and mobile 390 CSS px are design references, NOT labels to render. Both are long scrolling pages, not squeezed single viewports. Exact label consistency matters more than visual ornament. No private ratings, money, admin controls, invented sponsors, fake photo documentation or claims of real data.",
+      "inspection": "Desktop dan mobile memuat profil, tiga statistik, tiga navigasi cepat, event aktif, top 3, galeri dan sponsorship. Data contoh, basis usulan dan simulasi setelah aktivasi terlihat. Top 3 berurutan 1/2/3; nama sintetis dan avatar inisial; foto/sponsor kosong tanpa aset rekaan.",
+      "limitations": "Raster papan gabungan bukan ukuran viewport aktual. Wordmark menggantikan logo hanya pada referensi; implementasi memakai logo asli. Mobile tidak menampilkan bidang foto hero terpisah/footer teks dan memiliki titik pagination dekoratif galeri: titik bukan persyaratan carousel, implementasi memakai grid/empty state sesuai teks. Lokasi kartu event kedua tidak tergambar; implementasi menampilkan lokasi setiap event. State kosong/error/seri/belum aktif dan tema terang ditentukan teks, tidak semua dirender. Bukan bukti uji aplikasi atau aksesibilitas.",
+      "replaces_active_reference": "scr-04-390x844-v3-black-gold.png; retained as history"
+    }
+  ]
+}
