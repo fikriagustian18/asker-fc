@@ -1,8 +1,8 @@
 # Product Requirements Document — Asker FC
 
-- Versi: 2.11 · Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
-- Upstream: [Product Planning v2.11](./01-product-planning.md), [Implementation Plan v2.19](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
+- Versi: 2.12 · Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
+- Upstream: [Product Planning v2.12](./01-product-planning.md), [Implementation Plan v2.20](./00-implementation-plan.md), pelaksanaan rencana v2.7 yang disetujui pengguna 11 November 2026. ID lama dipertahankan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.20 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.20 bagian 16. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Asumsi relevan: satu komunitas, peserta 18+, 100–500 anggota, koneksi internet, proses saat ini belum divalidasi lapangan.
 
 
@@ -271,6 +271,8 @@ Pemetaan fase ini mengikuti Planning v2.5; US-19–US-26 adalah MVP, US-27 opsio
 - **AC-70 → US-24:** Given tautan kontak/sponsor tidak lengkap atau tidak valid, when disimpan/dibuka, then alasan terlihat dan tidak mengarahkan ke tujuan yang tidak disetujui; draft atau kontak dinonaktifkan tidak tampil publik.
 
 ### FEAT-25 — Tema dan mobile-first
+
+Perincian v2.12: [bagian 19](#19-penyempurnaan-tema--v212), AC-193–200. Persistensi AC-71 berlaku bila penyimpanan tersedia; kegagalan mengikuti AC-197.
 
 **US-25 → FEAT-25:** As a mobile member, I want a readable light or dark theme so that I can use the site comfortably on my phone.
 
@@ -542,3 +544,20 @@ As an authorized community administrator, I want the landing page to reflect app
 **Batas dan asumsi:** basis poin loyalitas tahunan masih usulan, mengikuti FEAT-30; tidak mengesahkan parameter/izin publik yang belum diputuskan. Total pemain adalah agregat member aktif seluruh komunitas yang ditayangkan tanpa data pribadi; daftar publik hanya profil yang diizinkan. Sebelum izin agregat disahkan, tampil Belum dipublikasikan. Event selesai sepanjang waktu dan event aktif saat ini hanya kegiatan publik. Foto/logo sponsor asli belum disediakan. Tidak mengubah rating privat atau alur klaim.
 
 Inventaris v2.11: 30 ID fitur, 43 user story, 192 AC; termasuk ID historis, tanpa penggunaan ulang. Tidak ada layar tambahan.
+
+## 19. Penyempurnaan tema — v2.12
+
+Sumber: [Planning v2.12 bagian 20](./01-product-planning.md#20-keterbacaan-lintas-tema--v212). FEAT-25 / US-25 tetap; AC-71–73 berlaku bersama kriteria berikut. Tujuan: pilihan tampilan yang terbaca dan konsisten bagi semua pembaca tanpa kehilangan pekerjaan.
+
+- **AC-193 → US-25:** Given pembaca publik, akun belum terhubung, anggota atau petugas membuka layar aktif, when mengakses Tema, then tersedia pilihan berlabel Terang/Gelap/Sesuai perangkat tanpa kewajiban login; pilihan terpilih dapat dikenali tanpa warna saja.
+- **AC-194 → US-25:** Given kunjungan baru, preferensi hilang/tidak dikenali, atau preferensi sah tersimpan, when halaman pertama dimuat ulang, then kondisi pertama memakai Gelap dan kondisi kedua memakai pilihan tersimpan tanpa kilatan tema yang berlawanan pada tampilan awal dalam lingkungan yang didukung.
+- **AC-195 → US-25:** Given Sesuai perangkat dipilih, when preferensi perangkat berubah selama halaman terbuka, then tema aktif mengikuti tanpa reload dan pilihan tetap Sesuai perangkat; Terang/Gelap eksplisit tidak berubah; bila preferensi tidak dapat dideteksi gunakan Gelap.
+- **AC-196 → US-25:** Given form terisi, filter/scroll aktif, modal terbuka atau unggahan berjalan, when tema diganti, then nilai, fokus, posisi, dialog dan proses dipertahankan tanpa submit ulang, kehilangan berkas atau perubahan status bisnis.
+- **AC-197 → US-25:** Given penyimpanan pilihan ditolak, when memilih tema, then tema tetap diterapkan selama sesi aplikasi aktif dan pesan “Tema diterapkan, tetapi tidak dapat disimpan di browser ini.” muncul nonblokir; reload tidak dijanjikan mempertahankannya dan aksi utama tetap tersedia.
+- **AC-198 → US-25:** Given beberapa tab pada browser/situs yang sama, when pilihan berhasil disimpan dari salah satu tab, then tab lain mengikuti pilihan tersimpan terbaru tanpa pengulangan aksi bisnis; penghapusan pilihan kembali Gelap. Login/logout/pergantian peran mempertahankan preferensi browser tanpa mengubah hak akses atau menjanjikan sinkronisasi lintas perangkat.
+- **AC-199 → US-25:** Given salah satu tema aktif, when memeriksa seluruh layar aktif, dialog, tabel, grafik, status dan kontrol, then state default/hover/pressed/selected/disabled/loading/error/success/focus tetap dapat dibedakan, aset foto/logo/bukti tidak diubah warnanya, dan label/angka grafik tetap terbaca; target kontras teks normal ≥4,5:1, teks besar ≥3:1 serta indikator kontrol/fokus yang relevan ≥3:1 terhadap warna bersebelahan.
+- **AC-200 → US-25:** Given navigasi keyboard/pembaca layar atau preferensi pengurangan gerakan, when membuka pemilih tema, memilih opsi dan menutupnya, then label serta pilihan terbaca, fokus terlihat/tidak terjebak, Escape pada popover mengembalikan fokus ke pemicu, dan pergantian tema tidak memaksakan animasi; lebar 360/390/430 px dan desktop tetap memenuhi NFR-03/04.
+
+**Batas:** seluruh layar aktif sampai SCR-42 tercakup; SCR-36 hanya jika modul aktif. Konten embed pihak ketiga mengikuti kemampuan penyedia, sementara bingkai/label/fallback aplikasi mengikuti tema. Pengaturan tema tidak mengubah akses privat statistik/bukti, alur klaim, rumus rating, transaksi, peringkat atau pengiriman pengingat.
+
+Inventaris v2.12: 30 ID fitur, 43 user story, 200 AC termasuk ID historis; tidak ada penggunaan ulang ID atau layar baru.

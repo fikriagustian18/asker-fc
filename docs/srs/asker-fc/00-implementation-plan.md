@@ -1,11 +1,11 @@
 # Implementation Plan Proyek — Asker Football Club
 
-- Versi: 2.19
-- Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
+- Versi: 2.20
+- Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
 - Bahasa: Indonesia; user story mengikuti format Inggris pada referensi skill.
 - Tujuan file: rencana penyusunan paket SRS dan gambaran pembangunan produk; bukan otorisasi implementasi aplikasi.
-- Upstream: jawaban pengguna butir 1–8 pada percakapan ini (tanpa nomor versi), ide awal, lampiran Untitled-1.txt, dan skill srs-documentation beserta referensi intake-and-plan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15.
+- Upstream: jawaban pengguna butir 1–8 pada percakapan ini (tanpa nomor versi), ide awal, lampiran Untitled-1.txt, dan skill srs-documentation beserta referensi intake-and-plan. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.18 bagian 15. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Prioritas sumber: jawaban terbaru pengguna mengungguli lampiran awal yang masih menyebut “pengelola ruang”.
 
 
@@ -967,3 +967,26 @@ Gambar merupakan subset representatif enam tampilan: Masuk, Buat akun, Konfirmas
 **Keputusan sebelum produksi:** sahkan definisi agregat pemain yang boleh ditayangkan, basis/periode/kelayakan/seri peringkat, izin publikasi nama/poin, deskripsi/foto/logo sponsor dan kontak resmi. Selama parameter peringkat atau publikasinya belum disahkan, blok top 3 tampil Belum aktif/Belum dipublikasikan, bukan data rekaan. Landing page lain tetap berfungsi. Tidak menambah monetisasi sponsorship, formulir kontrak sponsor atau pengiriman pesan.
 
 **Pemeriksaan akhir:** enam dokumen diselaraskan ke Plan v2.19/paket v2.11; 192 AC unik tanpa nomor hilang, ID fitur/story/flow/state/layar 30/43/35/29/42, tautan lokal/anchor ditemukan, encoding diperiksa dan diff whitespace bersih. [Papan landing page](./mockups/landing-page-v2.11.png) diproduksi built-in imagegen, disalin tanpa resize, lalu diperiksa visual; [manifest](./mockups/landing-page-prompts-v2.11.json) memuat prompt, SHA-256, ukuran 1024×1536 serta batas raster. Semua deliverable revisi tersedia. Basis loyalitas tahunan masih usulan sambil menunggu jawaban pengguna; ini batas keputusan produksi, bukan klaim data riil. Tidak ada uji aplikasi atau deployment.
+
+## 17. Light Mode dan Dark Mode — rencana v2.20 / paket v2.12
+
+**Persetujuan:** pengguna menyatakan “Saya menyetujui rencana terbaru. Lanjutkan seluruh dokumen dan gambar sesuai scope yang disepakati.” pada 17 November 2026, merujuk [analisis tema v1.0](./06-analisis-light-dark-mode.md). Ini otorisasi penyempurnaan FEAT-25 pada paket yang ada, termasuk empat referensi Light Mode; tidak menjalankan pembangunan aplikasi.
+
+**Kontrak scope:** default Gelap; Terang/Gelap/Sesuai perangkat; preferensi lokal browser; tanpa sinkronisasi akun/lintas perangkat. Berlaku bagi publik, anggota belum terhubung, anggota aktif dan petugas di seluruh SCR-01–42 aktif; SCR-36 tetap kondisional. Tidak mengubah aturan bisnis, akses privat atau stack. UI component library dan arsitektur build/render belum ditetapkan.
+
+**Deliverable:** Planning, PRD, Details, Mockup SRS dan traceability v2.12; AC-193–200 melengkapi US-25 tanpa fitur/story/flow/layar baru. Empat PNG tambahan: SCR-04, SCR-05, SCR-24 acuan 390×844; SCR-31 acuan 1440×900. Full-page mobile dan papan state adalah referensi, bukan bukti pixel-perfect viewport. Papan SCR-31 memuat tambahan state dialog terang/gelap, bukan dua dialog simultan. Referensi Dark Mode dipertahankan.
+
+**Urutan pembangunan yang direkomendasikan:** kontrak resolver preferensi → CSS token semantik/root theme → pengelola tema React tunggal → komponen bersama/portal → seluruh layar dan Spider → uji initial paint, persistensi, aksesibilitas serta alur kritis. Key lokal usulan `asker-fc.theme.v1`; nilai whitelist `light/dark/system`. Terapkan sebelum render awal, pertimbangkan CSP; SSR/hydration hanya bila dipilih nanti. Perubahan tema tidak meremount aplikasi atau memanggil operasi bisnis. Tidak perlu API baru/migrasi PostgreSQL pada scope ini. Estimasi pembangunan belum ditetapkan tanpa kode dan library.
+
+**Dasar teknis diverifikasi 17 November 2026:** [MDN prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) untuk deteksi preferensi; [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) untuk persistensi per-origin dan kemungkinan penolakan akses; [MDN storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event) untuk pemberitahuan ke dokumen lain, bukan tab pengubah. Tab pengubah memperbarui state langsung. Kegagalan storage memakai memori sesi aplikasi. Default Gelap adalah keputusan produk, bukan perilaku otomatis media query.
+
+| Deliverable | Hasil scope v2.12 |
+|---|---|
+| Planning | Nilai, prioritas, risiko dan validasi FEAT-25 diperinci |
+| PRD | AC-71–73 dipertahankan; AC-193–200 ditambahkan |
+| Details | FLOW-20 diperluas dengan resolusi preferensi, error, antartab, login/logout |
+| Mockup SRS | Token/state dan kontrak UI lintas 42 layar; empat PNG tambahan serta inspeksi |
+| Traceability | Pemetaan delapan AC baru, bukti visual/token dan batas uji |
+| Analisis | Dipertahankan sebagai dasar historis; catatan tindak lanjut ditambahkan |
+
+**Kriteria selesai dokumentasi:** seluruh relasi/tautan valid, teks tidak bertentangan, empat PNG asli tersimpan dan ditinjau, prompt/dimensi/hash tercatat, batas raster dan belum adanya uji aplikasi dinyatakan. Hasil pemeriksaan akhir pada [Traceability bagian 15](./05-traceability.md#15-light-mode-dan-dark-mode--v212).

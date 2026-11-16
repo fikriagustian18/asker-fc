@@ -1,8 +1,8 @@
 # Product Planning — Asker FC
 
-- Versi: 2.11 · Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
-- Upstream: [Implementation Plan v2.19](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
+- Versi: 2.12 · Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
+- Upstream: [Implementation Plan v2.20](./00-implementation-plan.md), pelaksanaan rencana v2.7 atas instruksi pengguna “proses implementation plan tersebut”, 11 November 2026. Parameter rencana menjadi baseline dokumentasi, belum hasil kalibrasi klub. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.20 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.20 bagian 16. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Nama kerja: **Asker FC**. Nama komunitas sudah diberikan; tidak diperlukan kandidat nama produk baru. Tidak ada klaim ketersediaan merek/domain.
 - Konsep ditetapkan pengguna: **“Kick & Kumpul” — website komunitas fun football.** Asker FC tetap nama komunitas; Kick & Kumpul menjadi konsep pengalaman dan pesan produk.
 - Sumber keputusan: jawaban pengguna, rencana disetujui; fakta eksternal pada bagian sumber. Persona, masalah operasional dan UVP adalah hipotesis kecuali disebut sebagai keputusan pengguna.
@@ -106,7 +106,7 @@ Seluruh MVP masuk scope yang disetujui. Urutan di bawah menunjukkan dependensi p
 | FEAT-22 | Album foto dan tautan highlight per pertandingan | PAIN-04 → GOAL-04 | MVP; kenangan bersama dan dokumentasi | Media asli/izin; penyimpanan |
 | FEAT-23 | Kas, iuran bulanan dan biaya lapangan | PAIN-05 → GOAL-05 | MVP; kewajiban dan kas transparan sesuai izin | FEAT-11; petugas kas |
 | FEAT-24 | Kontak admin, media sosial dan sponsor | PAIN-03 → GOAL-03 | MVP; komunikasi dan dukungan komunitas | Kontak/logo asli, publikasi |
-| FEAT-25 | Mode gelap dan preferensi tampilan mobile-first | PAIN-01 → GOAL-01 | MVP; pemakaian mayoritas dari HP | Token dua tema dan aksesibilitas |
+| FEAT-25 | Tema Terang/Gelap/Sesuai perangkat; default Gelap, mobile-first | PAIN-01 → GOAL-01 | MVP diperluas; keterbacaan alur anggota/petugas | Token dua tema, preferensi lokal dan aksesibilitas; perincian bagian 20 |
 | FEAT-26 | Tim peserta antar-komunitas (historis nonaktif v2.9) | PAIN-01 → GOAL-01 | Di luar alur aktif; perlu keputusan kembali | FEAT-01,02,04; akun tamu terbatas |
 | FEAT-27 | Toko/Merchandise opsional | PAIN-04 → GOAL-04 | Opsional; belum aktif, katalog/pesan WhatsApp sebagai usulan batas awal | Keputusan aktivasi, produk asli |
 | FEAT-28 | Penilaian sembilan kategori, achievement dan keterlacakan sumber poin | PAIN-04 → GOAL-04 | MVP; apresiasi lintas posisi dengan input sederhana sesuai instruksi terbaru | FEAT-03,05,07,08,09,10; aturan penilaian berversi |
@@ -291,3 +291,24 @@ Dependensi: profil resmi FEAT-01/02/24, identitas member FEAT-01, status kegiata
 **Usulan basis top 3:** poin loyalitas tahunan, sejalan papan peringkat SCR-39 yang sudah ada. Dasar belum dipilih pengguna; bukan saldo reward atau rating performa privat. Aturan aktivasi/publikasi/seri yang belum disahkan tetap terbuka. Preview mengikuti versi, tahun dan audiens papan peringkat yang sama; tidak menciptakan pemenang tahunan dari posisi sementara.
 
 Tidak ada riset pasar atau KPI baru yang diklaim telah terbukti. Pilot yang sudah direncanakan dapat mengamati apakah pengunjung menemukan tiga tujuan navigasi dan memahami perbedaan event/laga serta pemain/akun; baseline dan target khusus landing page belum ditetapkan. Foto asli, izin tayang dan sponsor resmi tetap menunggu aset komunitas. Sponsorship berupa pengakuan pendukung yang dipublikasikan, bukan janji paket komersial baru.
+
+## 20. Keterbacaan lintas tema — v2.12
+
+Sumber: [rencana v2.20 bagian 17](./00-implementation-plan.md#17-light-mode-dan-dark-mode--rencana-v220--paket-v212). Pengguna menyetujui penyempurnaan FEAT-25 dan empat referensi visual pada 17 November 2026.
+
+**Nilai dan prioritas:** FEAT-25 tetap kebutuhan MVP diperluas yang membantu anggota membaca jadwal, mendaftar dan memahami pembayaran serta petugas menjalankan administrasi. Terang melayani preferensi permukaan cerah; Gelap mempertahankan identitas hitam–gold sebagai default. Kenyamanan ini merupakan hipotesis yang perlu diuji, bukan klaim penurunan kelelahan mata atau peningkatan konversi.
+
+Publik dan akun belum terhubung memperoleh kontrol tema yang sama tanpa login. Pilihan berlaku pada browser/origin yang sama dan tetap saat pergantian akun; tidak disajikan sebagai pengaturan akun privat. Sesuai perangkat hanya mengikuti perangkat setelah dipilih secara eksplisit. Tidak menambah monetisasi, biaya layanan tema, sinkronisasi lintas perangkat, endpoint atau perubahan stack.
+
+**Validasi:** saat pilot, minta pengguna menemukan kontrol Tema, memilih ketiga opsi, memuat ulang dan menyelesaikan RSVP/unggah bukti; petugas menjalankan pembagian tim/verifikasi pada kedua tema. Catat hambatan keterbacaan, kehilangan state atau kesalahan memahami status. Baseline dan target adopsi tema belum diukur; KPI-01–05 tidak berubah dan tidak ada telemetry baru yang diasumsikan.
+
+| Risiko | Penanganan dan kriteria evaluasi |
+|---|---|
+| Gold muda sulit dibaca di putih | Gold gelap untuk teks kecil; token diuji pada pasangan aktual |
+| Header hitam mewarisi teks gelap | Token header/fokus terpisah dari permukaan konten |
+| Tema tidak seragam pada modal/grafik | Satu kontrak tema untuk seluruh komponen dan portal |
+| Pergantian tema menghapus form | State bisnis dan form tidak terikat siklus hidup tema |
+| Penyimpanan browser ditolak | Tema tetap berlaku dalam sesi dan batas persistensi dijelaskan |
+| Mockup dianggap bukti implementasi | Ukuran raster, keterbatasan dan uji runtime yang belum dilakukan dinyatakan |
+
+Urutan penerapan mengikuti rencana. Tidak ada fitur bisnis atau layar tambahan; empat gambar hanya subset representatif. Pilihan library UI dan build/render tetap terbuka untuk tahap implementasi.

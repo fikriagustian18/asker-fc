@@ -1,8 +1,8 @@
 # Mockup SRS — Asker FC
 
-- Versi: 2.11 · Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
-- Upstream: [Details v2.11](./03-product-details.md), [PRD v2.11](./02-prd.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
+- Versi: 2.12 · Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
+- Upstream: [Details v2.12](./03-product-details.md), [PRD v2.12](./02-prd.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.20 bagian 16. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Seluruh angka/nama pada contoh sintetis. Gambar referensi bukan prototipe atau bukti uji aksesibilitas; teks spesifikasi mengatur perilaku. Default domain usulan mengikuti Details, belum aturan klub yang disahkan.
 
 
@@ -25,7 +25,7 @@
 | Header/sidebar | #09090B / teks #FAFAFA | #09090B / teks #FAFAFA | Item terpilih #332A14 dengan teks #E4B83F |
 | CTA | #E4B83F / teks #09090B | #E4B83F / teks #09090B | Acuan gold solid; gradien diuji pada titik terlemah |
 | Input border | #71717A | #8B8B94 | Batas kontrol |
-| Focus | #765600 | #E4B83F | Outline dengan offset; outline putih di atas CTA gold |
+| Focus | #765600 | #E4B83F | Outline dengan offset; CTA memakai ring dua lapis kontekstual pada bagian 15 |
 | Error | #B91C1C | #FCA5A5 | Ikon + teks, bukan warna saja |
 | Disabled | #E4E4E7 / teks #52525B | #27272A / teks #A1A1AA | Alasan terlihat, tanpa perlakuan CTA gold aktif |
 
@@ -680,7 +680,7 @@ Panel pemilik dibuka dari SCR-12: detail penalti, kategori/angka/sumber, status,
 
 ## 5. Manifest gambar dan pemeriksaan
 
-Dua belas gambar aktif revisi v2.5 terdiri dari **11 referensi v3 hitam–gold dan satu SCR-24 v6 Spider**; semuanya tema gelap. Setiap hasil built-in imagegen diperiksa visual. Format PNG asli dipertahankan, nama file menyatakan target viewport, bukan ukuran raster aktual. Tema terang tetap mempunyai spesifikasi token; belum dibuat gambar baru untuk tema tersebut.
+Dua belas gambar aktif revisi v2.5 terdiri dari **11 referensi v3 hitam–gold dan satu SCR-24 v6 Spider**; semuanya tema gelap. Setiap hasil built-in imagegen diperiksa visual. Format PNG asli dipertahankan, nama file menyatakan target viewport, bukan ukuran raster aktual. Pada baseline v2.5 tema terang hanya memiliki spesifikasi token; empat gambar tema terang ditambahkan pada v2.12 bagian 15.
 
 | Layar/tema | Target | Raster aktual | Gambar aktif | Inspeksi dan batas |
 |---|---|---|---|---|
@@ -1014,3 +1014,82 @@ Inventaris v2.11 tetap 42 layar, termasuk satu toko kondisional. Gambar adalah r
 **Hasil inspeksi:** PNG asli 1024×1536 memuat delapan kelompok konten yang diminta, tiga navigasi cepat terbaca, statistik berlabel benar dan top 3 berurutan 1/2/3 dengan inisial serta penanda simulasi setelah aktivasi. Galeri/sponsorship memakai state belum tersedia. [Prompt dan manifest produksi](./mockups/landing-page-prompts-v2.11.json) menyimpan instruksi aktual, hash dan batas pemeriksaan. Dibuat melalui built-in imagegen; tidak memakai CLI/API alternatif.
 
 **Batas gambar:** papan gabungan tidak mewakili viewport pixel-perfect. Mobile memadatkan hero tanpa bidang foto terpisah/footer teks dan generator menambahkan titik pagination dekoratif galeri; titik tersebut bukan persyaratan carousel, implementasi mengikuti grid/empty state teks. Lokasi kartu event kedua tidak tergambar, tetapi wajib tampil sesuai spesifikasi. Wordmark hanya untuk referensi; implementasi memakai logo asli. State gagal/seri/belum aktif dan tema terang tetap dijelaskan teks. Referensi aktif SCR-04 v3 diganti satu papan ini, sedangkan berkas lama dipertahankan sebagai histori.
+
+## 15. Sistem tema lengkap dan referensi Light Mode — v2.12
+
+Sumber: [Details v2.12 bagian 18](./03-product-details.md#18-flow-20--perincian-tema-v212), [PRD v2.12 bagian 19](./02-prd.md#19-penyempurnaan-tema--v212); FEAT-25 / US-25 / FLOW-20 / AC-71–73 dan AC-193–200. Semua SCR-01–42 aktif memakai kontrak bersama; SCR-36 kondisional. Tidak menambah layar.
+
+### Kontrol dan interaksi bersama
+
+Header publik/anggota/admin/auth memuat tombol **Tema: [pilihan]**. Tombol membuka popover berlabel Tema dengan radio **Terang / Gelap / Sesuai perangkat**; pada ruang sempit gunakan drawer atau select berlabel. SCR-04 memperlihatkan contoh radio terbuka; profil diri SCR-12 memakai sumber yang sama. Kontrol tidak disembunyikan sampai login.
+
+Urutan keyboard: pemicu → pilihan aktif (panah memindahkan opsi radio) → kontrol berikutnya; Escape menutup popover dan mengembalikan fokus. Pembaca layar mendapat nama grup dan status checked. Pilihan menerapkan tema segera, tanpa tombol Simpan. Batal/tutup pemilih tidak membatalkan pilihan yang sudah diterapkan. Perubahan OS/antartab tidak merebut fokus. Memilih tema tidak membuka layar lain atau submit form.
+
+Header/sidebar hitam memiliki teks/ikon/fokus tersendiri, termasuk saat konten terang. Tooltip, toast, dropdown, date picker, drawer dan dialog portal memakai tema root yang sama. Kontrol native mengikuti tema aktif. Modal menahan fokus dan mengembalikannya ke pemicu; ganti tema tidak menutupnya. Komponen disabled tetap menjelaskan alasan, bukan hanya memudar.
+
+### Token semantik pelengkap
+
+Palet dasar bagian 1 tetap. Tabel berikut melengkapi state yang belum rinci; token ini acuan implementasi, bukan klaim nilai pixel raster.
+
+| Token/peran | Terang | Gelap | Aturan |
+|---|---|---|---|
+| Secondary button | putih / teks #18181B / border #71717A | #18181B / #FAFAFA / #8B8B94 | Hover memakai surface-hover |
+| Surface-hover / zebra | #F4F4F5 / teks #18181B | #27272A / teks #FAFAFA | Zebra dekoratif; tidak menyatakan selected |
+| Surface-pressed | #E4E4E7 / #18181B | #3F3F46 / #FAFAFA | Klik bukan sukses transaksi |
+| Selected | #FEF3C7 / #765600 | #332A14 / #E4B83F | Tambahkan centang/underline/label terpilih |
+| CTA hover / pressed | #D6A72E / #C89A20; teks #09090B | sama | Disabled kembali token disabled bagian 1 |
+| Success | #166534 / #F0FDF4 | #86EFAC / #052E16 | Teks + ikon sukses |
+| Warning | #854D0E / #FFFBEB | #FDE68A / #422006 | Teks + ikon perhatian |
+| Info | #1E40AF / #EFF6FF | #BFDBFE / #172554 | Informasi, bukan brand biru baru |
+| Error | #B91C1C / #FEF2F2 | #FCA5A5 / #450A0A | Label field/pesan dan ikon |
+| Divider dekoratif | #D4D4D8 | #3F3F46 | Field memakai input-border bagian 1 |
+| Tooltip | #18181B / teks #FAFAFA | #FAFAFA / teks #18181B | Muncul juga saat fokus, bukan hover saja |
+| Toast | Surface + border status + teks status | Surface + border status + teks status | Pesan dibaca; sukses hanya bila terkonfirmasi |
+| Overlay modal | #09090B pada 55% opacity | #09090B pada 70% opacity | Isi dialog opaque; hasil komposit diuji aktual |
+| Skeleton | #E4E4E7 pada #F5F5F5 | #27272A pada #09090B | Memuat; hentikan shimmer untuk reduced motion |
+| Spider line/markers | #765600 | #E4B83F | Marker dan legenda angka, bukan warna saja |
+| Spider grid/label | #71717A / #18181B | #8B8B94 / #FAFAFA | Skala tetap 0/25/50/75/100 |
+| Spider fill | #E4B83F pada 16% opacity | #E4B83F pada 18% opacity | Fill dekoratif; garis/angka membawa makna |
+| Focus konten | #765600 | #E4B83F | Outline 2 px, offset 2 px sebagai acuan |
+| Focus CTA | ring luar #18181B, gap putih | ring luar #FAFAFA, gap #18181B | Ring dua lapis terlihat pada tombol dan permukaan |
+| Focus header hitam | #E4B83F | #E4B83F | Tidak mewarisi focus konten terang |
+
+Kontras teks normal ditargetkan ≥4,5:1, teks besar ≥3:1; kontrol/fokus/grafik bermakna ≥3:1 terhadap warna bersebelahan. Disabled dan dekorasi tidak diperlakukan sebagai kontrol aktif, tetapi helper alasan tetap terbaca. Dasar [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), diperiksa 17 November 2026. Hasil hitung pasangan solid tercatat pada manifest tema; overlay, foto, gradien dan focus komposit memerlukan audit aplikasi. Tidak menyatakan kepatuhan WCAG menyeluruh.
+
+### Dampak seluruh kelompok layar
+
+| Layar | Penerapan dan state penting |
+|---|---|
+| SCR-01–03, SCR-41–42 | Kontrol sebelum login; input/error/pesan klaim tidak kehilangan isi atau akses |
+| SCR-04–11, SCR-23 | Hero, agenda, RSVP, roster, hasil dan klasemen; status tidak bergantung warna |
+| SCR-12, SCR-24–25, SCR-32/34 | Direktori/profil/Spider/voting; privasi, angka, event/profil dan state suara tetap |
+| SCR-13–19, SCR-21–22 | Sidebar/drawer, tabel admin, pembagian, jadwal, presensi, audit; perubahan tema tidak mengulang operasi |
+| SCR-20, SCR-28/31 | Nominal, bukti asli, status verifikasi, error alasan, konfirmasi dan unknown-save |
+| SCR-26–27/30 | Foto asli tidak diinversi; viewer/overlay ikut tema; izin media tetap |
+| SCR-29/35 | Logo sponsor asli, kontak, draft/terbit dan link kosong tetap jelas |
+| SCR-33 | Preferensi pengingat terpisah dari tema; opt-in tidak otomatis berubah |
+| SCR-36 | Tema berlaku hanya saat modul toko diaktifkan |
+| SCR-37–40 | Ledger/reward/peringkat tahunan, periode, badge, modal klaim/finalisasi ikut tema |
+
+Target mobile 360/390/430 px; acuan gambar 390×844, desktop 1440×900. Konten panjang scroll vertikal, label tema dapat membungkus, grafik/legenda jangan diperkecil sampai tidak terbaca; tabel memiliki area scroll berlabel. Nav tetap menyisakan ruang isi/fokus. Tidak memaksakan seluruh full-page ke tinggi viewport.
+
+### Referensi gambar dan inspeksi
+
+Empat PNG Light Mode tambahan dibuat memakai built-in imagegen. [Manifest tema v2.12](./mockups/theme-prompts-v2.12.json) memuat prompt aktual, sumber edit, ukuran raster, SHA-256, hasil inspeksi dan pasangan kontras. Manifest ini melengkapi manifest v7 serta manifest revisi profil/member/landing; tidak menggantikan referensi gelap.
+
+| Layar | Light Mode | Pembanding Dark Mode | State dan batas hasil inspeksi |
+|---|---|---|---|
+| SCR-04 | [Beranda terang](./mockups/scr-04-390x844-v2.12-light.png) | [Landing v2.11](./mockups/landing-page-v2.11.png) | Ketiga opsi tema, statistik 128/24/3, navigasi cepat, dua lokasi event, simulasi top 3, galeri/sponsor kosong terlihat. Hero masih dua kolom dan teks padat; implementasi 390 px wajib stack/membungkus. Header gambar tidak menampilkan Masuk; header aktual tetap wajib mengikuti bagian 14 |
+| SCR-05 | [Detail kegiatan terang](./mockups/scr-05-390x844-v2.12-light.png) | [Detail gelap](./mockups/scr-05-390x844-v3-black-gold.png) | 24/32, gratis sesi, iuran terpisah, opt-in kosong, helper login dan fokus CTA terlihat. Badge pendaftaran/nav masih gradien; implementasi memakai token solid/kontras yang diuji |
+| SCR-24 | [Spider terang](./mockups/scr-24-390x844-v2.12-light.png) | [Spider gelap](./mockups/scr-24-390x844-v6-spider-only.png) | Sembilan sumbu/angka, overall 94,84, Event/Profil, privasi dan 50+16=66 dipertahankan; tanpa pemilih Bar. Grid raster lebih halus dari token; implementasi memakai grid yang ditetapkan |
+| SCR-31 | [Kas terang dan state modal](./mockups/scr-31-1440x900-v2.12-light.png) | [Kas gelap](./mockups/scr-31-1440x900-v3-black-gold.png) | Saldo/transaksi konsisten, error alasan dan fokus Tolak terlihat. Strip bawah memuat dialog konfirmasi alternatif Terang/Gelap dan fokus Batal. Bukan tampilan dua modal bersamaan; thumbnail bukti sintetis dirender ulang, bukti asli aplikasi tidak boleh diubah |
+
+Crest generatif pada referensi bukan aset logo produksi; implementasi memakai [logo asli](./assets/logo-asker-fc.png). Gambar adalah ilustrasi, bukan screenshot aplikasi atau bukti responsif/aksesibilitas. Keterbatasan komposisi di atas ditangani oleh spesifikasi teks yang mengikat. Perbandingan visual dilakukan terhadap empat sumber Dark Mode; inspeksi tidak mengklaim kesamaan pixel atau hasil pengujian keyboard.
+
+![Beranda Light Mode](./mockups/scr-04-390x844-v2.12-light.png)
+
+![Detail kegiatan Light Mode](./mockups/scr-05-390x844-v2.12-light.png)
+
+![Spider Light Mode](./mockups/scr-24-390x844-v2.12-light.png)
+
+![Kas Admin Light Mode dan dialog alternatif](./mockups/scr-31-1440x900-v2.12-light.png)

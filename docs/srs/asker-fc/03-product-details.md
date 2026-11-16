@@ -1,8 +1,8 @@
 # Product Details — Asker FC
 
-- Versi: 2.11 · Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
-- Upstream: [PRD v2.11](./02-prd.md), [Product Planning v2.11](./01-product-planning.md), [rencana v2.19](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.19 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
+- Versi: 2.12 · Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
+- Upstream: [PRD v2.12](./02-prd.md), [Product Planning v2.12](./01-product-planning.md), [rencana v2.20](./00-implementation-plan.md), pelaksanaan persetujuan v2.7 tanggal 11 November 2026. ID lama dipertahankan; FLOW-22–26 baru untuk penilaian. Perluasan loyalitas diotorisasi pengguna 14 November 2026. Revisi akses member disetujui pengguna 15 November 2026; scope dan progres pada rencana v2.20 bagian 15. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.20 bagian 16. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Batas: perilaku pengguna dan aturan domain; tidak merancang API, skema database atau kode.
 - Asumsi: komunitas tunggal, pengguna 18+, satu mode pendaftaran per kegiatan, koneksi internet. Nilai batas formulir di bawah adalah **usulan spesifikasi**, bukan aturan klub yang sudah ada.
 
@@ -392,7 +392,7 @@ FEAT-24 · US-24 · AC-68–AC-70. Aktor publik dan petugas publikasi komunitas.
 
 ### FLOW-20 — Preferensi tema dan navigasi HP
 
-FEAT-25 · US-25 · AC-71–AC-73. Aktor semua pembaca. Hasil tema terbaca dan pilihan tersimpan pada perangkat.
+FEAT-25 · US-25 · AC-71–AC-73, AC-193–AC-200. Aktor semua pembaca. Hasil tema terbaca dan pilihan tersimpan pada browser yang sama bila penyimpanan tersedia; kontrak lengkap dan pemulihan pada [bagian 18](#18-flow-20--perincian-tema-v212).
 
 1. Muat tema tersimpan; bila belum memilih gunakan tema gelap hitam–gold. Bila pilihan tersimpan Sesuai perangkat, ikuti preferensi perangkat. Kontrol berlabel Terang/Gelap/Sesuai perangkat di header/profil, bukan ikon tanpa nama.
 2. Pilih tema menerapkan token ke halaman, modal, tabel dan semua status tanpa mengubah data formulir. Simpan di perangkat yang sama; penyimpanan tidak tersedia tetap menerapkan tema sesi dan menampilkan batas persistensi bila relevan. Sinkron lintas perangkat tidak dijanjikan.
@@ -968,3 +968,47 @@ FEAT-19/24; US-19/43; AC-45–47/183–192. Titik masuk tautan komunitas/nav Ber
 Notifikasi: **tidak diperlukan** untuk kunjungan/perubahan ringkasan; cukup loading/error/status publikasi di layar. Publikasi sukses memberi umpan balik kepada petugas dan audit, bukan pesan WhatsApp/email baru. Aksesibilitas mengikuti NFR-03/04; rincian keyboard/responsif pada SCR-04.
 
 Inventaris v2.11: 35 flow, 29 state; status historis tetap nonaktif sesuai revisi terdahulu.
+
+## 18. FLOW-20 — Perincian tema v2.12
+
+Sumber: [PRD v2.12 bagian 19](./02-prd.md#19-penyempurnaan-tema--v212). FEAT-25 / US-25 / AC-71–73, AC-193–200. Bagian ini melengkapi FLOW-20 pada bagian 11 dan menjadi acuan jika ada ketidakjelasan. Aktor semua pembaca; tanpa izin khusus, tanpa status bisnis/STATE baru.
+
+### Masuk, pilih, kembali
+
+1. Pembaca masuk melalui URL atau navigasi layar aktif. Pulihkan preferensi sah sebelum konten pertama tampil. Belum ada/tidak sah → Gelap. Akses baca preferensi gagal → Gelap; jangan memblokir halaman.
+2. Header semua shell termasuk SCR-01–03/41–42 menyediakan Tema; profil diri SCR-12 juga dapat mengakses kontrol yang sama. Pilihan hanya Terang/Gelap/Sesuai perangkat. Nilai terpilih terpisah dari hasil warna aktif; contoh “Sesuai perangkat · Gelap”.
+3. Buka pemilih tanpa mengubah preferensi. Pilih opsi menerapkan tema segera ke halaman, portal dan grafik; fokus tetap pada pilihan. Penyimpanan sukses tidak membutuhkan toast; status terpilih cukup.
+4. Gagal menyimpan tetap menerapkan pilihan dalam memori sesi aplikasi aktif, dengan pesan AC-197 yang dibaca sebagai status nonblokir. Pesan tidak berulang pada setiap render. Pengguna dapat memilih ulang; tidak ada retry penulisan tanpa batas.
+5. Tutup pemilih melalui Escape, tombol Tutup bila berbentuk drawer, atau klik luar popover. Tidak membatalkan pilihan yang sudah diterapkan. Menutup sebelum memilih mempertahankan pilihan lama. Fokus kembali ke pemicu dan layar asal tidak berganti.
+6. Navigasi, buka/tutup modal bisnis, login/logout dan perpindahan peran mempertahankan preferensi lokal. Perubahan tema tidak mengirim form, menghentikan unggahan, menghapus input, mengubah filter/scroll atau mengulang transaksi.
+7. Preferensi terbaru yang berhasil disimpan tab lain diterapkan tanpa reload. Tab asal memperbarui tampilannya langsung. Penghapusan/nilai baru tidak valid → Gelap; event antartab tidak ditulis kembali. Pada perubahan bersamaan, rekonsiliasi dengan nilai tersimpan saat ini agar event lama tidak mengembalikan pilihan usang.
+
+### Resolusi dan transisi tampilan
+
+| Kondisi | Hasil tampilan | Persistensi |
+|---|---|---|
+| Pilihan kosong/tidak valid | Gelap | Tidak menciptakan preferensi perangkat |
+| Terang atau Gelap eksplisit | Sesuai pilihan | Perubahan OS diabaikan |
+| Sesuai perangkat, OS terang/gelap | Ikuti hasil deteksi | Simpan pilihan Sesuai perangkat, bukan hasil deteksi |
+| Sesuai perangkat, deteksi tidak tersedia | Gelap | Pilihan tetap Sesuai perangkat |
+| OS berubah ketika Sesuai perangkat aktif | Tema berubah tanpa reload | Form/fokus/scroll/modal/proses tidak berubah |
+| Penyimpanan tidak tersedia | Pilihan lokal sesi aplikasi aktif | Tidak menjamin reload, tab lain atau sesi baru |
+| Login/logout atau browser dipakai akun lain | Tema browser tetap | Bukan preferensi privat akun |
+| Data browser dihapus | Gelap pada resolusi berikutnya | Tidak memulihkan dari server |
+
+Perubahan eksternal yang sah diikuti bila tersedia; pilihan yang gagal disimpan tidak dijanjikan tersinkron. Preferensi antartab hanya dalam browser dan origin yang sama. Mode privat dapat menghapus preferensi setelah sesi berakhir. Tidak ada sinkronisasi akun/lintas perangkat.
+
+### Validasi, pemulihan dan notifikasi
+
+| Kondisi | Data dipertahankan | Respons dan pemulihan | AC |
+|---|---|---|---|
+| Opsi tidak dikenal dari data lama | Semua data bisnis | Abaikan opsi; Gelap; kontrol tetap dapat dipakai | AC-194 |
+| Simpan preferensi gagal | Pilihan sesi, form, proses | Pesan AC-197; pilih ulang bila ingin mencoba menyimpan | AC-197 |
+| OS berubah saat pilihan eksplisit | Semua state | Tidak mengubah tema | AC-195 |
+| Tema berubah saat modal verifikasi terbuka | Objek, nominal, alasan, fokus | Modal ikut tema; tidak mengonfirmasi atau membatalkan transaksi | AC-196/199 |
+| Ganti tema saat sesi akun kedaluwarsa | Preferensi tema tetap | Hak akses diproses aturan sesi biasa; tema tidak memulihkan akses | AC-198 |
+| Embed tidak mendukung tema | Konten berizin/fallback | Bingkai/label ikut tema; jangan inversi isi media | AC-199 |
+
+Notifikasi eksternal **tidak diperlukan**; tidak ada email/WhatsApp/audit transaksi untuk pemilihan tema. Tidak menambah pusat notifikasi. Pesan kegagalan hanya status lokal aksesibel.
+
+**State contoh SCR-31:** Tolak tanpa alasan menghasilkan pesan field “Isi alasan penolakan.” dan fokus ke field pertama salah. Setelah diperbaiki atau pengguna menavigasi kembali dengan keyboard, fokus dapat berada di Tolak seperti gambar. Terima pembayaran membuka ringkasan konfirmasi identitas/periode/nominal dan pengingat pemeriksaan mutasi; Batal/Escape menutup tanpa keputusan. Fokus awal pada Batal, Tab tetap dalam modal, tutup mengembalikan fokus ke Terima pembayaran. Konfirmasi memeriksa ulang izin/status/versi mengikuti FLOW-11/18; tema berubah di tengah proses tidak mengulangi keputusan. Papan gambar memperlihatkan state alternatif, bukan error penolakan dan dua modal aktif bersamaan.

@@ -1,8 +1,8 @@
 # Traceability dan Pemeriksaan — Asker FC
 
-- Versi: 2.11 · Tanggal: 15 November 2026
-- Status: selesai — revisi landing page v2.11, dokumen diselaraskan dan satu PNG referensi diperiksa. Basis peringkat, izin publikasi dan konten asli yang belum disahkan tetap terbuka sebelum produksi; bukan implementasi aplikasi.
-- Upstream: [Planning v2.11](./01-product-planning.md), [PRD v2.11](./02-prd.md), [Details v2.11](./03-product-details.md), [Mockup SRS v2.11](./04-mockup-srs.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.19 bagian 16.
+- Versi: 2.12 · Tanggal: 17 November 2026
+- Status: selesai — revisi tema v2.12; enam dokumen diselaraskan dan empat PNG Light Mode diperiksa. Batas raster dan keputusan produksi lama dicatat; bukan implementasi atau uji aplikasi.
+- Upstream: [Planning v2.12](./01-product-planning.md), [PRD v2.12](./02-prd.md), [Details v2.12](./03-product-details.md), [Mockup SRS v2.12](./04-mockup-srs.md). Revisi akses member diotorisasi pengguna 15 November 2026. Revisi landing page: instruksi pengguna 15 November 2026; rencana v2.20 bagian 16. Revisi tema: persetujuan pengguna 17 November 2026 atas analisis v1.0; rencana v2.20 bagian 17.
 - Dasar otorisasi: instruksi pengguna 11 November 2026 “proses implementation plan tersebut” setelah review v2.7. Tidak menjalankan implementasi aplikasi, pengiriman pesan atau deployment.
 
 
@@ -41,7 +41,7 @@ ID lama dipertahankan. FEAT-15/FEAT-16 dipromosikan ke MVP; FEAT-28 kini MVP pen
 | GOAL-04 / PAIN-04 | FEAT-22 / MVP | US-22 | AC-57–AC-61 | FLOW-17 / STATE-14 | SCR-26,SCR-27,SCR-30 | SCR-26 mobile;SCR-30 desktop | Album dan publikasi, foto asli masih menunggu |
 | GOAL-05 / PAIN-05 | FEAT-23 / MVP | US-23 | AC-62–AC-67 | FLOW-18,FLOW-11 / STATE-15,STATE-16,STATE-10 | SCR-28,SCR-20,SCR-31 | SCR-28 mobile;SCR-31 desktop | Tagihan periode, pemasukan sekali, pengeluaran |
 | GOAL-03 / PAIN-03 | FEAT-24 / MVP | US-24 | AC-68–AC-70 | FLOW-19 / STATE-17 | SCR-29,SCR-35 | SCR-29 mobile | Kontak/sponsor, aset asli menunggu |
-| GOAL-01 / PAIN-01 | FEAT-25 / MVP | US-25 | AC-71–AC-73 | FLOW-20 / preferensi UI | Semua; khusus SCR-12, SCR-33 | 12 referensi aktif hitam–gold (11 v3 + SCR-24 v6); tema terang dispesifikasikan | Tema tidak mengubah status bisnis |
+| GOAL-01 / PAIN-01 | FEAT-25 / MVP diperluas | US-25 | AC-71–AC-73, AC-193–AC-200 | FLOW-20 / preferensi UI | Semua SCR-01–42 aktif; SCR-36 kondisional | Referensi gelap dipertahankan; empat PNG terang v2.12 pada Mockup bagian 15 | Tema tidak mengubah status bisnis; persistensi lokal dan fallback terinci |
 | GOAL-01 / PAIN-01 | FEAT-26 / historis nonaktif v2.9 | US-26 | AC-74–AC-76 | FLOW-21,FLOW-04 / STATE-05,STATE-06 | SCR-05,SCR-06,SCR-07,SCR-15,SCR-21 | SCR-05 mobile;roster/tamu teks | Akun tamu terbatas satu kegiatan |
 | GOAL-04 / PAIN-04 | FEAT-27 / Opsional nonaktif | US-27 | AC-77 | Belum diaktifkan | SCR-36 kondisional | Tidak dijadwalkan | Katalog/pesan usulan; tanpa stok/checkout |
 | GOAL-04 / PAIN-04 | FEAT-28 / MVP | US-28 | AC-78 | FLOW-24 / STATE-18 | SCR-12,SCR-24,SCR-18 | SCR-24 v6; lainnya teks | Sembilan kategori dengan sumber dan kelengkapan; analitik tambahan tetap roadmap |
@@ -415,3 +415,26 @@ Inventaris target: 30 fitur, 43 story, 192 AC, 35 flow, 29 state dan 42 layar te
 | Bukti produksi | Built-in imagegen; raster asli disalin tanpa resize; [prompt, hash dan inspeksi](./mockups/landing-page-prompts-v2.11.json) tersimpan |
 
 Keterbatasan raster: wordmark, proporsi panel indikatif, hero/footer mobile dipadatkan, titik galeri dekoratif dan lokasi event kedua tidak tergambar. Teks Mockup bagian 14 tetap menentukan perilaku. Tidak dilakukan pengujian aplikasi, performa, privasi runtime, keyboard atau responsif; skenario di atas adalah kebutuhan uji implementasi. Status revisi dokumen/gambar selesai; keputusan basis top 3 dan publikasi serta aset autentik masih terbuka sebelum produksi.
+
+## 15. Light Mode dan Dark Mode — v2.12
+
+Otorisasi: persetujuan pengguna 17 November 2026 atas [analisis tema v1.0](./06-analisis-light-dark-mode.md), diterapkan pada [Plan v2.20 bagian 17](./00-implementation-plan.md#17-light-mode-dan-dark-mode--rencana-v220--paket-v212). Upstream aktif: Planning/PRD/Details/Mockup v2.12. Bagian historis di atas tetap sebagai catatan pemeriksaan versi sebelumnya.
+
+| Tujuan/pain | Fitur/story | AC | Flow/state | Layar | Bukti dokumentasi/visual |
+|---|---|---|---|---|---|
+| Mendukung GOAL-01/02/05; keterbacaan alur anggota/petugas, hipotesis tanpa pain ID baru | FEAT-25 / US-25 | AC-71–73, AC-193 | FLOW-20 / preferensi UI | Semua shell aktif, termasuk SCR-01/04/12/13/41/42 | Pilihan tiga opsi di SCR-04; pemicu berlabel pada empat PNG |
+| Sama | FEAT-25 / US-25 | AC-194–195 | FLOW-20 / resolusi awal dan OS | Semua layar aktif | Tabel resolusi Details bagian 18; A-THEME-01–03; runtime belum diuji |
+| Sama | FEAT-25 / US-25 | AC-196–197 | FLOW-20 / form dan fallback | Form/unggah/dialog seluruh layar | Error dan fokus SCR-31, kontrak persistensi; A-THEME-04–05; runtime belum diuji |
+| Sama | FEAT-25 / US-25 | AC-198 | FLOW-20 / antartab/login | Publik, anggota, admin/auth | Aturan prioritas dan antartab; A-THEME-06–07; runtime belum diuji |
+| Sama | FEAT-25 / US-25 | AC-199 | FLOW-20 / state komponen | SCR-01–42 aktif; SCR-36 kondisional | Token, empat PNG dan perhitungan kontras solid; A-THEME-09/11 |
+| Sama | FEAT-25 / US-25 | AC-200, NFR-03/04 | FLOW-20 / keyboard dan responsif | Semua layar aktif | Kontrak fokus/popup/modal, target viewport; A-THEME-08/10; runtime belum diuji |
+
+**Inventaris:** 30 ID fitur, 43 story, 200 AC, 35 flow, 29 state bisnis dan 42 layar termasuk ID historis. Delapan AC baru 193–200; tidak ada story/flow/state/layar bisnis baru. ID skenario A-THEME tetap referensi analisis, bukan acceptance criteria tambahan.
+
+**Pemeriksaan visual yang dilakukan:** empat sumber Dark Mode dibaca dan dibandingkan dengan empat PNG final Light Mode. Beranda memperlihatkan pilihan tema dan konten komunitas; Detail Kegiatan menunjukkan fokus CTA; Spider mempertahankan sembilan kategori/angka tanpa Bar; Kas Admin memperlihatkan validasi alasan, fokus dan dialog alternatif terang/gelap. Setiap batas raster dicatat di Mockup bagian 15 dan [manifest](./mockups/theme-prompts-v2.12.json). Tidak semua state setiap layar digambar karena scope empat referensi.
+
+**Bukti pemeriksaan dokumen:** versi upstream/header dan relasi delapan AC diperiksa; audit awal memeriksa 139 tautan lokal beserta anchor yang dirujuk tanpa target hilang. Definisi AC-01–200 lengkap dan unik. Empat PNG memiliki dimensi aktual dan SHA-256 pada manifest; encoding, diagnostik editor dan whitespace tidak menunjukkan masalah. Sebanyak 28 pasangan warna solid dihitung memakai luminansi relatif sRGB dan memenuhi ambang masing-masing; hasil dan batas tersedia pada manifest. Ini tidak membuktikan kontras gambar raster, overlay, gradien atau aplikasi.
+
+**Belum dilakukan dan bukan scope dokumentasi:** uji resolver React, storage/OS/antartab di browser, initial paint, portal aktual, keyboard/pembaca layar, zoom/reflow, regresi RSVP/voting/upload/pembagian tim, audit raster atau aplikasi. Skenario A-THEME-01–11 dan AC baru menjadi checklist implementasi; tidak ditandai lulus tanpa aplikasi.
+
+**Status:** selesai untuk scope revisi dokumen dan empat referensi gambar. Keputusan produksi lama (konten/izin, parameter program dan provider) tetap terbuka. Library UI/build belum dipilih; tidak menghambat penyerahan dokumentasi tema dan tidak disahkan secara implisit.
