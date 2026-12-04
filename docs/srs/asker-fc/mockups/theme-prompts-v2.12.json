@@ -1,0 +1,302 @@
+{
+    "version":  "2.12",
+    "date":  "2026-11-17",
+    "status":  "Empat referensi Light Mode final diperiksa visual; melengkapi referensi Dark Mode, bukan menggantikannya.",
+    "generator":  "built-in imagegen",
+    "scope":  "FEAT-25; US-25; AC-71–73 dan AC-193–200; FLOW-20",
+    "images":  [
+                   {
+                       "screen":  "SCR-04",
+                       "source":  "./landing-page-v2.11.png",
+                       "file":  "scr-04-390x844-v2.12-light.png",
+                       "target":  "390x844",
+                       "prompt":  "Use case: ui-mockup. Create the LIGHT MODE mobile-only variant of the right-hand mobile landing page in this reference. Single flat tall mobile page, target width 390 CSS px viewport 844 with full vertical scrolling content represented, no device frame. Preserve hierarchy and synthetic data: ASKER FC black header, Kick \u0026 Kumpul hero, three stats 128 Total pemain /24 Event selesai /3 Event aktif with their scope helpers, three stacked links Daftar pemain / Daftar event / Papan peringkat, Event aktif cards, Top 3 pemain with 120/100/80 and labels Poin loyalitas tahunan - usulan, 2026, Peringkat publik, Sementara, Simulasi setelah aktivasi, Bukan saldo reward; gallery empty placeholder; Sponsor belum diumumkan; footer and Beranda/Jadwal/Tim/Lainnya navigation. Include placeholder Foto aksi anggota - menunggu unggahan below hero, no invented photos/sponsors. Add location Lapangan contoh to BOTH event cards. Remove gallery pagination dots. Add header labeled control Tema: Terang; compact inline labeled radio choices Terang (selected), Gelap, Sesuai perangkat below header. Palette page #F5F5F5, cards white, main text #18181B, secondary #52525B, small links/numbers #765600, gold CTA #E4B83F with #09090B text. Black header white text, black bottom nav gold selected. Data contoh label. Do not show desktop panel. Clear readable Indonesian. Full page may be taller than viewport; do not omit sections.",
+                       "theme":  "light",
+                       "inspection":  "Pilihan tiga tema terlihat; statistik 128/24/3 dan navigasi cepat lengkap; dua lokasi event; peringkat simulasi 120/100/80; galeri/sponsor kosong. Hero masih dua kolom, teks padat, Masuk tidak tergambar; layout aktual mengikuti spesifikasi responsif dan header bagian14.",
+                       "dimensions":  {
+                                          "height":  1774,
+                                          "width":  887
+                                      },
+                       "sha256":  "307775289f7f21659ef5ab9631ed4d4bb4b609d8eb314856e555ef5809d16762"
+                   },
+                   {
+                       "screen":  "SCR-05",
+                       "source":  "./scr-05-390x844-v3-black-gold.png",
+                       "file":  "scr-05-390x844-v2.12-light.png",
+                       "target":  "390x844",
+                       "prompt":  "Use case: ui-mockup. Edit this exact Asker FC activity detail screen into LIGHT MODE, preserve complete layout, all original texts/numbers, original crest and asset colors. Target mobile width 390 CSS px viewport 844, full scroll page screenshot no device frame. Page #F5F5F5, cards/input white, text #18181B, secondary #52525B, underlined links and small gold text #765600, CTA #E4B83F with black text. Keep black header and bottom navigation white text/gold selected. Replace icon-only sun control with readable Tema: Terang. Keep Sabtu Santai, date 14 Nov 2026 07.00-09.00 WIB, 24/32 pemain, Gratis biaya sesi, Iuran bulanan terpisah, example map and location, photo waiting-upload placeholders, UNCHECKED optional WhatsApp checkbox, Gabung Main and Masuk untuk melanjutkan RSVP. Change Tim green navigation icon to gold. Show visible dark offset keyboard focus outline around Gabung Main. Preserve Data contoh. No new features, no photos, no changed business values.",
+                       "theme":  "light",
+                       "inspection":  "Konten dan nilai 24/32 tetap; opt-in kosong; iuran terpisah; helper login; fokus CTA terlihat. Badge/nav gradien perlu token solid dan uji kontras aktual.",
+                       "dimensions":  {
+                                          "height":  1846,
+                                          "width":  852
+                                      },
+                       "sha256":  "3431df1def3fafca8e58b73db5d9646127b9b8fc038e1f4367516f87cab6d55e"
+                   },
+                   {
+                       "screen":  "SCR-24",
+                       "source":  "./scr-24-390x844-v6-spider-only.png",
+                       "file":  "scr-24-390x844-v2.12-light.png",
+                       "target":  "390x844",
+                       "prompt":  "Use case: ui-mockup. Edit this exact Asker FC PRIVATE statistics page into LIGHT MODE preserving layout, original crest and ALL numbers/text. Mobile target width390 CSS viewport844 full vertical scroll reference. Header black white text, labeled Tema: Terang replacing moon icon. Page #F5F5F5, cards white, text #18181B, secondary #52525B. Gold CTA #E4B83F black text, small labels and numbers #765600. Spider radar dark-gold #765600 line with visible point markers, subtle translucent gold fill, gray grid, dark readable labels. Exactly nine axes clockwise Finishing, Playmaking, Defending, Teamwork, Discipline, Commitment, Consistency, Impact, Achievement; scale0/25/50/75/100. Values F100 P79,37 D79,37 all other categories100. Overall94,84, 4Gol,0Assist,3Penampilan. Event selected/Profil unselected. NO Spider/Bar selector and NO bar chart. Profile Finishing66 Achievement56; raw Finishing50+16=66. Private notice, synthetic data label and warning Nilai relatif tidak ditambahkan ke profil retained. Bottom black navigation Tim gold selected. No fake people, no other modifications.",
+                       "theme":  "light",
+                       "inspection":  "Sembilan sumbu, P/D79,37 dan lainnya100, overall94,84, 4Gol/0Assist/3Penampilan, 50+16=66; privasi dan Event/Profil tetap; tanpa Bar. Grid raster tipis bukan acuan kontras token.",
+                       "dimensions":  {
+                                          "height":  1846,
+                                          "width":  852
+                                      },
+                       "sha256":  "cab995dfa71146555225e4cb3c5b3700c711ee46c5548f4222991401a519b0e3"
+                   },
+                   {
+                       "screen":  "SCR-31",
+                       "source":  "./scr-31-1440x900-v3-black-gold.png",
+                       "file":  "scr-31-1440x900-v2.12-light.png",
+                       "target":  "1440x900",
+                       "prompt":  "Use case: ui-mockup. Edit this exact Asker FC Kelola Kas \u0026 Iuran desktop into LIGHT MODE preserving two-column layout and black sidebar original crest. Target viewport1440x900 flat screenshot no device. Main page #F5F5F5 white cards/table/form, text #18181B secondary #52525B, links #765600, gold CTA #E4B83F black text. Sidebar black white text gold selected. Add labeled Tema: Terang top right. Preserve November2026 Data contoh, balances Rp0 +Rp2.000.000 -Rp750.000 =Rp1.250.000, transaction dates and labels, verify Dimas Rp50.000 Menunggu verifikasi, original synthetic transfer placeholder not color-inverted, manual bank checking helper and audit note excluding pending proofs from totals. Show rejection validation state: empty reason textarea with red border and inline exact message \u0027Isi alasan penolakan.\u0027 near field, Tolak button with visible dark offset focus outline; no toast success and no accepted payment. Terima pembayaran remains available gold, requires confirmation per spec. Keep Terbit iuran bulanan and Catat pengeluaran. Success and expense use dark green/red text with labels on pale surfaces. No fabricated bank information, new amounts, sidebar modules or modal.",
+                       "theme":  "light",
+                       "inspection":  "Saldo 0+2.000.000-750.000=1.250.000, Dimas50.000 Menunggu, error alasan, fokus Tolak; strip state alternatif menampilkan konfirmasi terang/gelap dengan fokus Batal. Thumbnail bukti sintetis dirender ulang; bukti asli aplikasi tidak diubah.",
+                       "followup_prompt":  "Use case: ui-mockup. Preserve this complete LIGHT MODE Asker FC cash-admin screenshot as upper panel, pixel content/layout/text/amounts unchanged. Extend canvas downward ONLY with a separate supplementary design-spec strip, label \u0027STATE ALTERNATIF - bukan dialog bersamaan\u0027. In strip show two side-by-side standalone dialog examples, left light and right dark, both same exact text: heading \u0027Terima pembayaran?\u0027, body \u0027Dimas - Iuran November - Rp50.000\u0027, helper \u0027Pastikan mutasi bank sudah diperiksa.\u0027, buttons \u0027Batal\u0027 and \u0027Konfirmasi\u0027. Left white dialog black text gold confirm black text and dark visible focus outline on Batal; right charcoal #18181B dialog white text gold confirm black text and gold focus on Batal. Dimmed neutral backdrops around dialogs, dark backdrop separate from light. Label \u0027Terang\u0027 and \u0027Gelap\u0027. No success state, no new figures or bank data, no deletion of existing screenshot sections. This is a reference board with supplementary modal states not one simultaneous app screenshot. All text readable.",
+                       "followup_input":  "exec-97cf6121-996b-421a-9803-50b1f76df226.png",
+                       "state_board":  true,
+                       "dimensions":  {
+                                          "height":  1199,
+                                          "width":  1312
+                                      },
+                       "sha256":  "f51a9145ecc79cf590181fa386014367524a3696d72c5c5de14e8180c6a53c63"
+                   }
+               ],
+    "contrast":  {
+                     "method":  "WCAG relative sRGB luminance, (Lmax+0.05)/(Lmin+0.05), solid token pairs only; not raster sampling or runtime audit",
+                     "pairs":  [
+                                   {
+                                       "name":  "text-light",
+                                       "foreground":  "#18181B",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  4.5,
+                                       "ratio":  17.72,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "text-dark",
+                                       "foreground":  "#FAFAFA",
+                                       "background":  "#18181B",
+                                       "minimum":  4.5,
+                                       "ratio":  16.97,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "secondary-light",
+                                       "foreground":  "#52525B",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  4.5,
+                                       "ratio":  7.73,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "secondary-dark",
+                                       "foreground":  "#C4C4CC",
+                                       "background":  "#18181B",
+                                       "minimum":  4.5,
+                                       "ratio":  10.22,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "link-light",
+                                       "foreground":  "#765600",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  4.5,
+                                       "ratio":  6.77,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "link-dark",
+                                       "foreground":  "#E4B83F",
+                                       "background":  "#18181B",
+                                       "minimum":  4.5,
+                                       "ratio":  9.47,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "CTA",
+                                       "foreground":  "#09090B",
+                                       "background":  "#E4B83F",
+                                       "minimum":  4.5,
+                                       "ratio":  10.64,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "CTA-hover",
+                                       "foreground":  "#09090B",
+                                       "background":  "#D6A72E",
+                                       "minimum":  4.5,
+                                       "ratio":  8.93,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "CTA-pressed",
+                                       "foreground":  "#09090B",
+                                       "background":  "#C89A20",
+                                       "minimum":  4.5,
+                                       "ratio":  7.67,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "selected-light",
+                                       "foreground":  "#765600",
+                                       "background":  "#FEF3C7",
+                                       "minimum":  4.5,
+                                       "ratio":  6.08,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "selected-dark",
+                                       "foreground":  "#E4B83F",
+                                       "background":  "#332A14",
+                                       "minimum":  4.5,
+                                       "ratio":  7.58,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "success-light",
+                                       "foreground":  "#166534",
+                                       "background":  "#F0FDF4",
+                                       "minimum":  4.5,
+                                       "ratio":  6.81,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "success-dark",
+                                       "foreground":  "#86EFAC",
+                                       "background":  "#052E16",
+                                       "minimum":  4.5,
+                                       "ratio":  10.62,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "warning-light",
+                                       "foreground":  "#854D0E",
+                                       "background":  "#FFFBEB",
+                                       "minimum":  4.5,
+                                       "ratio":  6.61,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "warning-dark",
+                                       "foreground":  "#FDE68A",
+                                       "background":  "#422006",
+                                       "minimum":  4.5,
+                                       "ratio":  11.7,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "info-light",
+                                       "foreground":  "#1E40AF",
+                                       "background":  "#EFF6FF",
+                                       "minimum":  4.5,
+                                       "ratio":  8.01,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "info-dark",
+                                       "foreground":  "#BFDBFE",
+                                       "background":  "#172554",
+                                       "minimum":  4.5,
+                                       "ratio":  10.34,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "error-light",
+                                       "foreground":  "#B91C1C",
+                                       "background":  "#FEF2F2",
+                                       "minimum":  4.5,
+                                       "ratio":  5.91,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "error-dark",
+                                       "foreground":  "#FCA5A5",
+                                       "background":  "#450A0A",
+                                       "minimum":  4.5,
+                                       "ratio":  8.51,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "input-light",
+                                       "foreground":  "#71717A",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  3,
+                                       "ratio":  4.83,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "input-dark",
+                                       "foreground":  "#8B8B94",
+                                       "background":  "#18181B",
+                                       "minimum":  3,
+                                       "ratio":  5.25,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "grid-light",
+                                       "foreground":  "#71717A",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  3,
+                                       "ratio":  4.83,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "grid-dark",
+                                       "foreground":  "#8B8B94",
+                                       "background":  "#18181B",
+                                       "minimum":  3,
+                                       "ratio":  5.25,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "focus-light",
+                                       "foreground":  "#765600",
+                                       "background":  "#F5F5F5",
+                                       "minimum":  3,
+                                       "ratio":  6.21,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "focus-dark",
+                                       "foreground":  "#E4B83F",
+                                       "background":  "#09090B",
+                                       "minimum":  3,
+                                       "ratio":  10.64,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "focus-CTA-light",
+                                       "foreground":  "#18181B",
+                                       "background":  "#FFFFFF",
+                                       "minimum":  3,
+                                       "ratio":  17.72,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "focus-CTA-dark",
+                                       "foreground":  "#FAFAFA",
+                                       "background":  "#18181B",
+                                       "minimum":  3,
+                                       "ratio":  16.97,
+                                       "pass":  true
+                                   },
+                                   {
+                                       "name":  "focus-header",
+                                       "foreground":  "#E4B83F",
+                                       "background":  "#09090B",
+                                       "minimum":  3,
+                                       "ratio":  10.64,
+                                       "pass":  true
+                                   }
+                               ]
+                 },
+    "limitations":  [
+                        "Full-page/papan state bukan jaminan viewport pixel-perfect.",
+                        "Logo generatif tetap referensi; produksi memakai logo asli.",
+                        "Belum diuji initial paint, OS/storage, keyboard, screen reader, overlay/gradient/raster atau aplikasi."
+                    ]
+}

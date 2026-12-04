@@ -1,0 +1,46 @@
+{
+  "version": "2.10",
+  "date": "2026-11-15",
+  "generator": "built-in imagegen",
+  "status": "generated-and-visually-inspected",
+  "images": [
+    {
+      "file": "member-claim-v2.10.png",
+      "screens": [
+        "SCR-01",
+        "SCR-02",
+        "SCR-41"
+      ],
+      "target_panel": "390x844",
+      "panels": 4,
+      "prompt": "Use case: ui-mockup.\nCreate a high fidelity static UI reference board for Asker FC, Kick & Kumpul. Landscape board with FOUR equal portrait mobile web panels side by side, each representing 390x844, with generous gutters and small screen identifiers above panels. Board title \"Akses Member\" subtitle \"Data contoh • Referensi SRS v2.10\". Flat screenshots, no phone hardware, no perspective. Premium clear restrained community football style: black #09090B background, charcoal #18181B cards and fields, gold #E4B83F primary buttons with black text, white #FAFAFA and gray #C4C4CC text, Poppins-like bold headings. Readable Indonesian text, spacious forms. Use ASKER FC wordmark, no invented crest, no photos or sponsor logos. Do not include bottom navigation on these authentication/claim screens.\nPanel 1 label \"SCR-01 · Masuk\". Header ASKER FC then \"Kick & Kumpul\", title \"Masuk\", helper \"Profilmu sudah disiapkan Admin.\" Fields \"Username\" value \"dimas.contoh\", \"Password\" masked dots with eye icon. Gold \"Masuk\". Secondary outlined \"Lanjutkan dengan Google\". Links \"Buat akun\" and \"Lupa password\".\nPanel 2 label \"SCR-02 · Buat akun\". Back arrow; title \"Buat akun\"; helper \"Data member tidak perlu diisi ulang.\" Fields \"Username\" value \"dimas.contoh\", \"Password\" masked, \"Konfirmasi password\" masked, \"Email pemulihan (opsional)\" empty. Two UNCHECKED checkboxes: \"Saya berusia 18 tahun atau lebih\" and \"Saya menyetujui kebijakan\". Gray disabled button \"Buat akun\" helper \"Lengkapi persetujuan untuk melanjutkan.\" No name/phone/member biography fields.\nPanel 3 label \"SCR-41 · Klaim profil\". Back arrow, title \"Hubungkan profilmu\". Small step text \"Akun siap → Klaim profil → Konfirmasi Admin\". Card with initials \"DC\", \"Dimas Contoh\", \"ID member: AFC-0128\". Title \"Pastikan ini profilmu\". Helper \"Admin akan memeriksa kepemilikan profil.\" Gold button \"Ini profil saya\". Text secondary \"Bukan profil saya\". Footer \"Data pribadi terbuka setelah disetujui.\" Do not show contacts, fees, points or statistics.\nPanel 4 label \"SCR-41 · Menunggu\". ASKER FC header. Clock outline icon; title \"Menunggu konfirmasi Admin\". Card \"Dimas Contoh\", \"AFC-0128\", \"KLM-001\", \"15 Nov 2026, 09.00 WIB\". Helper \"Akses pribadi terbuka setelah klaim disetujui.\" Gold button \"Cek status\", outlined \"Batalkan pengajuan\", links \"Hubungi Admin\" and \"Lihat jadwal publik\". No promised approval time, no private data or payment/reward cards. All panels fully visible, generous readable typesetting and consistent visual system. Exact labels take priority over decorative details. This is a reference mockup, not a running application.",
+      "dimensions": {
+        "width": 1774,
+        "height": 887
+      },
+      "sha256": "24a7f54d6c92cfbf0be47463dd909f89b828968f8dcf94b3dd40f8783d418661",
+      "inspection": "Empat panel lengkap; username/Google, email pemulihan opsional, persetujuan belum dicentang dan CTA register disabled beralasan, profil minimum serta status Menunggu dengan Cek status/Batalkan. Tidak ada kontak, iuran, poin atau statistik privat. Data contoh dan ID member konsisten.",
+      "limitations": "Papan gabungan dengan rasio panel indikatif, bukan ukuran viewport persis; wordmark referensi, implementasi memakai logo asli. State lain mengikuti spesifikasi teks. Bukan pengujian aplikasi/responsif/aksesibilitas."
+    },
+    {
+      "file": "member-admin-v2.10.png",
+      "screens": [
+        "SCR-21",
+        "SCR-42"
+      ],
+      "target_panel": "1440x900",
+      "panels": 2,
+      "prompt": "Use case: ui-mockup.\nCreate a high fidelity static UI reference board for Asker FC with TWO desktop admin screenshots stacked vertically, each representing 1440x900. Board title \"Administrasi & Klaim Member\", subtitle \"Data contoh • Referensi SRS v2.10\". Clear high resolution legible Indonesian typesetting; flat screenshots without browser or device frames. Black #09090B background, charcoal #18181B cards, gold #E4B83F primary buttons black text, white/gray text, restrained Poppins-like bold typography. ASKER FC wordmark only; no invented crest/photos/sponsors. Shared narrow sidebar with Dashboard, Kegiatan, Member (selected gold), Kas, Audit.\nTOP panel label \"SCR-21 · Administrasi member\". Page title \"Member\"; role badge \"Admin member\"; top buttons \"Tambah member\" and \"Klaim menunggu (1)\". Search placeholder \"Cari nama atau ID member\"; tabs \"Semua\", \"Belum terhubung\" selected, \"Terhubung\". Main table columns \"ID member\", \"Nama\", \"Keanggotaan\", \"Hubungan akun\". Two synthetic rows: \"AFC-0128 | Dimas Contoh | Aktif | Belum terhubung\"; \"AFC-0129 | Raka Contoh | Belum lengkap | Belum terhubung\". First row selected. Right profile detail card title \"Dimas Contoh\", \"AFC-0128\", separate chips \"Keanggotaan: Aktif\" and \"Akun: Belum terhubung\". Section \"Tautan klaim\" with \"Berlaku hingga 22 Nov 2026, 09.00 WIB\" and buttons \"Salin tautan\", \"Buat ulang\", \"Cabut\". Do NOT show actual secret link/token. Helper \"Bagikan tautan secara pribadi kepada member.\" Bottom note \"Riwayat administrasi tetap pada ID member.\" No team roster editor, no manual team player assignment.\nBOTTOM panel label \"SCR-42 · Verifikasi klaim\". Page title \"Klaim profil\"; tabs \"Menunggu (1)\" selected and \"Selesai\". Left queue table columns \"Klaim\", \"Akun pemohon\", \"Profil tujuan\", \"Status\"; single selected row \"KLM-001 | dimas.contoh | Dimas Contoh · AFC-0128 | Menunggu\". Right large detail card \"Tinjau kepemilikan\", \"KLM-001\", then paired summary \"Akun: dimas.contoh\" and \"Profil: Dimas Contoh · AFC-0128\", \"Metode masuk: Username\". Field \"Dasar verifikasi / catatan internal\" filled \"Dikonfirmasi langsung kepada member pada pertemuan klub.\" Note \"Persetujuan menghubungkan akun ke profil yang sama.\" Gold button \"Setujui dan hubungkan\", outlined secondary \"Tolak\", small link \"Lihat audit\". Footer note \"Penolakan memerlukan alasan untuk member.\" Never present approval as already completed, do not expose passwords, contacts, payment details, or actual tokens; no bulk approve action. Spacious hierarchy with readable labels and clear separation between membership, account relationship and claim status. Both screenshots complete within board; these are example data and static references only.",
+      "dimensions": {
+        "width": 1199,
+        "height": 1312
+      },
+      "sha256": "14f41f06e2d57d0c95102fe6ecfc0083eb0e7e50937dd0d8633db67025879a6b",
+      "inspection": "Dua panel lengkap; keanggotaan Aktif/Belum lengkap terpisah dari Belum terhubung, masa berlaku kode dan Salin/Buat ulang/Cabut, antrean KLM-001, catatan verifikasi dan Setujui/Tolak. Tanpa token/password/bukti bayar atau penempatan tim manual.",
+      "limitations": "Papan gabungan dengan rasio panel indikatif, bukan ukuran viewport persis; wordmark referensi, implementasi memakai logo asli. State lain mengikuti spesifikasi teks. Bukan pengujian aplikasi/responsif/aksesibilitas."
+    }
+  ],
+  "upstream_plan": "2.18",
+  "srs_version": "2.10",
+  "saved_without_resize": true
+}
