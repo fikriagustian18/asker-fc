@@ -122,6 +122,440 @@ Tema memakai pilihan lokal per browser/origin tanpa login/API: Gelap jika belum 
 
 **Pilot:** hitung RSVP mandiri dari peserta konfirmasi unik, menit aktif pengelola tanpa jeda dibanding simulasi manual, proporsi laga final ≤15 menit dari semua laga selesai aktual, presensi eksplisit dari peserta saat ditutup, dan keputusan bayar lengkap dari semua keputusan. Penyebut nol berarti tidak berlaku. Gunakan catatan resmi; target pilot dan instrumentasi tambahan belum disahkan.
 
+## ERD logis Asker FC
+
+**Status: usulan untuk review.** Berdasarkan [SRS](./srs.md), [kriteria penerimaan PB](./product-backlog.md), dan model logis §1–8 di atas. Ini bukan skema PostgreSQL; `id` adalah calon PK logis. Entitas yang muncul kembali hanya membawa identitas. Garis menunjukkan kardinalitas histori, bukan jumlah versi aktif. Modelkan aturan aktif, transaksi dan akses secara terpisah dari garis ERD.
+
+### Identitas dan akses
+
+**Acuan:** A–B · §1.
+
+```mermaid
+erDiagram
+    AKUN ||..o{ METODE_MASUK : memiliki
+    AKUN ||..o{ TOKEN_PEMULIHAN : meminta
+    AKUN ||..o{ DELEGASI : menerima
+    AKUN ||..o{ KLAIM_PROFIL : mengajukan
+    PROFIL_MEMBER ||..o{ KODE_KLAIM : menjadi_target
+    KODE_KLAIM ||..o{ KLAIM_PROFIL : mendasari
+    AKUN ||..o{ TAUTAN_PROFIL : memiliki_histori
+    PROFIL_MEMBER ||..o{ TAUTAN_PROFIL : memiliki_histori
+    KLAIM_PROFIL ||..o| TAUTAN_PROFIL : menghasilkan
+    AKUN {
+        id id PK
+    }
+    METODE_MASUK {
+        id id PK
+        id akun_id FK
+    }
+    TOKEN_PEMULIHAN {
+        id id PK
+        id akun_id FK
+    }
+    DELEGASI {
+        id id PK
+        id akun_id FK
+    }
+    KLAIM_PROFIL {
+        id id PK
+        id pemohon_id FK
+        id kode_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    KODE_KLAIM {
+        id id PK
+        id profil_id FK
+    }
+    TAUTAN_PROFIL {
+        id id PK
+        id akun_id FK
+        id profil_id FK
+        id klaim_id FK
+    }
+```
+
+Tautan aktif unik pada masing-masing sisi; histori boleh banyak. Catat keputusan klaim, aktor dan pencabutan; tautan tidak memindahkan fakta milik profil. Pemeriksaan usia, persetujuan dan lingkup delegasi dirinci setelah kebijakan D-02/D-04.
+
+### Kegiatan dan jadwal
+
+**Acuan:** C, E–F · §2.
+
+```mermaid
+erDiagram
+    SESI ||..o{ SESI_VERSI : memiliki
+    SESI ||..o{ RSVP : menerima
+    PROFIL_MEMBER ||..o{ RSVP : memesan
+    AKUN ||..o{ RSVP : mengonfirmasi
+    RSVP ||..o| PERSETUJUAN_BANTUAN : mencatat
+    SESI ||..o{ ROSTER_VERSI : memiliki
+    ROSTER_VERSI ||..o{ TIM_ROSTER : memuat
+    TIM_ROSTER ||..o{ ANGGOTA_ROSTER : memuat
+    PROFIL_MEMBER ||..o{ ANGGOTA_ROSTER : terdaftar
+    ROSTER_VERSI ||..o{ JADWAL_VERSI : mendasari
+    JADWAL_VERSI ||..o{ LAGA : menjadwalkan
+    TIM_ROSTER ||..o{ LAGA : bermain
+    TIM_ROSTER ||..o{ LAGA : bermain
+    SESI ||..o{ PENUGASAN_PENGELOLA : membatasi
+    AKUN ||..o{ PENUGASAN_PENGELOLA : menerima
+    SESI {
+        id id PK
+    }
+    SESI_VERSI {
+        id id PK
+        id sesi_id FK
+    }
+    RSVP {
+        id id PK
+        id sesi_id FK
+        id profil_id FK
+        id konfirmator_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    AKUN {
+        id id PK
+    }
+    PERSETUJUAN_BANTUAN {
+        id id PK
+        id rsvp_id FK
+    }
+    ROSTER_VERSI {
+        id id PK
+        id sesi_id FK
+    }
+    TIM_ROSTER {
+        id id PK
+        id roster_id FK
+    }
+    ANGGOTA_ROSTER {
+        id id PK
+        id tim_id FK
+        id profil_id FK
+    }
+    JADWAL_VERSI {
+        id id PK
+        id roster_id FK
+    }
+    LAGA {
+        id id PK
+        id jadwal_id FK
+        id tim_a_id FK
+        id tim_b_id FK
+    }
+    PENUGASAN_PENGELOLA {
+        id id PK
+        id sesi_id FK
+        id pengelola_id FK
+    }
+```
+
+Usulan: setiap jadwal menunjuk roster terkunci; kedua tim laga harus berasal dari roster tersebut. Unik aktif (sesi, profil) pada RSVP, unik (versi roster, profil) pada anggota, unik pasangan kanonik per versi jadwal liga. Kuota diperiksa atomik; jeda bukan laga. Referensi aturan penilaian ditetapkan saat pembentukan tim. Nomor roster tidak unik secara global; lingkup tim resmi dan cara mempertahankan nomor historis masih terbuka. Skill privat tidak berasal dari rating (D-01).
+
+### Presensi, hasil dan penilaian
+
+**Acuan:** I–K · §3.
+
+```mermaid
+erDiagram
+    SESI ||..o{ PRESENSI : mencatat
+    PROFIL_MEMBER ||..o{ PRESENSI : diperiksa
+    LAGA ||..o{ PARTISIPASI : mencatat
+    PROFIL_MEMBER ||..o{ PARTISIPASI : berpartisipasi
+    LAGA ||..o{ PENUGASAN_PENCATAT : membatasi
+    AKUN ||..o{ PENUGASAN_PENCATAT : menerima
+    LAGA ||..o{ HASIL_VERSI : memiliki
+    LAGA ||..o{ FAKTA_GOL_ASSIST : mencatat
+    PROFIL_MEMBER ||..o{ FAKTA_GOL_ASSIST : berkontribusi
+    PROFIL_MEMBER ||..o{ PENALTI : menerima
+    PROFIL_MEMBER ||..o{ KEBERATAN : mengajukan
+    SESI ||..o{ PENILAIAN_VERSI : dinilai
+    PENILAIAN_VERSI ||..o{ KONTRIBUSI_NILAI : menghitung
+    PROFIL_MEMBER ||..o{ KONTRIBUSI_NILAI : memperoleh
+    SESI {
+        id id PK
+    }
+    PRESENSI {
+        id id PK
+        id sesi_id FK
+        id profil_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    LAGA {
+        id id PK
+    }
+    PARTISIPASI {
+        id id PK
+        id laga_id FK
+        id profil_id FK
+    }
+    PENUGASAN_PENCATAT {
+        id id PK
+        id laga_id FK
+        id pencatat_id FK
+    }
+    AKUN {
+        id id PK
+    }
+    HASIL_VERSI {
+        id id PK
+        id laga_id FK
+    }
+    FAKTA_GOL_ASSIST {
+        id id PK
+        id laga_id FK
+        id profil_id FK
+    }
+    PENALTI {
+        id id PK
+        id profil_id FK
+    }
+    KEBERATAN {
+        id id PK
+        id profil_id FK
+    }
+    PENILAIAN_VERSI {
+        id id PK
+        id sesi_id FK
+    }
+    KONTRIBUSI_NILAI {
+        id id PK
+        id versi_id FK
+        id profil_id FK
+    }
+```
+
+Presensi per sesi/profil dan partisipasi per laga/profil adalah fakta terpisah; belum dicatat bukan absen. Pencatat yang ditugaskan dapat mengirim skor tetapi tidak otomatis berhak mengesahkan. Satu versi resmi aktif per laga dan per cakupan penilaian; histori tetap. Kontribusi menyimpan kategori dan asal fakta/versi; target FK lintas jenis fakta serta identitas laga lintas revisi masih terbuka. Klasemen hanya dari hasil resmi liga; sembilan kategori, overall, top skor dan akumulasi dibaca dari fakta/versi yang sah (R-01).
+
+### Keuangan
+
+**Acuan:** H · §4.
+
+```mermaid
+erDiagram
+    PROFIL_MEMBER ||..o{ TAGIHAN : memiliki
+    SESI o|..o{ TAGIHAN : memicu
+    TAGIHAN ||..o{ BUKTI : menerima
+    TAGIHAN ||..o{ PUTUSAN_BAYAR : ditinjau
+    AKUN ||..o{ PUTUSAN_BAYAR : memutuskan
+    PUTUSAN_BAYAR o|..o| ENTRI_KAS : menghasilkan
+    ENTRI_KAS o|..o{ ENTRI_KAS : dikoreksi
+    PROFIL_MEMBER {
+        id id PK
+    }
+    TAGIHAN {
+        id id PK
+        id profil_id FK
+        id sesi_id FK
+    }
+    SESI {
+        id id PK
+    }
+    BUKTI {
+        id id PK
+        id tagihan_id FK
+    }
+    PUTUSAN_BAYAR {
+        id id PK
+        id tagihan_id FK
+        id verifikator_id FK
+    }
+    AKUN {
+        id id PK
+    }
+    ENTRI_KAS {
+        id id PK
+        id putusan_id FK
+        id asal_id FK
+    }
+```
+
+Jenis tagihan membedakan kewajiban sesi berbayar dari periode iuran manual: masing-masing unik per profil dan kewajiban. Entri kas boleh berasal dari selain putusan bayar; penerimaan punya maksimal satu efek penerimaan, penolakan tidak punya efek kas. Refund manual merujuk entri asal. Kardinalitas bukti–putusan belum ditetapkan; berkas bukti privat. RSVP, pembatalan, dan reward tidak otomatis mencatat kas.
+
+### Pemilihan dan penghargaan
+
+**Acuan:** L, P · §6.
+
+```mermaid
+erDiagram
+    LAGA o|..o{ PEMILIHAN : menjadi_konteks
+    PEMILIHAN ||..o{ SUARA : menerima
+    PROFIL_MEMBER ||..o{ SUARA : memberikan
+    PROFIL_MEMBER ||..o{ SUARA : dipilih
+    PEMILIHAN ||..o{ HASIL_PEMILIHAN_VERSI : menghasilkan
+    PERIODE_TAHUNAN ||..o{ PENGHARGAAN_VERSI : memiliki
+    PENGHARGAAN_VERSI ||..o{ PENERIMA_PENGHARGAAN : mencatat
+    PROFIL_MEMBER ||..o{ PENERIMA_PENGHARGAAN : menerima
+    LAGA {
+        id id PK
+    }
+    PEMILIHAN {
+        id id PK
+        id laga_id FK
+    }
+    SUARA {
+        id id PK
+        id pemilihan_id FK
+        id pemilih_id FK
+        id calon_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    HASIL_PEMILIHAN_VERSI {
+        id id PK
+        id pemilihan_id FK
+    }
+    PERIODE_TAHUNAN {
+        id id PK
+    }
+    PENGHARGAAN_VERSI {
+        id id PK
+        id periode_id FK
+    }
+    PENERIMA_PENGHARGAAN {
+        id id PK
+        id versi_id FK
+        id profil_id FK
+    }
+```
+
+Usulan: pemilihan MVP wajib punya laga, pemilihan bulanan wajib punya periode dan tanpa laga. Suara unik per pemilihan/profil; publikasi memakai hasil versi resmi, bukan pilihan individu. Seri dan tanpa suara tidak dipaksa menjadi satu pemenang. Versi penghargaan merujuk sumber yang ditinjau; revisi mengganti badge aktif tanpa menghapus penerima lama (D-05/D-07).
+
+### Loyalitas dan reward
+
+**Acuan:** O · §6.
+
+```mermaid
+erDiagram
+    PROGRAM_VERSI ||..o{ LEDGER_POIN : mendasari
+    PROFIL_MEMBER ||..o{ LEDGER_POIN : memiliki
+    SESI o|..o{ LEDGER_POIN : menjadi_sumber
+    LEDGER_POIN o|..o{ LEDGER_POIN : dibalik
+    PROGRAM_VERSI ||..o{ KLAIM_REWARD : mengatur
+    PROFIL_MEMBER ||..o{ KLAIM_REWARD : mengajukan
+    KATALOG_REWARD ||..o{ KLAIM_REWARD : dipilih
+    KATALOG_REWARD ||..o{ STOK_REWARD : memiliki
+    KLAIM_REWARD ||..o| RESERVASI_REWARD : mengikat
+    STOK_REWARD ||..o{ RESERVASI_REWARD : dicadangkan
+    KLAIM_REWARD o|..o{ LEDGER_POIN : menghasilkan
+    KLAIM_REWARD o|..o{ ENTRI_KAS : dirujuk
+    PROGRAM_VERSI {
+        id id PK
+    }
+    LEDGER_POIN {
+        id id PK
+        id program_id FK
+        id profil_id FK
+        id sesi_id FK
+        id asal_id FK
+        id klaim_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    SESI {
+        id id PK
+    }
+    KLAIM_REWARD {
+        id id PK
+        id program_id FK
+        id profil_id FK
+        id reward_id FK
+    }
+    KATALOG_REWARD {
+        id id PK
+    }
+    STOK_REWARD {
+        id id PK
+        id reward_id FK
+    }
+    RESERVASI_REWARD {
+        id id PK
+        id klaim_id FK
+        id stok_id FK
+    }
+    ENTRI_KAS {
+        id klaim_id FK
+    }
+```
+
+Usulan reservasi mengikat poin dan kuantitas stok sekaligus; klaim tersimpan membawa ketentuan historis. Kredit unik per kegiatan/profil yang layak memakai fakta partisipasi terverifikasi dan versi aturan historis, bukan per laga. Debit, pelepasan dan pembalikan direkam sekali per efek sah. Koreksi kekurangan saldo menahan klaim belum dipenuhi; tidak menghapus penyerahan. Koreksi biaya kas boleh merujuk klaim, tetapi pemenuhan tidak membuat entri kas otomatis (D-06).
+
+### Pengingat, publikasi dan audit
+
+**Acuan:** D, G, M–N, Q · §5, §7–8.
+
+```mermaid
+erDiagram
+    JADWAL_VERSI ||..o{ PEKERJAAN_PENGINGAT : menargetkan
+    PROFIL_MEMBER ||..o{ PEKERJAAN_PENGINGAT : dituju
+    PEKERJAAN_PENGINGAT ||..o{ PERCOBAAN_KIRIM : dicoba
+    KONTEN ||..o{ KONTEN_VERSI : memiliki
+    KONTEN_VERSI ||..o{ REFERENSI_MEDIA : merujuk
+    AKUN o|..o{ AUDIT_PERUBAHAN : tercatat
+    JADWAL_VERSI {
+        id id PK
+    }
+    PEKERJAAN_PENGINGAT {
+        id id PK
+        id versi_id FK
+        id penerima_id FK
+    }
+    PROFIL_MEMBER {
+        id id PK
+    }
+    PERCOBAAN_KIRIM {
+        id id PK
+        id pekerjaan_id FK
+    }
+    KONTEN {
+        id id PK
+    }
+    KONTEN_VERSI {
+        id id PK
+        id konten_id FK
+    }
+    REFERENSI_MEDIA {
+        id id PK
+        id versi_id FK
+    }
+    AKUN {
+        id id PK
+    }
+    AUDIT_PERUBAHAN {
+        id id PK
+        id pelaku_id FK
+    }
+```
+
+Satu pekerjaan per versi jadwal/penerima/jenis; hasil tidak diketahui perlu rekonsiliasi, bukan retry buta. Persetujuan kanal diperiksa terpisah dari RSVP. Versi konten menyimpan status/audiens; pencabutan harus berlaku juga pada akses langsung. Agenda, direktori, galeri dan top 3 menggunakan proyeksi resmi; tema di browser. Audit menyimpan objek/versi, waktu, alasan dan perubahan relevan; bentuk referensi lintas modul masih terbuka. Jangan masukkan isi bukti atau pilihan suara ke log operasional.
+
+### Ketertelusuran dan batas desain
+
+| Kebutuhan | Lintasan fakta |
+|---|---|
+| KPI-01 | RSVP aktif/riwayat konfirmasi → profil unik dan jalur konfirmasi; pelaku saja tidak menentukan jalur. |
+| KPI-02 | Penutupan peserta → publikasi jadwal pertama; interval aktif, jeda dan simulasi manual belum memiliki model yang disepakati (D-08). |
+| KPI-03 | Laga selesai aktual → finalisasi hasil resmi pertama, termasuk laga selesai yang belum final pada penyebut. |
+| KPI-04 | Peserta terdaftar ketika presensi ditutup → presensi eksplisit; snapshot atau rekonstruksi versi penutupan masih usulan. |
+| KPI-05 | Semua putusan bayar → verifikator, waktu dan alasan jika ditolak. |
+
+Penyebut nol berarti tidak berlaku. Selain register §9, keputusan struktural yang masih terbuka ialah identitas laga lintas revisi jadwal, cakupan tim untuk nomor roster, relasi bukti–putusan bayar, dan struktur asal fakta untuk penalti, keberatan, kontribusi nilai dan kredit poin. Laga pada diagram kegiatan mewakili rekaman penjadwalan; keterkaitan hasil/partisipasi ke ID tersebut adalah **usulan**, bukan keputusan bahwa revisi membuat laga bisnis baru. Rujukan audit dan data KPI tidak mengharuskan tabel terpisah untuk tiap indikator.
+
+### Catatan pelaksanaan rencana ERD
+
+| Langkah [rencana ERD](./rencana-erd.md) | Hasil dan batas pemeriksaan |
+|---|---|
+| 1–2 · Cakupan dan identitas | Tujuh kelompok di atas memetakan A–Q ke modul pemilik. Kalender dan statistik baca memakai sumber resmi; tema lokal dan berbagi manual tidak menambah entitas. |
+| 3–4 · Relasi dan diagram | Setiap garis mencantumkan min–maks kedua ujung. Kunci penghubung ditampilkan; aturan keunikan bersyarat dan referensi yang belum diputuskan dijelaskan di luar diagram. Matriks dipadatkan ke diagram dan catatan modul agar tidak ada dua definisi relasi yang perlu dipelihara. |
+| 5 · Uji baca | Klaim ulang tetap menuju ID profil; RSVP dua jalur berbagi kunci sesi/profil; pengingat terikat versi jadwal; efek kas terikat putusan; versi skor bukan sumber kredit; koreksi partisipasi memakai referensi entri asal; stok dan poin terhubung lewat reservasi; suara dipisah dari hasil publik; versi media dan penghargaan mempertahankan histori. Ini pemeriksaan desain, bukan uji transaksi, akses berkas, atau konkurensi. |
+| 6 · Integrasi | ERD disematkan sebelum register keputusan agar bagian desain dan keputusan terbuka dapat dibaca bersama. Render visual bukan bukti bahwa relasi benar. |
+
 ## 9. Register keputusan terbuka
 
 | ID | Keputusan dan bagian yang tertahan |
