@@ -556,6 +556,41 @@ Penyebut nol berarti tidak berlaku. Selain register §9, keputusan struktural ya
 | 5 · Uji baca | Klaim ulang tetap menuju ID profil; RSVP dua jalur berbagi kunci sesi/profil; pengingat terikat versi jadwal; efek kas terikat putusan; versi skor bukan sumber kredit; koreksi partisipasi memakai referensi entri asal; stok dan poin terhubung lewat reservasi; suara dipisah dari hasil publik; versi media dan penghargaan mempertahankan histori. Ini pemeriksaan desain, bukan uji transaksi, akses berkas, atau konkurensi. |
 | 6 · Integrasi | ERD disematkan sebelum register keputusan agar bagian desain dan keputusan terbuka dapat dibaca bersama. Render visual bukan bukti bahwa relasi benar. |
 
+## Data Dictionary
+
+**Status:** draf logis untuk review, bukan skema fisik. Untuk nama field, calon PK/FK dan kardinalitas histori, gunakan indeks rujukan di bawah. Kemunculan ulang yang hanya memuat identitas bukan definisi tambahan. Bila diagram menampilkan relasi tanpa atribut FK, rujuk relasi logisnya saja: nama kolom dan pemetaan fisik **Belum diketahui**. Bila targetnya masih diperdebatkan, ikuti catatan pelengkap, bukan kemiripan nama field.
+
+Tipe fisik, format serialisasi, nullabilitas fisik dan default kolom **Belum diketahui** bila tidak ada skema yang mendukungnya. Notasi `id` bukan tipe penyimpanan; kewajiban input dan kardinalitas logis bukan bukti `NOT NULL`. Untuk waktu, rujuk [konvensi usulan](#konvensi-implementasi--usulan-internal): bedakan instant, zona kegiatan dan batas periode bisnis; zona default **Perlu konfirmasi** (D-08). Tidak ada contoh nilai fisik yang ditetapkan tanpa format yang disepakati.
+
+### Rujukan entitas dan field
+
+- [Identitas dan akses](#identitas-dan-akses): `AKUN`, `METODE_MASUK`, `TOKEN_PEMULIHAN`, `DELEGASI`, `KLAIM_PROFIL`, `PROFIL_MEMBER`, `KODE_KLAIM`, `TAUTAN_PROFIL`.
+- [Kegiatan dan jadwal](#kegiatan-dan-jadwal): `SESI`, `SESI_VERSI`, `RSVP`, `PERSETUJUAN_BANTUAN`, `ROSTER_VERSI`, `TIM_ROSTER`, `ANGGOTA_ROSTER`, `JADWAL_VERSI`, `LAGA`, `PENUGASAN_PENGELOLA`.
+- [Presensi, hasil dan penilaian](#presensi-hasil-dan-penilaian): `PRESENSI`, `PARTISIPASI`, `PENUGASAN_PENCATAT`, `HASIL_VERSI`, `FAKTA_GOL_ASSIST`, `PENALTI`, `KEBERATAN`, `PENILAIAN_VERSI`, `KONTRIBUSI_NILAI`.
+- [Keuangan](#keuangan): `TAGIHAN`, `BUKTI`, `PUTUSAN_BAYAR`, `ENTRI_KAS`.
+- [Pemilihan dan penghargaan](#pemilihan-dan-penghargaan): `PEMILIHAN`, `SUARA`, `HASIL_PEMILIHAN_VERSI`, `PERIODE_TAHUNAN`, `PENGHARGAAN_VERSI`, `PENERIMA_PENGHARGAAN`.
+- [Loyalitas dan reward](#loyalitas-dan-reward): `PROGRAM_VERSI`, `LEDGER_POIN`, `KLAIM_REWARD`, `KATALOG_REWARD`, `STOK_REWARD`, `RESERVASI_REWARD`.
+- [Pengingat, publikasi dan audit](#pengingat-publikasi-dan-audit): `PEKERJAAN_PENGINGAT`, `PERCOBAAN_KIRIM`, `KONTEN`, `KONTEN_VERSI`, `REFERENSI_MEDIA`, `AUDIT_PERUBAHAN`.
+
+Untuk detail yang tidak memiliki blok entitas sendiri, rujuk [§2 kegiatan](#2-kegiatan) untuk skill privat dan konfirmasi, [§3 hasil dan statistik](#3-hasil-dan-statistik) untuk baseline dan klasemen, serta [§8 kontrol operasional](#8-kontrol-operasional-dan-verifikasi-desain) dan [lintasan KPI-01–05](#ketertelusuran-dan-batas-desain) untuk pengukuran. Kalender, direktori dan top 3 membaca sumber resmi; tema browser dan berbagi manual tidak menambah entitas server.
+
+### Pelengkap dan keputusan terbuka
+
+Aturan yang sudah cukup terinci tetap di bagian rujukan. Pertanyaan berikut melengkapi rujukan tanpa menetapkan nama kolom baru. Status keputusan mengikuti [register §9](#9-register-keputusan-terbuka).
+
+| Entitas atau detail | Definisi, batas atau konfirmasi yang diperlukan |
+|---|---|
+| Klaim profil, kode dan tautan | **Perlu konfirmasi** (D-02/D-04): bukti kepemilikan, usia, persetujuan, lingkup delegasi, masa berlaku dan batas percobaan. Riwayat akun–profil tidak menggantikan identitas pemilik fakta. |
+| RSVP — jalur konfirmasi | Jalur mandiri/bantuan tidak dapat diturunkan dari identitas konfirmator saja. Kombinasi sesi/profil unik hanya untuk RSVP aktif; nama dan representasi field jalur di penyimpanan **Belum diketahui**. |
+| Tim, anggota roster, laga | **Perlu konfirmasi**: tim mana yang menjadi lingkup nomor roster dan bagaimana nomor saat event final dipertahankan ([PB-49](./product-backlog.md#ac-pb-49))? Apakah laga memiliki identitas tetap lintas revisi? Target hasil/partisipasi ke rekaman penjadwalan masih **Usulan**. |
+| Presensi, partisipasi, fakta dan kontribusi | **Perlu konfirmasi** (D-01/R-01): sumber/skala skill dan baseline, versi parameter termasuk seri/penalti/achievement, serta target asal penalti, keberatan dan kontribusi. Presensi sesi tidak menggantikan bukti partisipasi laga. |
+| Tagihan, bukti, putusan dan kas | **Perlu konfirmasi** (D-04/D-05): satu bukti atau pengajuan berisi beberapa berkas sebagai target putusan? Apa tarif/periode/konsekuensi dan retensi bukti? Audit putusan tidak identik dengan efek kas; refund menelusuri transaksi asal. |
+| Pemilihan, suara dan penghargaan | **Perlu konfirmasi** (D-05/D-07): kelayakan pemilih/calon, basis peringkat dan periode, seri, hadiah serta audiens. Pilihan individu privat; publikasi hasil tidak bergantung pada akses pembaca ke suara individu. |
+| Ledger, klaim dan reservasi reward | **Perlu konfirmasi** (D-06): parameter versi program dan cara kredit menunjuk partisipasi terverifikasi. Pembalikan menunjuk entri asal; tautkan klaim ke ketentuan saat klaim, bukan nilai katalog terkini. |
+| Pekerjaan, percobaan, konten dan media | **Perlu konfirmasi** (D-03/D-04/D-05/API-01): bukti persetujuan kanal, jatuh tempo, hasil provider, izin media/lokasi, retensi dan format kontrak. Tidak ada pemetaan status provider atau payload tanpa kontrak yang dapat diperiksa. |
+| Audit dan KPI-02/KPI-04 | **Perlu konfirmasi** (D-08): instrumentasi interval aktif, jeda dan pembanding manual; snapshot peserta pada penutupan atau rekonstruksi versi. Waktu kalender bukan menit kerja aktif. |
+
+
 ## 9. Register keputusan terbuka
 
 | ID | Keputusan dan bagian yang tertahan |
@@ -588,6 +623,27 @@ Penyebut nol berarti tidak berlaku. Selain register §9, keputusan struktural ya
 | Penelusuran kontrak dan AC | Indeks awal hanya mengelompokkan PB, bukan bukti validasi setiap AC. Dua gap yang ditemukan diperbaiki pada §5 ([PB-18](./product-backlog.md#ac-pb-18): hasil terlambat/berulang tidak menurunkan status) dan §6 ([PB-38](./product-backlog.md#ac-pb-38) / [PB-48](./product-backlog.md#ac-pb-48): kekurangan saldo menahan klaim berjalan sebelum pemenuhan). Pengelompokan tetap sebagai indeks navigasi; tidak diklaim sebagai review AC menyeluruh. |
 | Dependensi dan urutan aktual | Dokumen membuktikan hubungan desain antar modul, tetapi tidak merekam waktu setiap tahap; urutan kronologis tidak dapat diverifikasi dari dokumen saja. |
 | Pekerjaan tersisa | API-01 dan parameter terbuka tetap dicatat di §9. Validasi implementasi, uji runtime, dan kesiapan produksi tidak dinilai pada review pelaksanaan dokumen ini. |
+
+### Catatan pelaksanaan Data Dictionary
+
+Acuan: [rencana penyusunan](./rencana-data-dictionary.md). Catatan ini berada di luar bagian Data Dictionary.
+
+| Langkah | Hasil pemeriksaan |
+|---|---|
+| 1 · Inventarisasi | Ketujuh blok Mermaid dijadikan indeks definisi acuan; pengulangan identitas disisihkan. A–Q dipetakan melalui kelompok ERD dan narasi §1–8, termasuk tampilan baca dan tema lokal. |
+| 2 · Bukti | Diagram dan narasi dirujuk sebagai desain logis; SRS/PB sebagai bukti perilaku; skema fisik dan format provider tidak disimpulkan. |
+| 3 · Bentuk | Rujukan dipakai untuk definisi yang sudah tersedia dan pelengkap hanya untuk detail yang belum jelas. Tidak ada kamus mandiri karena sumber dan konsumen saat ini dapat memakai SDD. |
+| 4 · Penyusunan | Bagian disematkan setelah ERD; keputusan tetap di register. Detail penyimpanan belum dapat diverifikasi tanpa skema. |
+| 5 · Uji baca | Lintasan di bawah diperiksa pada desain, bukan pada transaksi atau kontrol akses yang berjalan. |
+
+- Klaim ulang: klaim → tautan → profil; perubahan tautan tidak memindahkan histori.
+- Slot terakhir: konfirmasi mandiri/bantuan bertemu pada pasangan sesi/profil RSVP aktif; penguncian kuota bukan jaminan garis ERD.
+- Jadwal direvisi: telusuri versi jadwal → pekerjaan → percobaan di [ERD pengingat](#pengingat-publikasi-dan-audit). [§5](#5-pengingat-dan-berbagi) menjadi acuan penghentian pekerjaan versi lama; FK versi saja tidak membuktikan pengiriman lama dibatalkan. Hasil/partisipasi lintas revisi masih menunggu keputusan identitas laga.
+- [PB-24](./product-backlog.md#ac-pb-24): penugasan pencatat menunjuk laga dan akun, berbeda dari kewenangan pengelola mengesahkan.
+- Pengulangan putusan bayar: [§4](#4-keuangan) dan [ERD keuangan](#keuangan) menelusuri tagihan → putusan → entri kas. Pengulangan keputusan yang sama tidak boleh menciptakan efek kas baru; relasi logis bukan bukti deduplikasi berjalan. Hubungan bukti–putusan belum difinalkan.
+- Skor vs partisipasi: hasil berversi bukan dasar kredit; lintasan peserta terverifikasi ke kredit masih terbuka, pembalikan menunjuk entri asal.
+- Stok terakhir: klaim, reservasi dan stok terpisah; atomisitas belum dibuktikan oleh dokumen.
+- Voting: pasangan pemilihan/profil membatasi suara; hasil versi terpisah dari pilihan privat.
 
 ### Indeks ketertelusuran backlog
 
