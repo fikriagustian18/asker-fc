@@ -166,7 +166,7 @@ Inventaris sampai v2.9 berjumlah 40 layar; v2.10 menambah SCR-41/42 pada bagian 
 
 **State khusus:** Penuh/tertutup/batal/terdaftar menyesuaikan label dan CTA; gagal peta tetap alamat; skor/foto kosong tidak mengunci kas; gratis sesi bukan gratis iuran. Default/loading/selected/saving/empty/error/success/focus mengikuti bagian 2; status UI tidak mengubah status bisnis. Saat hasil simpan belum diketahui, Cek status mendahului retry.
 
-**Interaksi:** Gabung Main satu aksi bagi anggota aktif, tanpa formulir konfirmasi kedua; publik ke SCR-01 lalu kembali sebelum RSVP sadar. Opsi pengingat awal tidak dicentang dan membuka SCR-33 untuk nomor/izin. Tim ke SCR-07, jadwal laga ke SCR-08, Hasil ke SCR-09/SCR-11, Foto ke SCR-27, Kas ke SCR-28. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
+**Interaksi:** Gabung Main satu aksi bagi anggota aktif, tanpa formulir konfirmasi kedua; publik ke SCR-01 lalu kembali sebelum RSVP sadar. Jika kuota habis saat permintaan diproses, tetap di SCR-05, tampilkan kuota terkini dan alasan “Sesi penuh”, tanpa status terdaftar. Jika peserta yang sama sudah tercatat, tampilkan status terdaftar dan tautan ke SCR-06 yang ada. Jika hasil simpan tidak diketahui, gunakan Cek status sebelum menawarkan kirim ulang. Opsi pengingat awal tidak dicentang dan membuka SCR-33 untuk nomor/izin. Tim ke SCR-07, jadwal laga ke SCR-08, Hasil ke SCR-09/SCR-11, Foto ke SCR-27, Kas ke SCR-28. Batal/Tutup tidak melakukan commit; form kotor meminta konfirmasi Buang perubahan, membatalkan dialog mempertahankan input dan mengembalikan fokus. Data tersimpan tetap saat kembali/masuk ulang; data lokal belum tersimpan tidak dijanjikan lintas perangkat.
 
 **Constraints/responsive:** Referensi 390×844 atau 1440×900, uji 360/390/430 px dan desktop. Form bertumpuk, toolbar membungkus; tabel menjadi kartu atau scroll di area berlabel, bukan halaman. Konten panjang dapat dibaca; ruang bawah mencegah CTA/nav sticky menutupi isi. Sidebar admin menjadi drawer; dialog hampir penuh di HP.
 
@@ -325,7 +325,7 @@ FEAT-04, US-04/41, FLOW-04/32, AC-12–15/176–178. Petugas kegiatan masuk SCR-
 
 Tambah peserta mencari profil existing dalam cakupan kegiatan, bukan membuat akun. Profil belum ada diarahkan ke SCR-21 hanya jika petugas punya delegasi member; lainnya meminta petugas berhak. Catat sumber/waktu persetujuan, usia/kebijakan, lalu ringkasan biaya/kuota. CTA Daftarkan member hanya aktif setelah syarat lengkap; kondisi terbaru tetap dicek saat simpan. Profil Belum lengkap/Nonaktif, penuh, duplikat, periode tertutup atau tanpa persetujuan ditolak dengan pesan terarah. Tidak ada pilihan tim manual.
 
-Sukses menampilkan peserta tunggal dan kuota terbaru. Sudah terdaftar memulihkan peserta lama; tidak menambah slot setelah member mengklaim profil. Sesi habis, timeout atau data berubah menggunakan Cek status/muat ulang; form nonrahasia dipertahankan. Batal dialog tidak menyimpan. Lanjut pembagian membawa ke SCR-16 setelah daftar ditutup, skill/kapasitas diperiksa di sana. Desktop tabel, HP kartu; fokus ke error pertama, status tidak hanya warna, semua aksi dapat memakai keyboard.
+Sukses menampilkan peserta tunggal dan kuota terbaru. Jika slot terakhir sudah diambil ketika pendaftaran dikirim, tampilkan kuota terkini dan pesan sesi penuh; jangan menampilkan peserta baru sebagai berhasil. Sudah terdaftar memulihkan peserta lama; tidak menambah slot setelah member mengklaim profil. Sesi habis, timeout atau data berubah menggunakan Cek status/muat ulang; form nonrahasia dipertahankan. Batal dialog tidak menyimpan. Lanjut pembagian membawa ke SCR-16 setelah daftar ditutup, skill/kapasitas diperiksa di sana. Desktop tabel, HP kartu; fokus ke error pertama, status tidak hanya warna, semua aksi dapat memakai keyboard.
 
 ### SCR-16 — Pembagian otomatis berdasarkan skill
 
@@ -770,7 +770,7 @@ Sumber: Details v2.6 bagian 14; FEAT-29, US-34–US-36, AC-134–AC-153, FLOW-27
 
 **Hierarki:** Kembali → Reward Saya → status program/ketentuan → kartu "Poin loyalitas" (total, direservasi, tersedia) → helper "Untuk klaim reward; terpisah dari statistik pemain" → tab Katalog / Riwayat poin / Klaim saya → daftar dan detail. Nominal negatif/defisit memiliki teks "Koreksi poin" dan alasan, bukan tagihan uang. Riwayat sumber memuat event/klaim, nominal, versi, waktu dan alasan tanpa bukti sensitif. Kartu reward memuat manfaat, harga poin, stok, periode/zona dan cara menerima; tidak memakai harga rupiah untuk saldo poin.
 
-**Interaksi:** Klaim membuka dialog manfaat/harga/sisa saldo; Batal/Escape tidak berefek. Konfirmasi → loading → sukses nomor klaim dan tab Klaim saya. Harga berubah → dialog perlu ditinjau ulang; stok/saldo kurang → pesan konkret. Respons tidak diketahui → Cek status, bukan CTA klaim baru. Detail klaim Menunggu/Ditahan menyediakan Batalkan dengan konfirmasi; Dipenuhi tidak menyediakan batal mandiri. Kembali/detail ditutup mempertahankan tab, filter dan posisi daftar; keluar tidak membatalkan klaim.
+**Interaksi:** Klaim membuka dialog manfaat/harga/sisa saldo; Batal/Escape tidak berefek. Konfirmasi → loading → sukses nomor klaim dan tab Klaim saya. Harga berubah → dialog perlu ditinjau ulang; stok/saldo kurang, termasuk saat konfirmasi bersamaan → tampilkan sebab dan ketersediaan terkini tanpa membuat klaim atau reservasi sebagian. Respons tidak diketahui → Cek status, bukan CTA klaim baru. Detail klaim Menunggu/Ditahan menyediakan Batalkan dengan konfirmasi; Dipenuhi tidak menyediakan batal mandiri. Kembali/detail ditutup mempertahankan tab, filter dan posisi daftar; keluar tidak membatalkan klaim.
 
 **State:** kosong saldo 0 hanya setelah pembacaan sukses; loading skeleton tanpa 0 palsu; katalog kosong "Belum ada reward tersedia"; program Belum aktif/Dijeda menjelaskan bahwa klaim baru belum tersedia. CTA disabled mempunyai alasan untuk saldo kurang, stok habis atau periode lewat. Ditahan menampilkan alasan koreksi dan reservasi yang belum dilepas. Sukses/error/status tidak mengandalkan warna. Akun nonaktif mengikuti penolakan akses, riwayat dipertahankan untuk petugas.
 
@@ -895,7 +895,7 @@ Perluasan ini melengkapi spesifikasi SCR-21 sebelumnya. Relasi FLOW-32/34, US-41
 
 **Layout konfirmasi:** step “1. Akun siap · 2. Klaim profil · 3. Konfirmasi Admin” → kartu inisial/avatar berizin, nama tampilan dan ID member → “Pastikan ini profilmu” → Ini profil saya → Bukan profil saya. Tidak menampilkan telepon, email, iuran, poin atau statistik. Bukan profil saya kembali input kode, tidak membuat pengajuan.
 
-**Layout Menunggu:** judul Menunggu konfirmasi Admin → nomor pengajuan/waktu → ringkasan minimum → penjelasan akses pribadi terbuka setelah disetujui → Cek status → Batalkan pengajuan → Hubungi Admin / Lihat jadwal publik. Tidak ada janji waktu keputusan. Batalkan memakai dialog; pembatalan yang kalah cepat dari persetujuan menampilkan keputusan terbaru.
+**Layout Menunggu:** judul Menunggu konfirmasi Admin → nomor pengajuan/waktu → ringkasan minimum → penjelasan akses pribadi terbuka setelah disetujui → Cek status → Batalkan pengajuan → Hubungi Admin / Lihat jadwal publik. Setelah disetujui, bila profil sudah didaftarkan petugas, arahkan ke status pendaftaran yang sama (SCR-06), bukan konfirmasi RSVP kedua; tagihan yang sudah ada tetap dapat dibuka sesuai izin (SCR-20). Tidak ada janji waktu keputusan. Batalkan memakai dialog; pembatalan yang kalah cepat dari persetujuan menampilkan keputusan terbaru.
 
 | State | Pesan/tindakan |
 |---|---|
@@ -1093,3 +1093,100 @@ Crest generatif pada referensi bukan aset logo produksi; implementasi memakai [l
 ![Spider Light Mode](./mockups/scr-24-390x844-v2.12-light.png)
 
 ![Kas Admin Light Mode dan dialog alternatif](./mockups/scr-31-1440x900-v2.12-light.png)
+
+## 16. Keterlacakan backlog dan walkthrough antarlayar
+
+Acuan aturan: [PRD](./prd.md); cabang proses: [SRS §2](./srs.md#2-proses); komponen: [Design System](./design-system.md). Gunakan uraian SCR pada §4 dan perluasannya pada §9–15 bersama indeks ini. Nomor tanpa awalan pada kolom Tujuan adalah ID SCR, bukan nomor langkah. Tautan PB membuka kriteria sumber; kolom terakhir menunjukkan cabang yang perlu ditemukan pada tujuan tersebut. Hasil simpan belum diketahui selalu mengikuti pola **Cek status** pada §2.
+
+| Backlog / AC sumber | Tujuan | Perilaku yang diperiksa |
+|---|---|---|
+| [PB-01](./product-backlog.md#ac-pb-01) | 01–03,41 | Pendaftaran tanpa profil; Google batal; akses member belum sah |
+| [PB-02](./product-backlog.md#ac-pb-02) | 13,21,22,42 | Delegasi scoped, cabut hak, superadmin terakhir, larangan putus klaim sendiri |
+| [PB-03](./product-backlog.md#ac-pb-03) | 21,41 | Profil tanpa akun, persetujuan usia, tinjau kandidat duplikat |
+| [PB-04](./product-backlog.md#ac-pb-04) | 03,12,21 | Verifikasi kanal, metode masuk, konflik identitas tanpa merge |
+| [PB-05](./product-backlog.md#ac-pb-05) | 21,41 | Kode terbit/dicabut; ajukan, cek, batal |
+| [PB-06](./product-backlog.md#ac-pb-06) | 41,42,12 | Setujui/tolak; tautan konflik; histori sama |
+| [PB-07](./product-backlog.md#ac-pb-07) | 21,22,41,42 | Koreksi salah taut, cabut akses, klaim ulang |
+| [PB-08](./product-backlog.md#ac-pb-08) | 13,14 | Draft baru/salin tanpa transaksi lama; penugasan |
+| [PB-09](./product-backlog.md#ac-pb-09) | 14,05,23 | Terbit, ubah atau batal; dampak ke pembaca |
+| [PB-10](./product-backlog.md#ac-pb-10) | 04,05,23 | Sesi terbit, lokasi, zona, detail |
+| [PB-11](./product-backlog.md#ac-pb-11) | 15,06 | Daftar berbantuan, persetujuan, kuota, duplikat |
+| [PB-12](./product-backlog.md#ac-pb-12) | 05,06,41 | RSVP mandiri, lanjut setelah klaim, slot diperebutkan |
+| [PB-13](./product-backlog.md#ac-pb-13) | 06,07,15 | Batal sebelum kunci; setelah kunci hubungi pengelola |
+| [PB-14](./product-backlog.md#ac-pb-14) | 16,32 | Skill kurang, kapasitas dan keseimbangan |
+| [PB-15](./product-backlog.md#ac-pb-15) | 07,16,17 | Pratinjau, acak ulang, kunci dan konflik roster |
+| [PB-16](./product-backlog.md#ac-pb-16) | 08,17,33 | Konflik, zona, versi terbit dan revisi |
+| [PB-17](./product-backlog.md#ac-pb-17) | 05,08,23 | Bagikan tautan resmi sesuai cakupan baca |
+| [PB-18](./product-backlog.md#ac-pb-18) | 08,17,33 | Preferensi, revisi jadwal, status kirim; deduplikasi internal |
+| [PB-19](./product-backlog.md#ac-pb-19) | 20,28,31 | Unggah, verifikasi, tolak dengan alasan, audit |
+| [PB-20](./product-backlog.md#ac-pb-20) | 05,06,20,31 | Gratis tanpa tagihan; biaya, tenggat, pembatalan dan refund manual |
+| [PB-21](./product-backlog.md#ac-pb-21) | 20,28,31 | Iuran manual, buku kas sesuai izin, akses pribadi |
+| [PB-22](./product-backlog.md#ac-pb-22) | 10,19 | Hadir/tidak hadir dan bermain terpisah; finalisasi |
+| [PB-23](./product-backlog.md#ac-pb-23) | 12,18,19 | Penalti per kategori, keberatan dan koreksi |
+| [PB-24](./product-backlog.md#ac-pb-24) | 10,13,17 | Pencatat ditugaskan, waktu aktual, skor diajukan |
+| [PB-25](./product-backlog.md#ac-pb-25) | 09,11,18,22 | Finalisasi terpisah, koreksi berversi, hasil resmi |
+| [PB-26](./product-backlog.md#ac-pb-26) | 11 | Klasemen liga dari hasil final, diperbarui setelah koreksi |
+| [PB-27](./product-backlog.md#ac-pb-27) | 11,12,24 | Top skor/gol sah, filter dan kelengkapan sesuai izin |
+| [PB-28](./product-backlog.md#ac-pb-28) | 09,12,18,19 | Sembilan kategori dan achievement dari sumber terverifikasi |
+| [PB-29](./product-backlog.md#ac-pb-29) | 09,12,18,22 | Poin final terpisah dari skor final; hitung ulang dan histori |
+| [PB-30](./product-backlog.md#ac-pb-30) | 25,34 | Kelayakan, periode, satu suara, tanpa proxy petugas |
+| [PB-31](./product-backlog.md#ac-pb-31) | 26,27,30 | Izin media, publikasi dan tarik akses |
+| [PB-32](./product-backlog.md#ac-pb-32) | 04,29,35 | Pratinjau, publikasi dan audit profil/kontak/sponsor |
+| [PB-33](./product-backlog.md#ac-pb-33) | 04,23,24 | Agregat dan direktori sesuai izin |
+| [PB-34](./product-backlog.md#ac-pb-34) | 04,26,39 | Galeri dan top 3 dari sumber resmi, kosong/gagal per blok |
+| [PB-35](./product-backlog.md#ac-pb-35) | Semua aktif | Tema tanpa login, default Gelap, preferensi browser |
+| [PB-36](./product-backlog.md#ac-pb-36) | Semua aktif | Ganti tema tanpa kehilangan pekerjaan atau mengulang aksi |
+| [PB-37](./product-backlog.md#ac-pb-37) | Semua aktif | Tema, fokus dan viewport; verifikasi UI saat tersedia |
+| [PB-38](./product-backlog.md#ac-pb-38) | 22,38,37 | Kredit/koreksi dari partisipasi; saldo tanpa menunggu klaim profil |
+| [PB-39](./product-backlog.md#ac-pb-39) | 38,37 | Katalog, ketersediaan, otorisasi |
+| [PB-40](./product-backlog.md#ac-pb-40) | 37,38 | Reservasi, konflik stok, cek status, batal dan histori |
+| [PB-41](./product-backlog.md#ac-pb-41) | 39,40 | Basis, zona, periode, seri, sementara, kosong/gagal |
+| [PB-42](./product-backlog.md#ac-pb-42) | 40,39,04,12 | Finalisasi, revisi, tayang berizin dan tautan profil |
+| [PB-43](./product-backlog.md#ac-pb-43) | 06,15,17,19,31,10,18 | Titik input/pencatatan; kalkulasi KPI tidak memerlukan dashboard baru |
+| [PB-44](./product-backlog.md#ac-pb-44) | Semua aktif; 22 untuk audit | Privasi, cabut izin, cek status, versi dan zona |
+| [PB-45](./product-backlog.md#ac-pb-45) | 05,06,09,18 sebagai skenario | Non-UI: target beban dan rekonsiliasi hasil uji |
+| [PB-46](./product-backlog.md#ac-pb-46) | 29 untuk kontak | Non-UI: backup, retensi, penanggung jawab dan latihan pemulihan |
+| [PB-47](./product-backlog.md#ac-pb-47) | 38,37 | Aktivasi hanya bila lengkap; jeda menahan klaim baru |
+| [PB-48](./product-backlog.md#ac-pb-48) | 38,37,22 | Tahan, lanjut, tolak, penuhi, koreksi; tidak melunasi tagihan |
+| [PB-49](./product-backlog.md#ac-pb-49) | 12,21,22 | Edit mandiri terbatas, data resmi scoped dan audit |
+| [PB-50](./product-backlog.md#ac-pb-50) | 37 | Total, tersedia, reservasi, kredit/debit/pembalikan privat |
+| [PB-51](./product-backlog.md#ac-pb-51) | 12,24 | Radar dan angka sinkron, overall terpisah, data hilang bukan nol |
+| [PB-52](./product-backlog.md#ac-pb-52) | 25,34,24,12 | Hasil terbit, seri/tanpa suara, profil berizin tanpa pilihan individu |
+
+### Perjalanan dan pemeriksaan dokumen
+
+| Kondisi awal dan aksi | Hasil yang harus terlihat | Rujukan layar |
+|---|---|---|
+| Member aktif terhubung membuka sesi terbit dari daftar publik dan mengonfirmasi | Satu pendaftaran, status individu, kuota mutakhir. Jika slot habis saat konfirmasi, tampilkan penuh, bukan sukses. | SCR-23 → SCR-05 → SCR-06 |
+| Petugas mendaftarkan profil tanpa akun; pemilik login lalu klaim; petugas lain yang berhak menyetujui | Sebelum disetujui pemohon hanya melihat pengajuannya. Sesudahnya ia dapat melihat pendaftaran dan tagihan yang sama jika ada, tanpa RSVP otomatis. | SCR-15 → SCR-01/02 → SCR-41; keputusan SCR-42; baca SCR-06/20 |
+| Kedua jalur meminta slot terakhir atau respons simpan terputus | Hanya satu pendaftaran mengisi slot terakhir. Jangan menyatakan gagal saat hasil belum diketahui; Cek status mengembalikan hasil asli sebelum menawarkan kirim ulang. | SCR-05/06/15 dan §2 |
+| Roster terkunci atau izin dicabut setelah panel dibuka | Member diarahkan ke pengelola untuk pengunduran. Petugas dengan izin dicabut tidak dapat meneruskan aksi atau membaca kembali data privat. | SCR-06/07/15/42 dan §2 |
+| Hasil resmi dikoreksi | Detail menunjukkan versi resmi terbaru; klasemen liga mengikuti hasil sah. Jika penilaian terdampak belum final kembali, jangan tampilkan versi lama sebagai hasil baru. | SCR-18 → SCR-09/11/12; audit SCR-22 |
+| Bukti bayar ditolak atau tema diganti saat unggah | Pemilik melihat alasan yang diizinkan. Ganti tema tidak mengganti fokus, membuang berkas, atau mengirim ulang; keyboard tetap dapat mencapai aksi dan membaca status. | SCR-20/28/31 dan §15 |
+| Dua klaim berebut stok terakhir, atau klaim ditahan setelah koreksi | Yang gagal melihat sebab tanpa reservasi sebagian; Ditahan tidak dapat dipenuhi. Jika respons pemenuhan tak diketahui, petugas memeriksa status sebelum bertindak lagi. | SCR-37/38 |
+| Album ditarik, galeri gagal, atau top 3 belum terbit | Detail media yang ditarik tidak tersedia; galeri dan top 3 memberi status masing-masing; penemuan sesi tetap berfungsi. | SCR-30 → SCR-26/27/04 → SCR-23 |
+
+### Keputusan yang perlu konfirmasi
+
+| Jenis | Keputusan | Bagian yang menunggu |
+|---|---|---|
+| Produk | Pemilik antrean, prosedur verifikasi/pemulihan, masa berlaku kode, batas percobaan, dan kanal reset | SCR-03/21/41/42: durasi, batas, kanal dan instruksi; pembagian layar sudah ditetapkan. |
+| Produk | Sumber/skala skill dan toleransi; penyedia, waktu dan persetujuan pengingat; zona default | SCR-14/16/32/33: nilai dan waktu spesifik. Publikasi sesi dan berbagi tautan tidak menunggu pengingat. |
+| Produk | Parameter penilaian atau pengecualian penalti yang belum disahkan; versi awal loyalitas dan kebijakan penukaran | SCR-12/18/19/37/38: jangan mengisi parameter yang belum ada. Pertahankan aturan penalti eksplisit pada PRD AC-115–AC-121; contoh visual loyalitas bukan konfigurasi aktif. |
+| Produk | Basis, zona, kelayakan, seri dan izin tayang penghargaan | SCR-04/12/39/40: isi peringkat dan blok publik; tanpa keputusan, jangan menerbitkan pemenang rekaan. |
+| UI — usulan | Setelah menutup detail tagihan yang dibuka dari daftar, kembali ke daftar asal dan pulihkan fokus ke pemicu bila masih tersedia. | Tujuan SCR-28 → SCR-20 sudah ditetapkan; SCR-31 tetap jalur petugas. Yang diusulkan hanya pemulihan konteks daftar, bukan perubahan tujuan atau kewenangan. |
+
+### Bukti review pelaksanaan
+
+| Langkah rencana | Bukti yang tersedia | Batas hasil |
+|---|---|---|
+| 1. Rekonsiliasi cakupan | Indeks PB-01–52 di atas memberi tujuan layar/state dan tautan ke kriteria sumber. | Lengkap pada tingkat item. Baris PB bukan bukti semua cabang AC telah diverifikasi. |
+| 2. Telusuri perjalanan | Tabel walkthrough dan uraian SCR-05/06/15/41/42 membedakan RSVP mandiri, bantuan petugas, dan klaim setelah terdaftar. | Cakupan pemeriksaan adalah perilaku tertulis. |
+| 3. Revisi yang terdampak | Cabang slot terakhir dan pendaftaran yang sudah ada dijelaskan di SCR-05/15; hasil setelah klaim di SCR-41; konflik stok di SCR-37. | Bagian yang sudah memadai dipertahankan; tidak menambah layar. |
+| 4. Periksa lintas layar | Pemeriksaan terfokus di bawah dan register keputusan di atas. | Walkthrough lainnya tetap skenario acuan; tidak ada klaim pengujian aplikasi, kontras hasil render, atau KPI pilot. |
+
+| Cabang yang diperiksa | Bukti spesifikasi dan hasil review |
+|---|---|
+| [PB-11/12](./product-backlog.md#ac-pb-12): slot terakhir atau peserta sudah ada | SCR-05/15 menjelaskan penolakan karena penuh atau pemulihan peserta lama; SCR-06 membaca satu pendaftaran. §2 membedakan kegagalan pasti dari hasil belum diketahui. |
+| [PB-06](./product-backlog.md#ac-pb-06): persetujuan setelah pendaftaran berbantuan | SCR-41 membuka jalur baca SCR-06/20 hanya setelah klaim sah; SCR-42 menjelaskan keputusan dan konflik tanpa membuka antrean pada pemohon. |
+| [PB-40](./product-backlog.md#ac-pb-40), AC-141–AC-145 | SCR-37 memisahkan sukses dengan nomor klaim, konflik saldo/stok tanpa reservasi sebagian, Cek status, dan pembatalan klaim yang belum dipenuhi. SCR-38 menjelaskan pelepasan reservasi oleh petugas dan larangan memenuhi klaim Ditahan. |
